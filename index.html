@@ -168,19 +168,180 @@ function face(i){
 let detailId=0;
 function showcase(){const gallery=el('collection');for(let i=0;i<cardNames.length;i++)gallery.append(face(i));el('feature').append(face(1))}
 
-let game,mode,rand,covered,group;
-function newGame(){mode=Number(el('mode').value);const seed=crypto.getRandomValues(new Uint32Array(1))[0];game=start(Math.max(2,mode),seed);rand=rng(seed^7291);covered=mode>1;group=null;advance()}
-function advance(){while(!game.done&&mode===1&&game.p===1)turn(game,bot(game,rand));render()}
-function button(parent,text,click,active){const b=document.createElement('button');b.textContent=text;b.onclick=click;if(active!==undefined)b.setAttribute('aria-pressed',active);parent.append(b);return b}
-function render(){const s=game,leader=lead(s.score);el('status').textContent=s.done?(leader<0?'Partieende · geteilter Sieg':'Sieg für Seite '+(leader+1)):'Runde '+s.round+' von 3 · Sitz '+(s.p+1)+' ist am Zug';
-el('score').textContent='Ruhm · '+s.score.map((x,i)=>'Seite '+(i+1)+': '+x).join('  /  ')+' · Seed '+s.seed;
-el('board').innerHTML=sites.map((name,i)=>'<article class="'+(s.saga[i]?'saga':'')+'"><div class="placebadge">'+collectionMarks[orderedCards[8+i].collection]+' '+orderedCards[8+i].collection+' · '+typeMarks[orderedCards[8+i].type]+' '+orderedCards[8+i].type+'</div><small>'+(s.saga[i]?'Sagenseite':'Alltagsseite')+(s.locked[i]?' · Ausgang gesperrt':'')+'</small><h3>'+name+'</h3><small>'+legends[i]+'</small><p>'+s.units.filter(u=>u.l===i).map(u=>'S'+(u.p+1)+' · '+names[u.c]+(u.hide?' (verborgen)':'')+(u.mute?' (stumm)':'')+(u.mirror?' (Spiegel)':'')).join('<br>')+'</p><b>Stimmen '+votes(s,i).join(' / ')+'</b></article>').join('');
-el('history').innerHTML=s.log.map(x=>'<li>'+x+'</li>').join('');const panel=el('controls');panel.replaceChildren();if(s.done){button(panel,'Noch einmal spielen',newGame);return}
-if(covered){const backs=document.createElement('div');backs.className='backs';backs.setAttribute('aria-label','Verdeckte Hand');for(const unused of s.hands[s.p]){const back=document.createElement('span');back.className='back';back.textContent='✥';back.setAttribute('aria-hidden','true');backs.append(back)}panel.append(backs);button(panel,'Gerät an Sitz '+(s.p+1)+' geben · Hand zeigen',()=>{covered=false;render()});return}
-const title=document.createElement('h2');title.textContent='Deine Hand und Aktionen';panel.append(title);const all=moves(s);
-const menu=[...new Set([...s.hands[s.p],...all.filter(m=>m.c>=8).map(m=>m.c)])];
-const shelf=document.createElement('div');shelf.className='shelf';panel.append(shelf);for(const c of menu){let parent=panel;if(c<8){parent=document.createElement('div');parent.append(face(c));shelf.append(parent)}const copies=s.hands[s.p].filter(x=>x===c).length;const b=button(parent,(c<8?'Auswählen':['Reisen','Sage erzählen','Passen'][c-8])+(copies>1?' ×'+copies:''),()=>{group=c;render();el('actions').querySelector('button')?.focus()},group===c);if(c<8)b.setAttribute('aria-label',names[c]+' auswählen');b.title=hints[c]||''}
-if(group!==null){const box=document.createElement('div');box.id='actions';const note=document.createElement('p');note.textContent=(hints[group]||['Eigene Figur versetzen.','Besetzten Ort auf die Sagenseite wenden.','Diese Aktion auslassen.'][group-8])+(all.some(m=>m.c===group)?'':' Momentan fehlt ein gültiges Ziel.');box.append(note);panel.append(box);
-for(const m of all.filter(x=>x.c===group))button(box,label(s,m)+(m.t===-1&&[3,4].includes(m.c)?' · ohne Ziel':''),()=>{turn(s,m);group=null;covered=mode>1;advance()})}}
+
+let game, mode, rand, covered, group;
+
+function newGame() {
+  mode = Number(el('mode').value);
+  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  game = start(Math.max(2, mode), seed);
+  rand = rng(seed ^ 7291);
+  covered = mode > 1;
+  group = null;
+  advance();
+}
+
+function advance() {
+  while (!game.done && mode === 1 && game.p === 1) turn(game, bot(game, rand));
+  render();
+}
+
+function button(parent, text, click, active) {
+  const node = document.createElement('button');
+  node.type = 'button';
+  node.textContent = text;
+  node.onclick = click;
+  if (active !== undefined) node.setAttribute('aria-pressed', active);
+  parent.append(node);
+  return node;
+}
+
+function drawHiddenHands() {
+  const row = el('opponents');
+  row.replaceChildren();
+  if (game.done) return;
+  for (let seat = 0; seat < game.n; seat++) {
+    if (!covered && seat === game.p) continue;
+    const count = game.hands[seat].length;
+    const name = mode === 1 ? 'Bot' : 'Sitz ' + (seat + 1);
+    const hand = document.createElement('div');
+    hand.className = 'hidden-seat';
+    const title = document.createElement('div');
+    title.textContent = name + ' · ' + count + (count === 1 ? ' verdeckte Karte' : ' verdeckte Karten');
+    const backs = document.createElement('div');
+    backs.className = 'backs';
+    backs.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < count; i++) {
+      const back = document.createElement('span');
+      back.className = 'back';
+      back.textContent = '✥';
+      backs.append(back);
+    }
+    hand.append(title, backs);
+    row.append(hand);
+  }
+}
+
+function playMove(move) {
+  turn(game, move);
+  group = null;
+  covered = mode > 1;
+  advance();
+  const next = el('controls').querySelector('.handoff, .replay, .choose-card, .hand-actions button');
+  next?.focus({preventScroll: true});
+}
+
+function chooseGroup(card) {
+  group = group === card ? null : card;
+  render();
+  const target = document.querySelector('.targets button, #confirm-action button');
+  const selection = el('controls').querySelector('[aria-pressed="true"]');
+  if (target) target.focus();
+  else if (selection) selection.focus({preventScroll: true});
+  else el('controls').querySelector('.choose-card, .hand-actions button')?.focus({preventScroll: true});
+}
+
+function moveText(move) {
+  const who = game.units[move.t];
+  const target = who ? names[who.c] + ' (Sitz ' + (who.p + 1) + ')' : '';
+  if (move.c === 3) return who ? 'Blick auf ' + target : 'Ohne Blick ausspielen';
+  if (move.c === 4) return who ? target + ' herbeirufen' : 'Ohne Ruf ausspielen';
+  if (move.c < 5) return 'Hier ausspielen';
+  if (move.c === 5) return who.l === move.l ? 'Spiegel an ' + target : target + ' mit Spiegel hierher versetzen';
+  if (move.c === 6) return target + ' verbergen';
+  if (move.c === 7) return 'Vertrag mit ' + target;
+  if (move.c === 8) return target + ' hierher bewegen';
+  return 'Sage hier erzählen';
+}
+
+function drawTargets(available) {
+  const hint = el('target-hint');
+  hint.textContent = '';
+  el('confirm-action').replaceChildren();
+  if (group === null) return;
+  const title = names[group] || ['Reisen', 'Sage erzählen', 'Passen'][group - 8];
+  const effect = hints[group] ? ' ' + hints[group] : '';
+  if (group === 10) {
+    hint.textContent = 'Du hast Passen gewählt.';
+    button(el('confirm-action'), 'Passen bestätigen', () => playMove(available[0]));
+    return;
+  }
+  hint.textContent = title + (available.length ? ' · Wähle ein Ziel auf dem Brett.' : ' · Momentan fehlt ein gültiges Ziel.') + effect;
+  const locations = el('board').children;
+  for (let place = 0; place < locations.length; place++) {
+    const options = available.filter(move => move.l === place);
+    if (!options.length) continue;
+    locations[place].classList.add('has-target');
+    const targets = document.createElement('div');
+    targets.className = 'targets';
+    for (const move of options) {
+      const text = moveText(move);
+      const target = button(targets, text, () => playMove(move));
+      target.setAttribute('aria-label', sites[place] + ' · ' + text);
+    }
+    locations[place].append(targets);
+  }
+}
+
+function render() {
+  const s = game, leader = lead(s.score);
+  el('status').textContent = s.done
+    ? (leader < 0 ? 'Partieende · geteilter Sieg' : 'Sieg für Seite ' + (leader + 1))
+    : 'Runde ' + s.round + ' von 3 · Sitz ' + (s.p + 1) + ' ist am Zug';
+  el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => 'Seite ' + (i + 1) + ': ' + points).join(' / ');
+  el('board').innerHTML = sites.map((name, i) => {
+    const site = orderedCards[8 + i];
+    const figures = s.units.filter(unit => unit.l === i).map(unit =>
+      'S' + (unit.p + 1) + ' · ' + names[unit.c] + (unit.hide ? ' (verborgen)' : '') +
+      (unit.mute ? ' (stumm)' : '') + (unit.mirror ? ' (Spiegel)' : '')
+    );
+    const sideText = (s.saga[i] ? 'Sagenseite' : 'Alltagsseite') + (s.locked[i] ? ' · Ausgang gesperrt' : '');
+    return '<article class="' + (s.saga[i] ? 'saga' : '') + '">' +
+      '<div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
+      '<small>' + sideText + '</small><h3>' + name + '</h3><small>' + legends[i] + '</small>' +
+      (figures.length ? '<p>' + figures.join('<br>') + '</p>' : '<br>') + '<b>Stimmen ' + votes(s, i).join(' / ') + '</b></article>';
+  }).join('');
+  el('history').innerHTML = s.log.map(entry => '<li>' + entry + '</li>').join('');
+  drawHiddenHands();
+  const panel = el('controls');
+  panel.replaceChildren();
+  if (s.done) {
+    drawTargets([]);
+    button(panel, 'Noch einmal spielen', newGame).className = 'replay';
+    return;
+  }
+  if (covered) {
+    drawTargets([]);
+    button(panel, 'Gerät an Sitz ' + (s.p + 1) + ' geben · Hand zeigen', () => {
+      covered = false;
+      render();
+      panel.querySelector('.choose-card, .hand-actions button')?.focus({preventScroll: true});
+    }).className = 'handoff';
+    return;
+  }
+  const heading = document.createElement('h2');
+  heading.textContent = 'Deine Hand';
+  panel.append(heading);
+  const all = moves(s);
+  const shelf = document.createElement('div');
+  shelf.className = 'shelf';
+  panel.append(shelf);
+  for (const card of new Set(s.hands[s.p])) {
+    const entry = document.createElement('div');
+    entry.append(face(card));
+    shelf.append(entry);
+    const count = s.hands[s.p].filter(id => id === card).length;
+    const select = button(entry, 'Auswählen' + (count > 1 ? ' ×' + count : ''), () => chooseGroup(card), group === card);
+    select.className = 'choose-card';
+    select.setAttribute('aria-label', names[card] + ' auswählen');
+  }
+  const actions = document.createElement('div');
+  actions.className = 'hand-actions';
+  panel.append(actions);
+  for (const action of new Set(all.filter(move => move.c >= 8).map(move => move.c))) {
+    button(actions, ['Reisen', 'Sage erzählen', 'Passen'][action - 8], () => chooseGroup(action), group === action);
+  }
+  drawTargets(all.filter(move => move.c === group));
+}
 showcase();for(let i=0;i<cardNames.length;i++)el('printCards').append(face(i));el('new').onclick=newGame;newGame();
 </script></html>
