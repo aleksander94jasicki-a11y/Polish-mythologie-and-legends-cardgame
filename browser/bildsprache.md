@@ -4,8 +4,23 @@ Pan Twardowski ist die freigegebene Referenz. Gouache mit sichtbarem Pinselduktu
 
 Für weitere Motive bleiben Gesicht, Hände und erzählender Gegenstand innerhalb des inneren Bildfelds. Oben und unten Zuschnittreserve einplanen. Titel, Sammlung, Kartentyp, Regeln und Lore setzt die Oberfläche als lesbaren Text. Die vorhandene Probe enthält Beschriftungen; im Spiel erscheint ein Ausschnitt, in der Karteninfo ist das ganze Bild zugänglich.
 
-Sammlung links und Typ rechts erhalten ein Zeichen und den ausgeschriebenen Namen. Der gleiche neutrale Rücken schützt alle verdeckten Handkarten. Im Kartenbuch stehen acht spielbare Karten und drei Schauplätze. Der Browserdruck zeigt sie mit eigenem Textfeld. Für die Offlineansicht mit Illustration den Projektordner herunterladen und index.html öffnen.
+Sammlung links und Typ rechts erhalten ein Zeichen und den ausgeschriebenen Namen. Der gleiche neutrale Rücken schützt alle verdeckten Handkarten. Im Kartenbuch stehen acht Browser-Deckkarten, drei gemeinsame Schauplätze und Skuba aus dem Tischprototyp. Der Browserdruck zeigt sie mit eigenem Textfeld. Für die Offlineansicht mit Illustration den Projektordner herunterladen und index.html öffnen.
 
 ## Nach einem Spieltest einen Text ändern
 
 In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Felder `effect`, `lore`, `collection`, `type`, `name` und `art` sind voneinander unabhängig. `art` verweist auf eine separate Bilddatei oder ist leer. Hand, Kartenbuch, Aktionshinweis und Druckbogen beziehen ihre Texte aus dieser Datei. Für reine Textkorrekturen genügt der Eintrag in `effect`. Wenn sich die tatsächliche Regel ändert, muss auch ihre Ausführung im Regelkern geprüft werden.
+
+## Designregister · 13. Dezember 2026
+
+**4 fertige Illustrationen, 4 vollständig illustrierte und gesetzte Karten.** Im Kartenbuch sind insgesamt 12 Motive gesetzt. 8 davon verwenden die typografische Vorlage. Im Browserduell sind 3 der 11 verwendeten Motive illustriert. Skuba ist im Tischstarter spielbar und im digitalen Kartenbuch und Druckbogen als Tischkarte ausgewiesen.
+
+| Fertig illustriert und gesetzt | Sammlung | Kartentyp | Einsatz |
+|---|---|---|---|
+| Pan Twardowski | Kraków i okolice | Figur | Browser und Tisch |
+| Bazyliszek | Warszawa i Urzecze | Figur | Browser und Tisch |
+| Zwierciadło | Warszawa i Urzecze | Gegenstand | Browser und Tisch |
+| Szewczyk Skuba | Kraków i okolice | Figur | Tisch, digitales Kartenbuch und Druck |
+
+**Typografisch gesetzt, Illustration offen:** Władysław Łokietek, Hejnalista, Świtezianka, Pajęczyna, Cyrograf, Grota Łokietka, Karczma „Rzym” und Wieża mariacka. Diese Zählung umfasst das aktuelle Kartenbuch. Ideenfundus und Spielbalance haben eigene Arbeitsstände.
+
+Die drei neuen [Druckoriginale](../assets/originale/) sind PNGs in 1024 × 1536 Pixeln. Das Spiel lädt die separaten WebP-Fassungen. Die Druckansicht verwendet ebenfalls die Webbilder als Layoutvorschau.

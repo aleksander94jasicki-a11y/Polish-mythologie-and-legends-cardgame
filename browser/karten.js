@@ -15,7 +15,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Schließt beim Eintritt am eigenen Ort einen Vertrag. Ziehe eine Karte, sofern der Stapel eine enthält.",
     "lore": "Twardowski glaubte, der Teufel könne ihn erst in Rom holen. Dann betrat er ein Wirtshaus namens „Rzym“.",
-    "art": "browser/twardowski.webp"
+    "art": "browser/twardowski.webp",
+    "artAlt": "Twardowski bei Kerzenlicht über dem besiegelten Vertrag"
   },
   {
     "id": "hejnalista",
@@ -33,7 +34,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Lässt eine hörbare, sichtbare gegnerische Figur am Ort verstummen. Ein Spiegel wirft den Blick zurück.",
     "lore": "Im Keller am Krzywe Koło genügt eine einzige Begegnung mit seinem Blick.",
-    "art": null
+    "art": "browser/bazyliszek.webp",
+    "artAlt": "Ein geflügelter Basilisk unter dem Gewölbe eines Kellers"
   },
   {
     "id": "switezianka",
@@ -51,7 +53,8 @@ const podaniaCards = [
     "type": "Gegenstand",
     "effect": "An eigene Figur: heilt Verstummen, schützt vor Blicken und erlaubt sofort einen Ortswechsel.",
     "lore": "Ein Spiegel trägt den Blick durch die Dunkelheit zurück zu seinem Ursprung.",
-    "art": null
+    "art": "browser/zwierciadlo.webp",
+    "artAlt": "Im Handspiegel erscheint die Silhouette des Basilisken"
   },
   {
     "id": "pajeczyna",
@@ -97,5 +100,16 @@ const podaniaCards = [
     "effect": "Ein verstummter Blick-Gegner oder der abgebrochene Ruf weckt den Turm. Dann zählt je Seite höchstens eine Stimme.",
     "lore": "Über dem Krakauer Rynek trägt der Wind den Ruf des Trompeters.",
     "art": null
+  },
+  {
+    "id": "szewczyk-skuba",
+    "name": "Szewczyk Skuba",
+    "collection": "Kraków i okolice",
+    "type": "Figur",
+    "effect": "Beim Eintritt darfst du eine gegnerische Bestie von hier an einen anderen Ort locken. Dies ist Bewegung.",
+    "lore": "Der Schuster bereitet in der Krakauer Drachensage einen Köder für den Drachen vom Wawel vor.",
+    "edition": "Tischprototyp",
+    "artAlt": "Der Schuster Skuba näht bei Lampenlicht am Köder für den Drachen",
+    "art": "browser/szewczyk-skuba.webp"
   }
 ];
