@@ -1,5 +1,9 @@
 # Podania
 
+## Im Browser spielen
+
+[Spieldatei öffnen](index.html), über „Download raw file“ speichern und doppelklicken. Solodu­ell gegen den Bot, lokales Spiel zu zweit oder dritt und 2v2 am selben Gerät. [Tests und Regelunterschiede](browser/tests.md).
+
 Ein Kartenduell um drei Orte der polnischen Sagenwelt. Sobald jemand die Geschichte eines Ortes nachspielt, ändert sich dort die Regel für alle.
 
 ## Erste Partie am Tisch

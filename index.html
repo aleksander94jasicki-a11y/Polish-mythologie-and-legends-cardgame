@@ -1,0 +1,81 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Podania · Das Sagenduell</title><style>
+*{box-sizing:border-box}body{margin:0;background:#ede8da;color:#262e29;font:16px/1.45 'Source Sans 3',system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(14px,4vw,48px)}header{border-bottom:3px double #887c63;display:flex;align-items:baseline;gap:1rem}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(40px,8vw,84px);margin:0;color:#19483c;letter-spacing:-.05em}h2{margin-bottom:.35em}button,select{font:inherit;padding:.65rem .85rem;border:1px solid #486457;border-radius:5px;background:#fffaf0;color:#20382e;margin:.17rem;cursor:pointer}button:hover,button[aria-pressed=true]{background:#d6e8d6}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ab532c;outline-offset:2px}.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.7rem}article{border:1px solid #ae9c75;padding:1rem;background:#f9f5e9;border-top:5px solid #9a8763}article.saga{border-top-color:#28735a;background:#e5eee1}h3{margin:.2em 0}small{display:block}summary{cursor:pointer}#actions button{display:block;text-align:left}footer{margin-top:2em}a{color:#225742}#status{font-weight:bold}button.primary{background:#245541;color:white}
+</style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
+<label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
+<details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Jeder Sitz hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Sitz zweimal direkt hintereinander. Zu viert bilden Sitze 1+3 und 2+4 Teams.</p></details>
+<h2 id="status" aria-live="polite"></h2><div id="score"></div><div id="board" class="places"></div><section id="controls"></section><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
+<footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script>
+const names=['Władysław Łokietek','Pan Twardowski','Hejnalista','Bazyliszek','Świtezianka','Zwierciadło','Pajęczyna','Cyrograf'];
+const hints=['Verbirgt sich beim Eintritt.','Schließt beim Eintritt einen Vertrag.','Bricht den Ruf ab: Hier kann bis Rundenende niemand fortziehen.','Lässt eine hörbare, sichtbare gegnerische Figur am Ort verstummen. Ein Spiegel wirft den Blick zurück.','Darf beim Eintritt eine eigene Figur von anderswo herbeirufen.','An eigene Figur: heilt Verstummen, schützt vor Blicken und erlaubt sofort einen Ortswechsel.','Verbirgt eine eigene Figur vor gegnerischer Zielwahl.','Am Ort einer eigenen Figur: Vertrag schließen und zwei Karten ziehen.'];
+const sites=['Grota Łokietka','Karczma „Rzym”','Wieża mariacka'];
+const legends=['Verbergen weckt die Höhle. Verborgene Stimmen zählen dann doppelt.','Ein Vertrag weckt das Wirtshaus. Ein einzelner hörbarer Gast seiner Seite zählt dann doppelt.','Ein verstummter Blick-Gegner oder der abgebrochene Ruf weckt den Turm. Dann zählt je Seite höchstens eine Stimme.'];
+function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+function start(n,seed,first=seed%n){
+ const rand=rng(seed),hands=[],decks=[];
+ for(let p=0;p<n;p++){const d=[0,1,2,3,4,5,6,7,p%2?3:0,p%2?2:1];for(let i=d.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[d[i],d[j]]=[d[j],d[i]]}hands.push(d.splice(0,4));decks.push(d)}
+ return {n,seed,p:first,first,round:1,step:0,hands,decks,units:[],saga:[false,false,false],locked:[false,false,false],score:Array(n===4?2:n).fill(0),log:[],done:false};
+}
+function side(s,p){return s.n===4?p%2:p}
+function votes(s,l){return s.score.map((_,t)=>{const us=s.units.filter(u=>u.l===l&&side(s,u.p)===t);const v=us.reduce((sum,u)=>sum+(u.mute?0:1+Number(l===0&&s.saga[l]&&u.hide)),0);if(!s.saga[l])return v;if(l===1&&us.length===1&&v)return 2;return l===2?Math.min(v,1):v})}
+function lead(v){const m=Math.max(...v);return m&&v.filter(x=>x===m).length===1?v.indexOf(m):-1}
+function moves(s){
+ const a=[],p=s.p;
+ if(s.done)return a;
+ const own=s.units.map((u,i)=>({...u,i})).filter(u=>u.p===p);
+ for(const c of new Set(s.hands[p])){
+ if(c<5)for(let l=0;l<3;l++){const targets=c===3?s.units.map((u,i)=>({...u,i})).filter(u=>side(s,u.p)!==side(s,p)&&u.l===l&&!u.hide&&!u.mute):c===4?own.filter(u=>u.l!==l&&!s.locked[u.l]):[];
+ for(const t of [-1,...targets.map(u=>u.i)])a.push({c,l,t})}
+ else for(const u of own){if(c===6&&u.hide)continue;
+ for(const l of c===5&&!s.locked[u.l]?[0,1,2]:[u.l])a.push({c,l,t:u.i})}
+ }
+ for(const u of own)if(!s.locked[u.l])for(let l=0;l<3;l++)if(l!==u.l)a.push({c:8,l,t:u.i});
+ // A public retelling lets any deck awaken an occupied site at the price of a turn.
+ for(const u of own)if(!s.saga[u.l]&&!a.some(m=>m.c===9&&m.l===u.l))a.push({c:9,l:u.l,t:u.i});
+ a.push({c:10,l:-1,t:-1});return a;
+}
+function draw(s,p,n){s.hands[p].push(...s.decks[p].splice(0,n))}
+function act(s,m){
+ const {c,l,t}=m,p=s.p,u=s.units[t];
+ if(c<8)s.hands[p].splice(s.hands[p].indexOf(c),1);
+ if(c<5){const f={c,l,p,hide:c===0,mute:false,mirror:false};s.units.push(f);
+ if(c===0&&l===0||c===1&&l===1||c===2&&l===2)s.saga[l]=true;
+ if(c===1)draw(s,p,1);
+ if(c===2)s.locked[l]=true;
+ if(c===3&&u){(u.mirror?f:u).mute=true;if(l===2)s.saga[l]=true}
+ if(c===4&&u)u.l=l;
+ }else if(c===5){u.mute=false;u.mirror=true;u.l=l}
+ else if(c===6)u.hide=true;
+ else if(c===7){if(l===1)s.saga[l]=true;draw(s,p,2)}
+ else if(c===8)u.l=l;
+ else if(c===9)s.saga[l]=true;
+ if(s.units.some(f=>f.hide&&f.l===0))s.saga[0]=true;
+}
+function label(s,m){const {c,l,t}=m,u=s.units[t];return (names[c]||['Reisen','Sage erzählen','Passen'][c-8])+(l>=0?' · '+sites[l]:'')+(u?' · '+names[u.c]+' (Sitz '+(u.p+1)+')':'')}
+function turn(s,m){s.log.push('Sitz '+(s.p+1)+' · '+label(s,m));act(s,m);s.step++;
+ if(s.step===2*s.n){for(let l=0;l<3;l++){const w=lead(votes(s,l));if(w>=0)s.score[w]++;s.log.push(sites[l]+' · '+(w>=0?'Ruhm für Seite '+(w+1):'geteilt / leer'))}
+ if(s.round===3){s.done=true;return} s.first=(s.first+1)%s.n;s.p=s.first;s.round++;s.step=0;s.units=[];s.locked.fill(false);for(let p=0;p<s.n;p++)draw(s,p,2)
+ }else if(!(s.n===2&&s.round===3&&s.step===2))s.p=(s.p+1)%s.n}
+function bot(s,rand){const team=side(s,s.p);let best=-Infinity,pick;
+ for(const m of moves(s)){const trial=JSON.parse(JSON.stringify(s));act(trial,m);let value=0;
+ for(let l=0;l<3;l++){const v=votes(trial,l),delta=v[team]-Math.max(...v.filter((_,i)=>i!==team));value+=Math.sign(delta)*3+Math.max(-3,Math.min(3,delta))*.4}
+ value+=trial.hands[s.p].length*.07+trial.units.filter(u=>u.p===s.p&&!u.mute).length*.25+rand()*.35;
+ if(value>best){best=value;pick=m}}
+ return pick}
+
+const el=id=>document.getElementById(id);
+let game,mode,rand,covered,group;
+function newGame(){mode=Number(el('mode').value);const seed=crypto.getRandomValues(new Uint32Array(1))[0];game=start(Math.max(2,mode),seed);rand=rng(seed^7291);covered=mode>1;group=null;advance()}
+function advance(){while(!game.done&&mode===1&&game.p===1)turn(game,bot(game,rand));render()}
+function button(parent,text,click,active){const b=document.createElement('button');b.textContent=text;b.onclick=click;if(active!==undefined)b.setAttribute('aria-pressed',active);parent.append(b);return b}
+function render(){const s=game,leader=lead(s.score);el('status').textContent=s.done?(leader<0?'Partieende · geteilter Sieg':'Sieg für Seite '+(leader+1)):'Runde '+s.round+' von 3 · Sitz '+(s.p+1)+' ist am Zug';
+el('score').textContent='Ruhm · '+s.score.map((x,i)=>'Seite '+(i+1)+': '+x).join('  /  ')+' · Seed '+s.seed;
+el('board').innerHTML=sites.map((name,i)=>'<article class="'+(s.saga[i]?'saga':'')+'"><small>'+(s.saga[i]?'Sagenseite':'Alltagsseite')+(s.locked[i]?' · Ausgang gesperrt':'')+'</small><h3>'+name+'</h3><small>'+legends[i]+'</small><p>'+s.units.filter(u=>u.l===i).map(u=>'S'+(u.p+1)+' · '+names[u.c]+(u.hide?' (verborgen)':'')+(u.mute?' (stumm)':'')+(u.mirror?' (Spiegel)':'')).join('<br>')+'</p><b>Stimmen '+votes(s,i).join(' / ')+'</b></article>').join('');
+el('history').innerHTML=s.log.map(x=>'<li>'+x+'</li>').join('');const panel=el('controls');panel.replaceChildren();if(s.done){button(panel,'Noch einmal spielen',newGame);return}
+if(covered){button(panel,'Gerät an Sitz '+(s.p+1)+' geben · Hand zeigen',()=>{covered=false;render()});return}
+const title=document.createElement('h2');title.textContent='Deine Hand und Aktionen';panel.append(title);const all=moves(s);
+const menu=[...new Set([...s.hands[s.p],...all.filter(m=>m.c>=8).map(m=>m.c)])];
+for(const c of menu){const copies=s.hands[s.p].filter(x=>x===c).length;const b=button(panel,(names[c]||['Reisen','Sage erzählen','Passen'][c-8])+(copies>1?' ×'+copies:''),()=>{group=c;render();el('actions').querySelector('button')?.focus()},group===c);b.title=hints[c]||''}
+if(group!==null){const box=document.createElement('div');box.id='actions';const note=document.createElement('p');note.textContent=(hints[group]||['Eigene Figur versetzen.','Besetzten Ort auf die Sagenseite wenden.','Diese Aktion auslassen.'][group-8])+(all.some(m=>m.c===group)?'':' Momentan fehlt ein gültiges Ziel.');box.append(note);panel.append(box);
+for(const m of all.filter(x=>x.c===group))button(box,label(s,m)+(m.t===-1&&[3,4].includes(m.c)?' · ohne Ziel':''),()=>{turn(s,m);group=null;covered=mode>1;advance()})}}
+el('new').onclick=newGame;newGame();
+</script></html>
