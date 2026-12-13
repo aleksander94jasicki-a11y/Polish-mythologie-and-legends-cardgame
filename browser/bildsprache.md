@@ -12,7 +12,7 @@ In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Feld
 
 ## Designregister · Grundspiel v0.3 · 13. Dezember 2026
 
-Grundspiel v0.4 ergänzt drei Warschauer Orte mit der typografischen Vorlage. Das Kartenbuch umfasst damit 17 Motive.
+Grundspiel v0.4 ergänzt drei Warschauer Orte mit der typografischen Vorlage. Grundspiel v0.5 ergänzt zwölf typografisch gesetzte Karten. Das Kartenbuch umfasst jetzt 29 Motive.
 
 **9 fertige Illustrationen, 9 vollständig illustrierte und gesetzte Karten.** Im Kartenbuch sind insgesamt 14 Motive gesetzt. 5 davon verwenden die typografische Vorlage. Im Browserduell sind 9 der 13 verwendeten Motive illustriert. Świtezianka steht im Kartenbuch und Druckbogen.
 

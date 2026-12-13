@@ -2,7 +2,7 @@
 
 ## Im Browser spielen
 
-Im [Grundspiel 0.4](browser/starter-v0.4.md) bringen Kraków i okolice und Warszawa i Urzecze je drei Ortskarten mit. Das gemeinsame Brett wird zu Beginn aus den Ortskarten gezogen.
+In [Podania 0.5](browser/deckbau-v0.5.md) lassen sich eigene Decks mit Karten aus Kraków und Warszawa bauen und lokal speichern. Fünf Testrezepte stehen neben den beiden [Startern aus 0.4](browser/starter-v0.4.md) zur Auswahl.
 
 [Podania im Browser spielen](https://aleksander94jasicki-a11y.github.io/Polish-mythologie-and-legends-cardgame/). Offline den Projektordner mit `browser/` herunterladen und `index.html` öffnen. [Kartendaten und Bildsprache](browser/bildsprache.md). Solodu­ell gegen den Bot, lokales Spiel zu zweit oder dritt und 2v2 am selben Gerät. [Tests und Regelunterschiede](browser/tests.md).
 

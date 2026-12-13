@@ -160,5 +160,113 @@ const podaniaCards = [
     "effect": "Wendet sich, sobald eine Figur hierher bewegt wird. Auf der Sagenseite zählen nur hörbare Figuren, die seit ihrem Ausspielen hier stehen.",
     "lore": "Die Warschauer Meerjungfrau ist mit der Weichsel verbunden.",
     "art": null
+  },
+  {
+    "id": "lajkonik",
+    "name": "Lajkonik",
+    "collection": "Kraków i okolice",
+    "type": "Figur",
+    "effect": "Beim Eintritt erhält Lajkonik +1 Stimme für diese Runde, wenn deine Seite hier noch keine Figur hat.",
+    "lore": "Der Reiter mit dem Steckenpferd zieht in einem Krakauer Stadtbrauch durch Zwierzyniec.",
+    "art": null
+  },
+  {
+    "id": "jadwiga",
+    "name": "Jadwiga",
+    "collection": "Kraków i okolice",
+    "type": "Figur",
+    "effect": "Beim Eintritt darfst du das Verstummen einer eigenen Figur hier aufheben.",
+    "lore": "Die Krakauer Fußspursage erzählt, wie die Königin einem Steinmetz half.",
+    "art": null
+  },
+  {
+    "id": "wawrzus",
+    "name": "Wawrzuś",
+    "collection": "Kraków i okolice",
+    "type": "Figur",
+    "effect": "Beim Eintritt ziehst du eine Karte, wenn hier schon eine andere hörbare Figur deiner Seite steht.",
+    "lore": "Der Schnitzerjunge aus der Geschichte um den gelben Schuh.",
+    "art": null
+  },
+  {
+    "id": "rekawka",
+    "name": "Rękawka",
+    "collection": "Kraków i okolice",
+    "type": "Fertigkeit",
+    "effect": "Eine eigene Figur erhält +1 Stimme für diese Runde. Ist sie verborgen, ziehst du außerdem eine Karte.",
+    "lore": "Das Krakauer Frühlingsfest am Kopiec Krakusa.",
+    "art": null
+  },
+  {
+    "id": "dzwon-zygmunt",
+    "name": "Dzwon Zygmunt",
+    "collection": "Kraków i okolice",
+    "type": "Fertigkeit",
+    "effect": "Wähle eine eigene Figur. Ihr Ort ist bis Rundenende für Abreisen gesperrt. Ziehe eine Karte.",
+    "lore": "Die große Glocke der Wawelkathedrale.",
+    "art": null
+  },
+  {
+    "id": "czart-z-karczmy",
+    "name": "Czart z karczmy",
+    "collection": "Kraków i okolice",
+    "type": "Figur",
+    "effect": "Optional beim Eintritt: Decke die oberste Karte deines Stapels auf und ziehe sie. Bei einer Fertigkeit erhält der Czart +2 Stimmen für diese Runde. Bei einer anderen Karte verstummt er.",
+    "lore": "Der Teufel nutzt im Wirtshaus den Wortlaut von Twardowskis Pakt.",
+    "art": null
+  },
+  {
+    "id": "wars",
+    "name": "Wars",
+    "collection": "Warszawa i Urzecze",
+    "type": "Figur",
+    "effect": "Beim Eintritt darfst du eine andere eigene Figur von hier an einen anderen Ort bewegen, falls der Ausgang frei ist.",
+    "lore": "Wars gehört mit Sawa zu den Gründungsfiguren der Warschauer Namenssage.",
+    "art": null
+  },
+  {
+    "id": "sawa",
+    "name": "Sawa",
+    "collection": "Warszawa i Urzecze",
+    "type": "Figur",
+    "effect": "Beim Eintritt darfst du eine andere eigene Figur am selben Ort verbergen.",
+    "lore": "Sawa gehört zu den Varianten der Erzählung über den Namen Warszawa.",
+    "art": null
+  },
+  {
+    "id": "straznik-krzywego-kola",
+    "name": "Strażnik z Krzywego Koła",
+    "collection": "Warszawa i Urzecze",
+    "type": "Figur",
+    "effect": "Beim Eintritt endet Verbergen bei allen gegnerischen Figuren an diesem Ort.",
+    "lore": "Ein Wächter an der Gasse des Basilisken. Eigene Figur aus dem Schauplatz der Sage entwickelt.",
+    "art": null
+  },
+  {
+    "id": "tarcza-syrenki",
+    "name": "Tarcza Syrenki",
+    "collection": "Warszawa i Urzecze",
+    "type": "Gegenstand",
+    "effect": "Hebe das Verstummen einer eigenen Figur auf. Sie erhält +1 Stimme für diese Runde.",
+    "lore": "Schild der Warschauer Meerjungfrau.",
+    "art": null
+  },
+  {
+    "id": "grosz-zlotej-kaczki",
+    "name": "Grosz Złotej Kaczki",
+    "collection": "Warszawa i Urzecze",
+    "type": "Fertigkeit",
+    "effect": "Wähle eine eigene Figur und ziehe eine Karte. Wenn sie die einzige Figur deiner Seite am Ort ist, erhält sie +1 Stimme für diese Runde.",
+    "lore": "Eine Münze aus dem Schatz der Goldenen Ente.",
+    "art": null
+  },
+  {
+    "id": "nurt-wisly",
+    "name": "Nurt Wisły",
+    "collection": "Warszawa i Urzecze",
+    "type": "Fertigkeit",
+    "effect": "Bewege eine eigene Figur bei freiem Ausgang an einen anderen Ort. Sie erhält +1 Stimme für diese Runde.",
+    "lore": "Die Strömung der Weichsel als Motiv aus Syrenkas Welt.",
+    "art": null
   }
 ];
