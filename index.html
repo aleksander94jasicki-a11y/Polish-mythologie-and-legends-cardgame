@@ -76,19 +76,172 @@
     #controls .folio > strong { overflow-wrap: anywhere; }
   }
 }
-</style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><aside id="feature" aria-label="Karte im Porträt"></aside><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
+/* Perspective is confined to the game table. */
+@media screen {
+  .duel {
+    --brass: #e6b875;
+    --ink: #281811;
+    background: radial-gradient(ellipse at 50% 0%, #684629, #312015 48%, #20140f);
+    padding: clamp(12px, 2.4vw, 28px);
+    border-color: #78502e;
+  }
+  .duel > #status { margin-bottom: .2em; }
+  .table-help { color: #ecd8b6; font-size: .85rem; margin: .55rem 0; }
+  .table-help kbd { color: #ffdfa3; font: inherit; font-weight: 700; }
+  .table-camera {
+    perspective: 1140px;
+    perspective-origin: 50% 39%;
+    margin: 10px 0 22px;
+    isolation: isolate;
+  }
+  .table-plane {
+    transform: rotateX(17deg);
+    transform-origin: 50% 78%;
+    padding: clamp(12px, 2vw, 24px);
+    border: 3px solid #94633b;
+    border-radius: 18px;
+    box-shadow: 0 11px 0 #402719, 0 14px 0 #ab78471f, 0 25px 24px #090502a8, inset 0 0 35px #130905;
+    background: repeating-linear-gradient(92deg, #5c3b251f 0 2px, transparent 3px 32px),
+      repeating-linear-gradient(0deg, #22120c88 0 2px, transparent 3px 65px),
+      radial-gradient(ellipse at 50% 10%, #795434, #3d271b 72%);
+  }
+  #opponents { margin: 0 0 14px; }
+  .hidden-seat .back {
+    transform: rotateX(-8deg) rotateZ(-4deg);
+    box-shadow: 1px 3px 0 #10180f, 2px 5px 8px #130906aa;
+  }
+  #board article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: clamp(10px, 1.3vw, 17px);
+    border: 3px double #d0a469;
+    background: linear-gradient(155deg, #f1dbac, #be975f);
+  }
+  #board article.saga { background: linear-gradient(145deg, #ece4b5, #a7b084); }
+  #board article.has-target { outline-color: #ffdd91; }
+  #board .card-field {
+    min-height: 114px;
+    margin: 9px 0;
+    border: 1px dashed #89613b;
+    border-radius: 7px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 58px), 75px));
+    gap: 6px;
+    align-content: center;
+    justify-content: center;
+    background: #63462517;
+    box-shadow: inset 0 2px 9px #62452338;
+  }
+  #board .card-field:empty::after {
+    content: '✥';
+    color: #97704a;
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  .field-card {
+    margin: 0;
+    border: 2px solid #ad8648;
+    border-radius: 4px;
+    background: #263a30;
+    color: #f9e7bf;
+    box-shadow: 0 3px 0 #4b301d, 0 6px 6px #432c1e77;
+    text-align: center;
+    overflow: hidden;
+  }
+  .field-picture {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 5 / 4;
+    font-size: 1.5rem;
+    font-family: Georgia, serif;
+    background: #46614c;
+    overflow: hidden;
+  }
+  .field-picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .field-card figcaption { padding: 3px; overflow-wrap: anywhere; font-size: .7rem; line-height: 1.16; }
+  .field-card small { font-size: .62rem; }
+  #board .targets button { min-height: 38px; }
+  .duel:focus-visible, #board article:focus-visible,
+  .duel button:focus-visible {
+    outline: 3px solid #fff5cc;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #23594f;
+  }
+  #controls { margin-top: 10px; }
+  #controls .shelf {
+    perspective: 860px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 8px 5px;
+  }
+  #controls .hand-card {
+    flex: 0 0 clamp(112px, 12vw, 152px);
+    max-width: 100%;
+    position: relative;
+    transform: translateY(var(--lift)) rotateZ(var(--fan)) rotateX(-9deg);
+    transform-origin: 50% 70%;
+    transition: transform .18s ease;
+  }
+  #controls .hand-card:focus-within,
+  #controls .hand-card:hover,
+  #controls .hand-card:has([aria-pressed=true]) {
+    z-index: 2;
+    transform: translateY(-12px) rotateX(0deg);
+  }
+  #controls .hand-card .folio { box-shadow: 0 5px 0 #3b2818, 0 13px 18px #150a06c4; }
+  #controls .hand-card:has([aria-pressed=true]) .folio { outline: 3px solid #ffc778; }
+  #controls .hand-card .picture { cursor: pointer; aspect-ratio: 4 / 4.5; }
+  #controls .hand-card .choose-card { margin-top: 8px; }
+  #controls .hand-card .reading { position: absolute; inset: auto 0 100%; z-index: 3; box-shadow: 0 3px 12px #1c130f; }
+  @media (min-width: 691px) and (max-height: 1000px) {
+    main { padding-block: 12px; }
+    header h1 { font-size: clamp(40px, 4.8vw, 58px); }
+    header + p { margin-block: .4rem; }
+    .duel { padding-block: 12px; }
+    .table-camera { margin-block: 5px 16px; }
+    .table-plane { padding-block: 10px; }
+    #opponents { margin-bottom: 7px; }
+    #board .card-field { min-height: 74px; }
+    #controls h2 { margin-top: .45em; }
+    #controls .shelf { padding-top: 9px; }
+    #controls .hand-card { flex-basis: clamp(104px, 10vw, 125px); }
+  }
+  @media (max-width: 690px) {
+    .table-plane { transform: none; border-radius: 9px; padding: 8px; }
+    #board { grid-template-columns: 1fr; }
+    #board .card-field { min-height: 62px; }
+    #controls .shelf { gap: 10px; padding: 10px 2px; }
+    #controls .hand-card { flex: 0 1 calc(50% - 5px); transform: none; }
+    #controls .hand-card:focus-within,
+    #controls .hand-card:hover,
+    #controls .hand-card:has([aria-pressed=true]) { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { #controls .hand-card { transition: none; } }
+}
+</style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
 <label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><label>Starter für Sitz 1 <select id="starter"><option value="0">Kraków i okolice</option><option value="1">Warszawa i Urzecze</option></select></label><button id="new" class="primary">Neue Partie</button>
 <details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Jeder Sitz hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Sitz zweimal direkt hintereinander. Zu viert bilden Sitze 1+3 und 2+4 Teams und jedes Team bekommt beide Starter. Zu dritt teilen sich Sitz 1 und Sitz 3 dieselbe Starterliste.</p></details>
-<section class="duel" aria-label="Spieltisch">
+<section id="duel-table" class="duel" aria-label="Spieltisch" aria-describedby="table-help" tabindex="0">
   <h2 id="status" aria-live="polite"></h2>
   <div id="score"></div>
-  <div id="opponents" aria-label="Verdeckte Hände"></div>
-  <div id="board" class="places" aria-label="Schauplätze"></div>
+  <p id="table-help" class="table-help"><kbd>W A S D</kbd> bewegen · <kbd>Leertaste</kbd> wählen und spielen · <kbd>Esc</kbd> abbrechen</p>
+  <div class="table-camera">
+    <div class="table-plane">
+      <div id="opponents" aria-label="Verdeckte Hände"></div>
+      <div id="board" class="places" aria-label="Schauplätze"></div>
+    </div>
+  </div>
   <p id="target-hint" aria-live="polite"></p>
   <section id="controls" aria-label="Hand und Aktionen"></section>
   <div id="confirm-action"></div>
 </section><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
-<details class="catalog"><summary>Kartenbuch · alle 14 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.3.js"></script><script>
+<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 14 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.3.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteIds = podaniaStarter.sharedSites;
 const sites = siteIds.map(id => byId.get(id).name);
@@ -304,12 +457,14 @@ function playMove(move) {
   next?.focus({preventScroll: true});
 }
 
-function chooseGroup(card) {
+function chooseGroup(card, keepFocus = false) {
   group = group === card ? null : card;
   render();
   const target = document.querySelector('.targets button, #confirm-action button');
   const selection = el('controls').querySelector('[aria-pressed="true"]');
-  if (target) target.focus();
+  if (keepFocus) {
+    [...el('controls').querySelectorAll('[data-choice]')].find(node => node.dataset.choice === card)?.focus();
+  } else if (target) target.focus();
   else if (selection) selection.focus({preventScroll: true});
   else el('controls').querySelector('.choose-card, .hand-actions button')?.focus({preventScroll: true});
 }
@@ -346,6 +501,7 @@ function drawTargets(available) {
     const options = available.filter(move => move.l === place);
     if (!options.length) continue;
     locations[place].classList.add('has-target');
+    locations[place].tabIndex = -1;
     const targets = document.createElement('div');
     targets.className = 'targets';
     for (const move of options) {
@@ -357,6 +513,100 @@ function drawTargets(available) {
   }
 }
 
+function drawFieldCard(unit) {
+  const card = byId.get(unit.c);
+  const figure = document.createElement('figure');
+  figure.className = 'field-card';
+  const picture = document.createElement('div');
+  picture.className = 'field-picture';
+  picture.setAttribute('aria-hidden', 'true');
+  if (card.art) {
+    const img = document.createElement('img');
+    img.src = card.art;
+    img.alt = '';
+    picture.append(img);
+  } else {
+    picture.textContent = typeMarks[card.type];
+  }
+  const caption = document.createElement('figcaption');
+  caption.textContent = card.name;
+  const details = document.createElement('small');
+  details.textContent = ['Sitz ' + (unit.p + 1), unit.hide && 'verborgen', unit.mute && 'stumm', unit.mirror && 'Spiegel'].filter(Boolean).join(' · ');
+  caption.append(details);
+  figure.append(picture, caption);
+  return figure;
+}
+
+function drawBoardCards() {
+  const places = [...el('board').children];
+  for (const unit of game.units) places[unit.l].querySelector('.card-field').append(drawFieldCard(unit));
+}
+
+function moveTableFocus(current, key) {
+  const hand = [...el('controls').querySelectorAll('.choose-card, .hand-actions button'),
+    ...el('confirm-action').querySelectorAll('button')];
+  const places = [...el('board').children];
+  const legal = places.filter(place => place.classList.contains('has-target'));
+  const available = legal.length ? legal : places;
+  const field = current.closest('#board article');
+  const handIndex = hand.indexOf(current);
+  const horizontal = key === 'a' || key === 'd';
+  const direction = key === 'a' || key === 'w' ? -1 : 1;
+  const step = (items, index) => items[Math.max(0, Math.min(items.length - 1, index + direction))];
+  const focusField = place => place?.querySelector('.targets button') || place;
+  const centerX = node => {
+    const box = node.getBoundingClientRect();
+    return box.left + box.width / 2;
+  };
+  const closest = (items, node) => {
+    const x = centerX(node);
+    return items.reduce((best, item) => !best || Math.abs(centerX(item) - x) < Math.abs(centerX(best) - x) ? item : best, null);
+  };
+
+  if (handIndex >= 0) {
+    if (horizontal) return step(hand, handIndex);
+    if (key === 'w') return focusField(closest(available, current));
+  } else if (field) {
+    if (horizontal) return focusField(step(available, available.indexOf(field)));
+    const choices = [...field.querySelectorAll('.targets button')];
+    const index = choices.indexOf(current);
+    if (key === 'w' && index > 0) return choices[index - 1];
+    if (key === 's') return choices[index + 1] || closest(hand, field);
+  } else if (current === el('duel-table')) {
+    if (key === 's') return hand[0];
+    return focusField(available[key === 'a' ? 0 : available.length - 1] || available[0]);
+  }
+  return null;
+}
+
+function handleTableKeys(event) {
+  const current = event.target;
+  if (game.done || covered || event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+      current.closest('input, select, textarea, a, [contenteditable], .inspect')) return;
+  const key = event.key.toLowerCase();
+  if (key === 'escape' && group !== null) {
+    const active = el('controls').querySelector('[aria-pressed="true"]');
+    const label = active?.getAttribute('aria-label') || active?.textContent;
+    group = null;
+    render();
+    const controls = [...el('controls').querySelectorAll('.choose-card, .hand-actions button')];
+    (controls.find(node => (node.getAttribute('aria-label') || node.textContent) === label) || el('duel-table')).focus();
+    event.preventDefault();
+    return;
+  }
+  if (key === ' ' && current.matches('.choose-card, .hand-actions button')) {
+    event.preventDefault();
+    if (!event.repeat) chooseGroup(current.dataset.choice, true);
+    return;
+  }
+  if (!['w', 'a', 's', 'd'].includes(key)) return;
+  const next = moveTableFocus(current, key);
+  if (next) {
+    event.preventDefault();
+    next.focus();
+  }
+}
+
 function render() {
   const s = game, leader = lead(s.score);
   el('status').textContent = s.done
@@ -365,16 +615,13 @@ function render() {
   el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => 'Seite ' + (i + 1) + ': ' + points).join(' / ');
   el('board').innerHTML = sites.map((name, i) => {
     const site = byId.get(siteIds[i]);
-    const figures = s.units.filter(unit => unit.l === i).map(unit =>
-      'S' + (unit.p + 1) + ' · ' + cardName(unit.c) + (unit.hide ? ' (verborgen)' : '') +
-      (unit.mute ? ' (stumm)' : '') + (unit.mirror ? ' (Spiegel)' : '')
-    );
     const sideText = (s.saga[i] ? 'Sagenseite' : 'Alltagsseite') + (s.locked[i] ? ' · Ausgang gesperrt' : '');
-    return '<article class="' + (s.saga[i] ? 'saga' : '') + '">' +
+    return '<article tabindex="0" aria-label="' + name + '" class="' + (s.saga[i] ? 'saga' : '') + '">' +
       '<div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
       '<small>' + sideText + '</small><h3>' + name + '</h3><small>' + legends[i] + '</small>' +
-      (figures.length ? '<p>' + figures.join('<br>') + '</p>' : '<br>') + '<b>Stimmen ' + votes(s, i).join(' / ') + '</b></article>';
+      '<div class="card-field" aria-label="Ausgespielte Figuren"></div><b>Stimmen ' + votes(s, i).join(' / ') + '</b></article>';
   }).join('');
+  drawBoardCards();
   el('history').innerHTML = s.log.map(entry => '<li>' + entry + '</li>').join('');
   drawHiddenHands();
   const panel = el('controls');
@@ -400,22 +647,31 @@ function render() {
   const shelf = document.createElement('div');
   shelf.className = 'shelf';
   panel.append(shelf);
-  for (const card of new Set(s.hands[s.p])) {
+  const hand = [...new Set(s.hands[s.p])];
+  for (const [index, card] of hand.entries()) {
     const entry = document.createElement('div');
-    entry.append(face(byId.get(card)));
+    const offset = index - (hand.length - 1) / 2;
+    entry.className = 'hand-card';
+    entry.style.setProperty('--fan', offset * 4 + 'deg');
+    entry.style.setProperty('--lift', Math.abs(offset) * 3 - 8 + 'px');
+    const front = face(byId.get(card));
+    front.querySelector('.picture').onclick = () => chooseGroup(card);
+    entry.append(front);
     shelf.append(entry);
     const count = s.hands[s.p].filter(id => id === card).length;
     const select = button(entry, 'Auswählen' + (count > 1 ? ' ×' + count : ''), () => chooseGroup(card), group === card);
     select.className = 'choose-card';
+    select.dataset.choice = card;
     select.setAttribute('aria-label', cardName(card) + ' auswählen');
   }
   const actions = document.createElement('div');
   actions.className = 'hand-actions';
   panel.append(actions);
   for (const action of new Set(all.filter(move => Object.hasOwn(actionNames, move.c)).map(move => move.c))) {
-    button(actions, actionNames[action], () => chooseGroup(action), group === action);
+    button(actions, actionNames[action], () => chooseGroup(action), group === action).dataset.choice = action;
   }
   drawTargets(all.filter(move => move.c === group));
 }
-showcase();for(const card of orderedCards)el('printCards').append(face(card));el('new').onclick=newGame;newGame();
+showcase();for(const card of orderedCards)el('printCards').append(face(card));el('duel-table').addEventListener('keydown', handleTableKeys);
+el('new').onclick=newGame;newGame();
 </script></html>
