@@ -1,4 +1,6 @@
-# Browserfassung · Spieltest
+# Browserfassung · Spieltest vor den Regionalstartern
+
+Die aktuellen Ergebnisse und Regeltexte stehen unter [Grundspiel 0.3](starter-v0.3.md).
 
 Die [Spieldatei](../index.html) enthält Regelkern und Oberfläche. Herunterladen und in einem Browser öffnen. Ohne Build oder Abhängigkeiten. Zum Wiederholen der Simulation im Repository `node browser/playtest.cjs` ausführen. Das Tischspiel bleibt unter [prototyp](../prototyp/regeln.md).
 

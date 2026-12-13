@@ -109,10 +109,29 @@ const podaniaCards = [
     "name": "Szewczyk Skuba",
     "collection": "Kraków i okolice",
     "type": "Figur",
-    "effect": "Beim Eintritt darfst du eine gegnerische Bestie von hier an einen anderen Ort locken. Dies ist Bewegung.",
+    "effect": "Beim Eintritt darfst du einen sichtbaren gegnerischen Bazyliszek von hier an einen anderen Ort locken, sofern der Ausgang frei ist.",
     "lore": "Der Schuster bereitet in der Krakauer Drachensage einen Köder für den Drachen vom Wawel vor.",
-    "edition": "Tischprototyp",
     "artAlt": "Der Schuster Skuba näht bei Lampenlicht am Köder für den Drachen",
     "art": "browser/szewczyk-skuba.webp"
+  },
+  {
+    "id": "syrenka-warszawska",
+    "name": "Syrenka Warszawska",
+    "collection": "Warszawa i Urzecze",
+    "type": "Figur",
+    "effect": "Beim Eintritt darfst du eine eigene Figur mit freiem Ausgang von einem anderen Ort hierher rufen.",
+    "lore": "Die Warschauer Meerjungfrau verteidigt die Stadt mit Schwert und Schild.",
+    "art": "browser/syrenka-warszawska.webp",
+    "artAlt": "Die Warschauer Meerjungfrau mit Schwert und Schild."
+  },
+  {
+    "id": "zlota-kaczka",
+    "name": "Złota Kaczka",
+    "collection": "Warszawa i Urzecze",
+    "type": "Figur",
+    "effect": "Beim Eintritt an einen leeren Ort ziehst du eine Karte, sofern dein Stapel eine enthält.",
+    "lore": "In den Gewölben des Ostrogski-Palasts verspricht die goldene Ente Reichtum unter einer Bedingung.",
+    "art": "browser/zlota-kaczka.webp",
+    "artAlt": "Eine goldene Ente in einem dunklen Gewölbe."
   }
 ];

@@ -77,8 +77,8 @@
   }
 }
 </style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><aside id="feature" aria-label="Karte im Porträt"></aside><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
-<label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
-<details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Jeder Sitz hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Sitz zweimal direkt hintereinander. Zu viert bilden Sitze 1+3 und 2+4 Teams.</p></details>
+<label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><label>Starter für Sitz 1 <select id="starter"><option value="0">Kraków i okolice</option><option value="1">Warszawa i Urzecze</option></select></label><button id="new" class="primary">Neue Partie</button>
+<details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Jeder Sitz hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Sitz zweimal direkt hintereinander. Zu viert bilden Sitze 1+3 und 2+4 Teams und jedes Team bekommt beide Starter. Zu dritt teilen sich Sitz 1 und Sitz 3 dieselbe Starterliste.</p></details>
 <section class="duel" aria-label="Spieltisch">
   <h2 id="status" aria-live="polite"></h2>
   <div id="score"></div>
@@ -88,61 +88,129 @@
   <section id="controls" aria-label="Hand und Aktionen"></section>
   <div id="confirm-action"></div>
 </section><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
-<details class="catalog"><summary>Kartenbuch · alle 12 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script>
+<details class="catalog"><summary>Kartenbuch · alle 14 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.3.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
-const deckCardIds = ["wladyslaw-lokietek","pan-twardowski","hejnalista","bazyliszek","switezianka","zwierciadlo","pajeczyna","cyrograf"];
-const siteIds = ["grota-lokietka","karczma-rzym","wieza-mariacka"];
-const orderedCards = [...deckCardIds, ...siteIds, 'szewczyk-skuba'].map(id => byId.get(id));
-const names = deckCardIds.map(id => byId.get(id).name);
-const hints = deckCardIds.map(id => byId.get(id).effect);
+const siteIds = podaniaStarter.sharedSites;
 const sites = siteIds.map(id => byId.get(id).name);
 const legends = siteIds.map(id => byId.get(id).effect);
+const orderedCards = [...podaniaCards];
+const actionNames = {reposition: 'Reisen', retell: 'Sage erzählen', pass: 'Passen'};
+const cardName = id => byId.get(id)?.name ?? actionNames[id];
+const isFigure = id => byId.get(id)?.type === 'Figur';
+const waterGuide = id => id === 'switezianka' || id === 'syrenka-warszawska';
+function seatDeck(n, seat, firstDeck) {
+  return podaniaStarter.decks[((n === 4 && seat >= 2 ? seat + 1 : seat) + firstDeck) % 2];
+}
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
-function start(n,seed,first=seed%n){
- const rand=rng(seed),hands=[],decks=[];
- for(let p=0;p<n;p++){const d=[0,1,2,3,4,5,6,7,p%2?3:0,p%2?2:1];for(let i=d.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[d[i],d[j]]=[d[j],d[i]]}hands.push(d.splice(0,4));decks.push(d)}
- return {n,seed,p:first,first,round:1,step:0,hands,decks,units:[],saga:[false,false,false],locked:[false,false,false],score:Array(n===4?2:n).fill(0),log:[],done:false};
+function start(n, seed, first = seed % n, firstDeck = 0) {
+  const rand = rng(seed), hands = [], decks = [], starters = [];
+  for (let seat = 0; seat < n; seat++) {
+    const starter = seatDeck(n, seat, firstDeck);
+    starters.push(starter.id);
+    const deck = Object.entries(starter.cards).flatMap(([id, copies]) => Array(copies).fill(id));
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    hands.push(deck.splice(0, 4));
+    decks.push(deck);
+  }
+  return {n,seed,p:first,first,round:1,step:0,hands,decks,starters,units:[],saga:[false,false,false],locked:[false,false,false],score:Array(n===4?2:n).fill(0),log:[],done:false};
 }
 function side(s,p){return s.n===4?p%2:p}
 function votes(s,l){return s.score.map((_,t)=>{const us=s.units.filter(u=>u.l===l&&side(s,u.p)===t);const v=us.reduce((sum,u)=>sum+(u.mute?0:1+Number(l===0&&s.saga[l]&&u.hide)),0);if(!s.saga[l])return v;if(l===1&&us.length===1&&v)return 2;return l===2?Math.min(v,1):v})}
 function lead(v){const m=Math.max(...v);return m&&v.filter(x=>x===m).length===1?v.indexOf(m):-1}
-function moves(s){
- const a=[],p=s.p;
- if(s.done)return a;
- const own=s.units.map((u,i)=>({...u,i})).filter(u=>u.p===p);
- for(const c of new Set(s.hands[p])){
- if(c<5)for(let l=0;l<3;l++){const targets=c===3?s.units.map((u,i)=>({...u,i})).filter(u=>side(s,u.p)!==side(s,p)&&u.l===l&&!u.hide&&!u.mute):c===4?own.filter(u=>u.l!==l&&!s.locked[u.l]):[];
- for(const t of [-1,...targets.map(u=>u.i)])a.push({c,l,t})}
- else for(const u of own){if(c===6&&u.hide)continue;
- for(const l of c===5&&!s.locked[u.l]?[0,1,2]:[u.l])a.push({c,l,t:u.i})}
- }
- for(const u of own)if(!s.locked[u.l])for(let l=0;l<3;l++)if(l!==u.l)a.push({c:8,l,t:u.i});
- // A public retelling lets any deck awaken an occupied site at the price of a turn.
- for(const u of own)if(!s.saga[u.l]&&!a.some(m=>m.c===9&&m.l===u.l))a.push({c:9,l:u.l,t:u.i});
- a.push({c:10,l:-1,t:-1});return a;
+
+function moves(s) {
+  if (s.done) return [];
+  const actions = [];
+  const figures = s.units.map((unit, i) => ({...unit, i}));
+  const own = figures.filter(unit => unit.p === s.p);
+  for (const c of new Set(s.hands[s.p])) {
+    if (isFigure(c)) {
+      for (let l = 0; l < sites.length; l++) {
+        actions.push({c,l,t:-1});
+        const targets = c === 'bazyliszek'
+          ? figures.filter(unit => side(s,unit.p) !== side(s,s.p) && unit.l === l && !unit.hide && !unit.mute)
+          : waterGuide(c) ? own.filter(unit => unit.l !== l && !s.locked[unit.l]) : [];
+        for (const unit of targets) actions.push({c,l,t:unit.i});
+        if (c === 'szewczyk-skuba' && !s.locked[l]) {
+          for (const beast of figures.filter(unit => unit.c === 'bazyliszek' && unit.l === l && side(s,unit.p) !== side(s,s.p) && !unit.hide)) {
+            for (let destination = 0; destination < sites.length; destination++) {
+              if (destination !== l) actions.push({c,l,t:beast.i,destination});
+            }
+          }
+        }
+      }
+    } else {
+      for (const unit of own) {
+        if (c === 'pajeczyna' && unit.hide) continue;
+        const destinations = c === 'zwierciadlo' && !s.locked[unit.l] ? sites.map((_,i) => i) : [unit.l];
+        for (const l of destinations) actions.push({c,l,t:unit.i});
+      }
+    }
+  }
+  for (const unit of own) {
+    if (!s.locked[unit.l]) {
+      for (let l = 0; l < sites.length; l++) if (l !== unit.l) actions.push({c:'reposition',l,t:unit.i});
+    }
+    if (!s.saga[unit.l] && !actions.some(move => move.c === 'retell' && move.l === unit.l)) {
+      actions.push({c:'retell',l:unit.l,t:unit.i});
+    }
+  }
+  actions.push({c:'pass',l:-1,t:-1});
+  return actions;
 }
 function draw(s,p,n){s.hands[p].push(...s.decks[p].splice(0,n))}
-function act(s,m){
- const {c,l,t}=m,p=s.p,u=s.units[t];
- if(c<8)s.hands[p].splice(s.hands[p].indexOf(c),1);
- if(c<5){const f={c,l,p,hide:c===0,mute:false,mirror:false};s.units.push(f);
- if(c===0&&l===0||c===1&&l===1||c===2&&l===2)s.saga[l]=true;
- if(c===1)draw(s,p,1);
- if(c===2)s.locked[l]=true;
- if(c===3&&u){(u.mirror?f:u).mute=true;if(l===2)s.saga[l]=true}
- if(c===4&&u)u.l=l;
- }else if(c===5){u.mute=false;u.mirror=true;u.l=l}
- else if(c===6)u.hide=true;
- else if(c===7){if(l===1)s.saga[l]=true;draw(s,p,2)}
- else if(c===8)u.l=l;
- else if(c===9)s.saga[l]=true;
- if(s.units.some(f=>f.hide&&f.l===0))s.saga[0]=true;
+function act(s, move) {
+  const {c,l,t,destination} = move, p = s.p, target = s.units[t];
+  if (byId.has(c)) s.hands[p].splice(s.hands[p].indexOf(c), 1);
+  if (isFigure(c)) {
+    const wasEmpty = !s.units.some(unit => unit.l === l);
+    const figure = {c,l,p,hide:c === 'wladyslaw-lokietek',mute:false,mirror:false};
+    s.units.push(figure);
+    if (c === 'pan-twardowski') {
+      if (l === 1) s.saga[l] = true;
+      draw(s,p,1);
+    }
+    if (c === 'hejnalista') {
+      s.locked[l] = true;
+      if (l === 2) s.saga[l] = true;
+    }
+    if (c === 'bazyliszek' && target) {
+      (target.mirror ? figure : target).mute = true;
+      if (l === 2) s.saga[l] = true;
+    }
+    if (waterGuide(c) && target) target.l = l;
+    if (c === 'szewczyk-skuba' && target) target.l = destination;
+    if (c === 'zlota-kaczka' && wasEmpty) draw(s,p,1);
+  } else if (c === 'zwierciadlo') {
+    target.mute = false;
+    target.mirror = true;
+    target.l = l;
+  } else if (c === 'pajeczyna') {
+    target.hide = true;
+  } else if (c === 'cyrograf') {
+    if (l === 1) s.saga[l] = true;
+    draw(s,p,2);
+  } else if (c === 'reposition') {
+    target.l = l;
+  } else if (c === 'retell') {
+    s.saga[l] = true;
+  }
+  if (s.units.some(unit => unit.hide && unit.l === 0)) s.saga[0] = true;
 }
-function label(s,m){const {c,l,t}=m,u=s.units[t];return (names[c]||['Reisen','Sage erzählen','Passen'][c-8])+(l>=0?' · '+sites[l]:'')+(u?' · '+names[u.c]+' (Sitz '+(u.p+1)+')':'')}
+function label(s, move) {
+  const {c,l,t,destination} = move, target = s.units[t];
+  return cardName(c) + (l >= 0 ? ' · ' + sites[l] : '') +
+    (target ? ' · ' + cardName(target.c) + ' (Sitz ' + (target.p + 1) + ')' : '') +
+    (destination !== undefined ? ' → ' + sites[destination] : '');
+}
 function turn(s,m){s.log.push('Sitz '+(s.p+1)+' · '+label(s,m));act(s,m);s.step++;
  if(s.step===2*s.n){for(let l=0;l<3;l++){const w=lead(votes(s,l));if(w>=0)s.score[w]++;s.log.push(sites[l]+' · '+(w>=0?'Ruhm für Seite '+(w+1):'geteilt / leer'))}
  if(s.round===3){s.done=true;return} s.first=(s.first+1)%s.n;s.p=s.first;s.round++;s.step=0;s.units=[];s.locked.fill(false);for(let p=0;p<s.n;p++)draw(s,p,2)
  }else if(!(s.n===2&&s.round===3&&s.step===2))s.p=(s.p+1)%s.n}
+
 function bot(s,rand){const team=side(s,s.p);let best=-Infinity,pick;
  for(const m of moves(s)){const trial=JSON.parse(JSON.stringify(s));act(trial,m);let value=0;
  for(let l=0;l<3;l++){const v=votes(trial,l),delta=v[team]-Math.max(...v.filter((_,i)=>i!==team));value+=Math.sign(delta)*3+Math.max(-3,Math.min(3,delta))*.4}
@@ -150,14 +218,15 @@ function bot(s,rand){const team=side(s,s.p);let best=-Infinity,pick;
  if(value>best){best=value;pick=m}}
  return pick}
 
+
 const el=id=>document.getElementById(id);
 const collectionMarks={'Kraków i okolice':'♜','Warszawa i Urzecze':'≈','Legendy Polski':'✶'};
 const typeMarks={Figur:'♟',Gegenstand:'◇',Fertigkeit:'✧',Ort:'⌂'};
-const cardNames=orderedCards.map(card=>card.name);
-function face(i){
- const {id,name,collection,type,lore,effect,art,artAlt,edition}=orderedCards[i],node=document.createElement('div');node.dataset.card=id;
+
+function face(card){
+ const {id,name,collection,type,lore,effect,art,artAlt,edition}=card,node=document.createElement('div');node.dataset.card=id;
  node.className='folio'+(art?' painted':'');
- node.innerHTML='<div class="corners"><span>'+collectionMarks[collection]+' '+collection+'</span><span>'+typeMarks[type]+' '+type+'</span></div><div class="picture">'+(art?'<img src="'+art+'" alt="'+artAlt+'" decoding="async">':'<span aria-hidden="true">'+cardNames[i].split(' ').map(x=>x[0]).slice(0,2).join('')+'</span>')+'</div><strong>'+cardNames[i]+'</strong><button type="button" class="inspect" aria-label="Karteninfo: '+cardNames[i]+'" aria-expanded="false">ⓘ Info</button><div class="reading"><b>Effekt</b><p>'+effect+'</p><b>Lore</b><p>'+lore+'</p></div>';
+ node.innerHTML='<div class="corners"><span>'+collectionMarks[collection]+' '+collection+'</span><span>'+typeMarks[type]+' '+type+'</span></div><div class="picture">'+(art?'<img src="'+art+'" alt="'+artAlt+'" decoding="async">':'<span aria-hidden="true">'+name.split(' ').map(x=>x[0]).slice(0,2).join('')+'</span>')+'</div><strong>'+name+'</strong><button type="button" class="inspect" aria-label="Karteninfo: '+name+'" aria-expanded="false">ⓘ Info</button><div class="reading"><b>Effekt</b><p>'+effect+'</p><b>Lore</b><p>'+lore+'</p></div>';
  if(art){const full=document.createElement('a');full.href=art;full.target='_blank';full.rel='noopener';full.textContent='Ganze Illustration ansehen';node.querySelector('.reading').append(full)}
  if(edition){const tag=document.createElement('small');tag.textContent=edition;tag.className='edition';node.querySelector('.corners').after(tag)}
  const info=node.querySelector('.inspect'),reading=node.querySelector('.reading');reading.id='detail-'+(++detailId);info.setAttribute('aria-controls',reading.id);
@@ -166,7 +235,7 @@ function face(i){
  return node;
 }
 let detailId=0;
-function showcase(){const gallery=el('collection');for(let i=0;i<cardNames.length;i++)gallery.append(face(i));el('feature').append(face(1))}
+function showcase(){const gallery=el('collection');for(const card of orderedCards)gallery.append(face(card));el('feature').append(face(byId.get('pan-twardowski')))}
 
 
 let game, mode, rand, covered, group;
@@ -174,7 +243,7 @@ let game, mode, rand, covered, group;
 function newGame() {
   mode = Number(el('mode').value);
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  game = start(Math.max(2, mode), seed);
+  game = start(Math.max(2, mode), seed, undefined, Number(el('starter').value));
   rand = rng(seed ^ 7291);
   covered = mode > 1;
   group = null;
@@ -196,6 +265,10 @@ function button(parent, text, click, active) {
   return node;
 }
 
+function starterTitle(seat) {
+  return podaniaStarter.decks.find(deck => deck.id === game.starters[seat]).title;
+}
+
 function drawHiddenHands() {
   const row = el('opponents');
   row.replaceChildren();
@@ -207,7 +280,7 @@ function drawHiddenHands() {
     const hand = document.createElement('div');
     hand.className = 'hidden-seat';
     const title = document.createElement('div');
-    title.textContent = name + ' · ' + count + (count === 1 ? ' verdeckte Karte' : ' verdeckte Karten');
+    title.textContent = name + ' · ' + starterTitle(seat) + ' · ' + count + (count === 1 ? ' verdeckte Karte' : ' verdeckte Karten');
     const backs = document.createElement('div');
     backs.className = 'backs';
     backs.setAttribute('aria-hidden', 'true');
@@ -243,14 +316,15 @@ function chooseGroup(card) {
 
 function moveText(move) {
   const who = game.units[move.t];
-  const target = who ? names[who.c] + ' (Sitz ' + (who.p + 1) + ')' : '';
-  if (move.c === 3) return who ? 'Blick auf ' + target : 'Ohne Blick ausspielen';
-  if (move.c === 4) return who ? target + ' herbeirufen' : 'Ohne Ruf ausspielen';
-  if (move.c < 5) return 'Hier ausspielen';
-  if (move.c === 5) return who.l === move.l ? 'Spiegel an ' + target : target + ' mit Spiegel hierher versetzen';
-  if (move.c === 6) return target + ' verbergen';
-  if (move.c === 7) return 'Vertrag mit ' + target;
-  if (move.c === 8) return target + ' hierher bewegen';
+  const target = who ? cardName(who.c) + ' (Sitz ' + (who.p + 1) + ')' : '';
+  if (move.c === 'bazyliszek') return who ? 'Blick auf ' + target : 'Ohne Blick ausspielen';
+  if (waterGuide(move.c)) return who ? target + ' herbeirufen' : 'Ohne Ruf ausspielen';
+  if (move.c === 'szewczyk-skuba') return who ? target + ' nach ' + sites[move.destination] + ' locken' : 'Ohne Köder ausspielen';
+  if (isFigure(move.c)) return 'Hier ausspielen';
+  if (move.c === 'zwierciadlo') return who.l === move.l ? 'Spiegel an ' + target : target + ' mit Spiegel hierher versetzen';
+  if (move.c === 'pajeczyna') return target + ' verbergen';
+  if (move.c === 'cyrograf') return 'Vertrag mit ' + target;
+  if (move.c === 'reposition') return target + ' hierher bewegen';
   return 'Sage hier erzählen';
 }
 
@@ -259,9 +333,9 @@ function drawTargets(available) {
   hint.textContent = '';
   el('confirm-action').replaceChildren();
   if (group === null) return;
-  const title = names[group] || ['Reisen', 'Sage erzählen', 'Passen'][group - 8];
-  const effect = hints[group] ? ' ' + hints[group] : '';
-  if (group === 10) {
+  const title = cardName(group);
+  const effect = byId.has(group) ? ' ' + byId.get(group).effect : '';
+  if (group === 'pass') {
     hint.textContent = 'Du hast Passen gewählt.';
     button(el('confirm-action'), 'Passen bestätigen', () => playMove(available[0]));
     return;
@@ -290,9 +364,9 @@ function render() {
     : 'Runde ' + s.round + ' von 3 · Sitz ' + (s.p + 1) + ' ist am Zug';
   el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => 'Seite ' + (i + 1) + ': ' + points).join(' / ');
   el('board').innerHTML = sites.map((name, i) => {
-    const site = orderedCards[8 + i];
+    const site = byId.get(siteIds[i]);
     const figures = s.units.filter(unit => unit.l === i).map(unit =>
-      'S' + (unit.p + 1) + ' · ' + names[unit.c] + (unit.hide ? ' (verborgen)' : '') +
+      'S' + (unit.p + 1) + ' · ' + cardName(unit.c) + (unit.hide ? ' (verborgen)' : '') +
       (unit.mute ? ' (stumm)' : '') + (unit.mirror ? ' (Spiegel)' : '')
     );
     const sideText = (s.saga[i] ? 'Sagenseite' : 'Alltagsseite') + (s.locked[i] ? ' · Ausgang gesperrt' : '');
@@ -320,7 +394,7 @@ function render() {
     return;
   }
   const heading = document.createElement('h2');
-  heading.textContent = 'Deine Hand';
+  heading.textContent = 'Deine Hand · ' + starterTitle(s.p);
   panel.append(heading);
   const all = moves(s);
   const shelf = document.createElement('div');
@@ -328,20 +402,20 @@ function render() {
   panel.append(shelf);
   for (const card of new Set(s.hands[s.p])) {
     const entry = document.createElement('div');
-    entry.append(face(card));
+    entry.append(face(byId.get(card)));
     shelf.append(entry);
     const count = s.hands[s.p].filter(id => id === card).length;
     const select = button(entry, 'Auswählen' + (count > 1 ? ' ×' + count : ''), () => chooseGroup(card), group === card);
     select.className = 'choose-card';
-    select.setAttribute('aria-label', names[card] + ' auswählen');
+    select.setAttribute('aria-label', cardName(card) + ' auswählen');
   }
   const actions = document.createElement('div');
   actions.className = 'hand-actions';
   panel.append(actions);
-  for (const action of new Set(all.filter(move => move.c >= 8).map(move => move.c))) {
-    button(actions, ['Reisen', 'Sage erzählen', 'Passen'][action - 8], () => chooseGroup(action), group === action);
+  for (const action of new Set(all.filter(move => Object.hasOwn(actionNames, move.c)).map(move => move.c))) {
+    button(actions, actionNames[action], () => chooseGroup(action), group === action);
   }
   drawTargets(all.filter(move => move.c === group));
 }
-showcase();for(let i=0;i<cardNames.length;i++)el('printCards').append(face(i));el('new').onclick=newGame;newGame();
+showcase();for(const card of orderedCards)el('printCards').append(face(card));el('new').onclick=newGame;newGame();
 </script></html>
