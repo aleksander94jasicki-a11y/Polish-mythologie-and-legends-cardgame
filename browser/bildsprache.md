@@ -5,3 +5,7 @@ Pan Twardowski ist die freigegebene Referenz. Gouache mit sichtbarem Pinselduktu
 Für weitere Motive bleiben Gesicht, Hände und erzählender Gegenstand innerhalb des inneren Bildfelds. Oben und unten Zuschnittreserve einplanen. Titel, Sammlung, Kartentyp, Regeln und Lore setzt die Oberfläche als lesbaren Text. Die vorhandene Probe enthält Beschriftungen; im Spiel erscheint ein Ausschnitt, in der Karteninfo ist das ganze Bild zugänglich.
 
 Sammlung links und Typ rechts erhalten ein Zeichen und den ausgeschriebenen Namen. Der gleiche neutrale Rücken schützt alle verdeckten Handkarten. Im Kartenbuch stehen acht spielbare Karten und drei Schauplätze. Der Browserdruck zeigt sie mit eigenem Textfeld. Für die Offlineansicht mit Illustration den Projektordner herunterladen und index.html öffnen.
+
+## Nach einem Spieltest einen Text ändern
+
+In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Felder `effect`, `lore`, `collection`, `type`, `name` und `art` sind voneinander unabhängig. `art` verweist auf eine separate Bilddatei oder ist leer. Hand, Kartenbuch, Aktionshinweis und Druckbogen beziehen ihre Texte aus dieser Datei. Für reine Textkorrekturen genügt der Eintrag in `effect`. Wenn sich die tatsächliche Regel ändert, muss auch ihre Ausführung im Regelkern geprüft werden.

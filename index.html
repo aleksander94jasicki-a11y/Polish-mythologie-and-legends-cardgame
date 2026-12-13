@@ -4,11 +4,15 @@
 <label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
 <details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Jeder Sitz hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Sitz zweimal direkt hintereinander. Zu viert bilden Sitze 1+3 und 2+4 Teams.</p></details>
 <h2 id="status" aria-live="polite"></h2><div id="score"></div><div id="board" class="places"></div><section id="controls"></section><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
-<details class="catalog"><summary>Kartenbuch · alle 11 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script>
-const names=['Władysław Łokietek','Pan Twardowski','Hejnalista','Bazyliszek','Świtezianka','Zwierciadło','Pajęczyna','Cyrograf'];
-const hints=['Verbirgt sich beim Eintritt.','Schließt beim Eintritt einen Vertrag.','Bricht den Ruf ab: Hier kann bis Rundenende niemand fortziehen.','Lässt eine hörbare, sichtbare gegnerische Figur am Ort verstummen. Ein Spiegel wirft den Blick zurück.','Darf beim Eintritt eine eigene Figur von anderswo herbeirufen.','An eigene Figur: heilt Verstummen, schützt vor Blicken und erlaubt sofort einen Ortswechsel.','Verbirgt eine eigene Figur vor gegnerischer Zielwahl.','Am Ort einer eigenen Figur: Vertrag schließen und zwei Karten ziehen.'];
-const sites=['Grota Łokietka','Karczma „Rzym”','Wieża mariacka'];
-const legends=['Verbergen weckt die Höhle. Verborgene Stimmen zählen dann doppelt.','Ein Vertrag weckt das Wirtshaus. Ein einzelner hörbarer Gast seiner Seite zählt dann doppelt.','Ein verstummter Blick-Gegner oder der abgebrochene Ruf weckt den Turm. Dann zählt je Seite höchstens eine Stimme.'];
+<details class="catalog"><summary>Kartenbuch · alle 11 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script>
+const byId = new Map(podaniaCards.map(card => [card.id, card]));
+const deckCardIds = ["wladyslaw-lokietek","pan-twardowski","hejnalista","bazyliszek","switezianka","zwierciadlo","pajeczyna","cyrograf"];
+const siteIds = ["grota-lokietka","karczma-rzym","wieza-mariacka"];
+const orderedCards = [...deckCardIds, ...siteIds].map(id => byId.get(id));
+const names = deckCardIds.map(id => byId.get(id).name);
+const hints = deckCardIds.map(id => byId.get(id).effect);
+const sites = siteIds.map(id => byId.get(id).name);
+const legends = siteIds.map(id => byId.get(id).effect);
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function start(n,seed,first=seed%n){
  const rand=rng(seed),hands=[],decks=[];
@@ -63,31 +67,14 @@ function bot(s,rand){const team=side(s,s.p);let best=-Infinity,pick;
  return pick}
 
 const el=id=>document.getElementById(id);
-const regions=['Kraków i okolice','Warszawa i Urzecze','Legendy Polski'];
-const regionMarks=['♜','≈','✶'];
-const kinds=['Figur','Gegenstand','Fertigkeit','Ort'];
-const kindMarks=['♟','◇','✧','⌂'];
-const metadata=[
- [0,0,'Ein Spinnennetz vor der Höhle soll den Verfolgern den Weg gewiesen haben – fort vom verborgenen König.'],
- [0,0,'Twardowski glaubte, der Teufel könne ihn erst in Rom holen. Dann betrat er ein Wirtshaus namens „Rzym“.'],
- [0,0,'Mitten im Ruf bricht die Melodie vom Marienturm ab. Die Sage erzählt von einem Pfeil.'],
- [1,0,'Im Keller am Krzywe Koło genügt eine einzige Begegnung mit seinem Blick.'],
- [2,0,'Am Ufer der Świteź prüft die Gestalt aus Mickiewiczs Ballade ein Treueversprechen.'],
- [1,1,'Ein Spiegel trägt den Blick durch die Dunkelheit zurück zu seinem Ursprung.'],
- [0,1,'Vor dem Höhleneingang hängt ein unversehrtes Netz. Wer würde dahinter einen Flüchtigen suchen?'],
- [0,2,'Twardowskis Unterschrift bindet ihn an den Wortlaut seines Pakts.'],
- [0,3,'Die Kalksteinhöhle bei Ojców gilt in der Sage als Zuflucht des späteren Königs.'],
- [0,3,'Der Name über der Wirtshaustür erfüllt die Klausel im Vertrag.'],
- [0,3,'Über dem Krakauer Rynek trägt der Wind den Ruf des Trompeters.']
-];
-const effects=[...hints,...legends];
-effects[1]='Schließt beim Eintritt am eigenen Ort einen Vertrag. Ziehe eine Karte, sofern der Stapel eine enthält.';
-const cardNames=[...names,...sites];
+const collectionMarks={'Kraków i okolice':'♜','Warszawa i Urzecze':'≈','Legendy Polski':'✶'};
+const typeMarks={Figur:'♟',Gegenstand:'◇',Fertigkeit:'✧',Ort:'⌂'};
+const cardNames=orderedCards.map(card=>card.name);
 function face(i){
- const [region,kind,lore]=metadata[i],node=document.createElement('div');
- node.className='folio'+(i===1?' painted':'');
- node.innerHTML='<div class="corners"><span>'+regionMarks[region]+' '+regions[region]+'</span><span>'+kindMarks[kind]+' '+kinds[kind]+'</span></div><div class="picture">'+(i===1?'<img src="browser/twardowski.webp" alt="Twardowski bei Kerzenlicht über dem besiegelten Vertrag">':'<span aria-hidden="true">'+cardNames[i].split(' ').map(x=>x[0]).slice(0,2).join('')+'</span>')+'</div><strong>'+cardNames[i]+'</strong><button type="button" class="inspect" aria-label="Karteninfo: '+cardNames[i]+'" aria-expanded="false">ⓘ Info</button><div class="reading"><b>Effekt</b><p>'+effects[i]+'</p><b>Lore</b><p>'+lore+'</p></div>';
- if(i===1){const full=document.createElement('a');full.href='browser/twardowski.webp';full.textContent='Ganze Illustration ansehen';node.querySelector('.reading').append(full)}
+ const {id,name,collection,type,lore,effect,art}=orderedCards[i],node=document.createElement('div');node.dataset.card=id;
+ node.className='folio'+(art?' painted':'');
+ node.innerHTML='<div class="corners"><span>'+collectionMarks[collection]+' '+collection+'</span><span>'+typeMarks[type]+' '+type+'</span></div><div class="picture">'+(art?'<img src="'+art+'" alt="Twardowski bei Kerzenlicht über dem besiegelten Vertrag">':'<span aria-hidden="true">'+cardNames[i].split(' ').map(x=>x[0]).slice(0,2).join('')+'</span>')+'</div><strong>'+cardNames[i]+'</strong><button type="button" class="inspect" aria-label="Karteninfo: '+cardNames[i]+'" aria-expanded="false">ⓘ Info</button><div class="reading"><b>Effekt</b><p>'+effect+'</p><b>Lore</b><p>'+lore+'</p></div>';
+ if(art){const full=document.createElement('a');full.href=art;full.textContent='Ganze Illustration ansehen';node.querySelector('.reading').append(full)}
  const info=node.querySelector('.inspect'),reading=node.querySelector('.reading');reading.id='detail-'+(++detailId);info.setAttribute('aria-controls',reading.id);
  info.onclick=()=>{const open=node.classList.toggle('pinned');info.setAttribute('aria-expanded',String(open))};
  node.onkeydown=e=>{if(e.key==='Escape'){node.classList.remove('pinned');info.setAttribute('aria-expanded','false');info.blur()}};
@@ -102,7 +89,7 @@ function advance(){while(!game.done&&mode===1&&game.p===1)turn(game,bot(game,ran
 function button(parent,text,click,active){const b=document.createElement('button');b.textContent=text;b.onclick=click;if(active!==undefined)b.setAttribute('aria-pressed',active);parent.append(b);return b}
 function render(){const s=game,leader=lead(s.score);el('status').textContent=s.done?(leader<0?'Partieende · geteilter Sieg':'Sieg für Seite '+(leader+1)):'Runde '+s.round+' von 3 · Sitz '+(s.p+1)+' ist am Zug';
 el('score').textContent='Ruhm · '+s.score.map((x,i)=>'Seite '+(i+1)+': '+x).join('  /  ')+' · Seed '+s.seed;
-el('board').innerHTML=sites.map((name,i)=>'<article class="'+(s.saga[i]?'saga':'')+'"><div class="placebadge">♜ Kraków i okolice · ⌂ Ort</div><small>'+(s.saga[i]?'Sagenseite':'Alltagsseite')+(s.locked[i]?' · Ausgang gesperrt':'')+'</small><h3>'+name+'</h3><small>'+legends[i]+'</small><p>'+s.units.filter(u=>u.l===i).map(u=>'S'+(u.p+1)+' · '+names[u.c]+(u.hide?' (verborgen)':'')+(u.mute?' (stumm)':'')+(u.mirror?' (Spiegel)':'')).join('<br>')+'</p><b>Stimmen '+votes(s,i).join(' / ')+'</b></article>').join('');
+el('board').innerHTML=sites.map((name,i)=>'<article class="'+(s.saga[i]?'saga':'')+'"><div class="placebadge">'+collectionMarks[orderedCards[8+i].collection]+' '+orderedCards[8+i].collection+' · '+typeMarks[orderedCards[8+i].type]+' '+orderedCards[8+i].type+'</div><small>'+(s.saga[i]?'Sagenseite':'Alltagsseite')+(s.locked[i]?' · Ausgang gesperrt':'')+'</small><h3>'+name+'</h3><small>'+legends[i]+'</small><p>'+s.units.filter(u=>u.l===i).map(u=>'S'+(u.p+1)+' · '+names[u.c]+(u.hide?' (verborgen)':'')+(u.mute?' (stumm)':'')+(u.mirror?' (Spiegel)':'')).join('<br>')+'</p><b>Stimmen '+votes(s,i).join(' / ')+'</b></article>').join('');
 el('history').innerHTML=s.log.map(x=>'<li>'+x+'</li>').join('');const panel=el('controls');panel.replaceChildren();if(s.done){button(panel,'Noch einmal spielen',newGame);return}
 if(covered){const backs=document.createElement('div');backs.className='backs';backs.setAttribute('aria-label','Verdeckte Hand');for(const unused of s.hands[s.p]){const back=document.createElement('span');back.className='back';back.textContent='✥';back.setAttribute('aria-hidden','true');backs.append(back)}panel.append(backs);button(panel,'Gerät an Sitz '+(s.p+1)+' geben · Hand zeigen',()=>{covered=false;render()});return}
 const title=document.createElement('h2');title.textContent='Deine Hand und Aktionen';panel.append(title);const all=moves(s);
