@@ -225,8 +225,8 @@
   @media (prefers-reduced-motion: reduce) { #controls .hand-card { transition: none; } }
 }
 </style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
-<label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><label>Starter für Sitz 1 <select id="starter"><option value="0">Kraków i okolice</option><option value="1">Warszawa i Urzecze</option></select></label><button id="new" class="primary">Neue Partie</button>
-<details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Jeder Sitz hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Sitz zweimal direkt hintereinander. Zu viert bilden Sitze 1+3 und 2+4 Teams und jedes Team bekommt beide Starter. Zu dritt teilen sich Sitz 1 und Sitz 3 dieselbe Starterliste.</p></details>
+<label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><label><span id="starter-label">Mein Starter</span> <select id="starter"><option value="0">Kraków i okolice</option><option value="1">Warszawa i Urzecze</option></select></label><button id="new" class="primary">Neue Partie</button>
+<details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Jeder Spieler hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Spieler zweimal direkt hintereinander. Zu viert bilden Spieler 1 und 3 das erste Team, Spieler 2 und 4 das zweite. Jedes Team bekommt beide Starter. Zu dritt teilen sich Spieler 1 und Spieler 3 dieselbe Starterliste.</p></details>
 <section id="duel-table" class="duel" aria-label="Spieltisch" aria-describedby="table-help" tabindex="0">
   <h2 id="status" aria-live="polite"></h2>
   <div id="score"></div>
@@ -353,14 +353,15 @@ function act(s, move) {
   }
   if (s.units.some(unit => unit.hide && unit.l === 0)) s.saga[0] = true;
 }
-function label(s, move) {
+function label(s, move, seatName) {
   const {c,l,t,destination} = move, target = s.units[t];
   return cardName(c) + (l >= 0 ? ' · ' + sites[l] : '') +
-    (target ? ' · ' + cardName(target.c) + ' (Sitz ' + (target.p + 1) + ')' : '') +
+    (target ? ' · ' + cardName(target.c) + ' (' + seatName(target.p) + ')' : '') +
     (destination !== undefined ? ' → ' + sites[destination] : '');
 }
-function turn(s,m){s.log.push('Sitz '+(s.p+1)+' · '+label(s,m));act(s,m);s.step++;
- if(s.step===2*s.n){for(let l=0;l<3;l++){const w=lead(votes(s,l));if(w>=0)s.score[w]++;s.log.push(sites[l]+' · '+(w>=0?'Ruhm für Seite '+(w+1):'geteilt / leer'))}
+function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' + (i + 1)}) {
+ s.log.push(names.seat(s.p) + ' · ' + label(s, m, names.seat));act(s,m);s.step++;
+ if(s.step===2*s.n){for(let l=0;l<3;l++){const w=lead(votes(s,l));if(w>=0)s.score[w]++;s.log.push(sites[l]+' · '+(w>=0?'Ruhm · '+names.side(w):'geteilt / leer'))}
  if(s.round===3){s.done=true;return} s.first=(s.first+1)%s.n;s.p=s.first;s.round++;s.step=0;s.units=[];s.locked.fill(false);for(let p=0;p<s.n;p++)draw(s,p,2)
  }else if(!(s.n===2&&s.round===3&&s.step===2))s.p=(s.p+1)%s.n}
 
@@ -403,8 +404,19 @@ function newGame() {
   advance();
 }
 
+function sideName(index) {
+  if (mode === 1) return index === 0 ? 'Ich' : 'Gegner';
+  return (mode === 4 ? 'Team ' : 'Spieler ') + (index + 1);
+}
+
+function seatName(index) {
+  return mode === 4 ? 'Spieler ' + (index + 1) + ' (' + sideName(index % 2) + ')' : sideName(index);
+}
+
+const displayNames = {seat: seatName, side: sideName};
+
 function advance() {
-  while (!game.done && mode === 1 && game.p === 1) turn(game, bot(game, rand));
+  while (!game.done && mode === 1 && game.p === 1) turn(game, bot(game, rand), displayNames);
   render();
 }
 
@@ -429,7 +441,7 @@ function drawHiddenHands() {
   for (let seat = 0; seat < game.n; seat++) {
     if (!covered && seat === game.p) continue;
     const count = game.hands[seat].length;
-    const name = mode === 1 ? 'Bot' : 'Sitz ' + (seat + 1);
+    const name = seatName(seat);
     const hand = document.createElement('div');
     hand.className = 'hidden-seat';
     const title = document.createElement('div');
@@ -449,7 +461,7 @@ function drawHiddenHands() {
 }
 
 function playMove(move) {
-  turn(game, move);
+  turn(game, move, displayNames);
   group = null;
   covered = mode > 1;
   advance();
@@ -471,7 +483,7 @@ function chooseGroup(card, keepFocus = false) {
 
 function moveText(move) {
   const who = game.units[move.t];
-  const target = who ? cardName(who.c) + ' (Sitz ' + (who.p + 1) + ')' : '';
+  const target = who ? cardName(who.c) + ' (' + seatName(who.p) + ')' : '';
   if (move.c === 'bazyliszek') return who ? 'Blick auf ' + target : 'Ohne Blick ausspielen';
   if (waterGuide(move.c)) return who ? target + ' herbeirufen' : 'Ohne Ruf ausspielen';
   if (move.c === 'szewczyk-skuba') return who ? target + ' nach ' + sites[move.destination] + ' locken' : 'Ohne Köder ausspielen';
@@ -531,7 +543,7 @@ function drawFieldCard(unit) {
   const caption = document.createElement('figcaption');
   caption.textContent = card.name;
   const details = document.createElement('small');
-  details.textContent = ['Sitz ' + (unit.p + 1), unit.hide && 'verborgen', unit.mute && 'stumm', unit.mirror && 'Spiegel'].filter(Boolean).join(' · ');
+  details.textContent = [seatName(unit.p), unit.hide && 'verborgen', unit.mute && 'stumm', unit.mirror && 'Spiegel'].filter(Boolean).join(' · ');
   caption.append(details);
   figure.append(picture, caption);
   return figure;
@@ -610,16 +622,18 @@ function handleTableKeys(event) {
 function render() {
   const s = game, leader = lead(s.score);
   el('status').textContent = s.done
-    ? (leader < 0 ? 'Partieende · geteilter Sieg' : 'Sieg für Seite ' + (leader + 1))
-    : 'Runde ' + s.round + ' von 3 · Sitz ' + (s.p + 1) + ' ist am Zug';
-  el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => 'Seite ' + (i + 1) + ': ' + points).join(' / ');
+    ? (leader < 0 ? 'Partieende · geteilter Sieg' : mode === 1
+      ? (leader === 0 ? 'Ich habe gewonnen' : 'Der Gegner hat gewonnen')
+      : sideName(leader) + ' gewinnt')
+    : 'Runde ' + s.round + ' von 3 · Am Zug: ' + seatName(s.p);
+  el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => sideName(i) + ': ' + points).join(' / ');
   el('board').innerHTML = sites.map((name, i) => {
     const site = byId.get(siteIds[i]);
     const sideText = (s.saga[i] ? 'Sagenseite' : 'Alltagsseite') + (s.locked[i] ? ' · Ausgang gesperrt' : '');
     return '<article tabindex="0" aria-label="' + name + '" class="' + (s.saga[i] ? 'saga' : '') + '">' +
       '<div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
       '<small>' + sideText + '</small><h3>' + name + '</h3><small>' + legends[i] + '</small>' +
-      '<div class="card-field" aria-label="Ausgespielte Figuren"></div><b>Stimmen ' + votes(s, i).join(' / ') + '</b></article>';
+      '<div class="card-field" aria-label="Ausgespielte Figuren"></div><b>Stimmen ' + votes(s, i).map((points, side) => sideName(side) + ': ' + points).join(' / ') + '</b></article>';
   }).join('');
   drawBoardCards();
   el('history').innerHTML = s.log.map(entry => '<li>' + entry + '</li>').join('');
@@ -633,7 +647,7 @@ function render() {
   }
   if (covered) {
     drawTargets([]);
-    button(panel, 'Gerät an Sitz ' + (s.p + 1) + ' geben · Hand zeigen', () => {
+    button(panel, 'Gerät weitergeben · ' + seatName(s.p) + ': Hand zeigen', () => {
       covered = false;
       render();
       panel.querySelector('.choose-card, .hand-actions button')?.focus({preventScroll: true});
@@ -673,5 +687,8 @@ function render() {
   drawTargets(all.filter(move => move.c === group));
 }
 showcase();for(const card of orderedCards)el('printCards').append(face(card));el('duel-table').addEventListener('keydown', handleTableKeys);
+el('mode').addEventListener('change', () => {
+  el('starter-label').textContent = el('mode').value === '1' ? 'Mein Starter' : 'Starter für Spieler 1';
+});
 el('new').onclick=newGame;newGame();
 </script></html>
