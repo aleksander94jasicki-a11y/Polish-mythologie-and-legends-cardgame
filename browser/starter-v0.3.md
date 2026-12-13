@@ -1,5 +1,7 @@
 # Grundspiel 0.3 · Kraków und Warszawa
 
+Die [Regeln für die aktuelle Ortsziehung und den Orts-Pool in v0.4](starter-v0.4.md) stehen separat.
+
 Die [versionierte Starterliste](starter-v0.3.js) ist zugleich die Quelle des Spiels. Jeder Starter hat zehn Karten. In beiden Decks kommen ausschließlich Karten der jeweiligen Sammlung vor. Die gemeinsamen Schauplätze sind Grota Łokietka, Karczma „Rzym” und Wieża mariacka. Jede Seite kann dort die Sage erzählen. Nach drei Runden gewinnt die Seite mit mehr Ruhm.
 
 - **Kraków i okolice**. 3× Władysław Łokietek, 2× Pan Twardowski, 1× Hejnalista, 2× Szewczyk Skuba, 1× Pajęczyna und 1× Cyrograf. Die Krakauer drehen Orte früh und setzen auf Verbergen, Verträge und gesperrte Ausgänge. Skuba darf beim Ausspielen einen sichtbaren gegnerischen Basilisken am Ort an einen anderen Ort locken. Ein abgebrochener Hejnał sperrt auch diesen Weg. Skuba kann ohne Basilisken als Figur ausgespielt werden.

@@ -4,7 +4,7 @@ const podaniaCards = [
     "name": "Władysław Łokietek",
     "collection": "Kraków i okolice",
     "type": "Figur",
-    "effect": "Verbirgt sich beim Eintritt.",
+    "effect": "Beim Eintritt wird Łokietek verborgen. Gegner können ihn nicht direkt anvisieren.",
     "lore": "Ein Spinnennetz vor der Höhle soll den Verfolgern den Weg gewiesen haben – fort vom verborgenen König.",
     "art": "browser/wladyslaw-lokietek.webp",
     "artAlt": "Łokietek kauert in einem Felsversteck und blickt nach draußen."
@@ -33,7 +33,7 @@ const podaniaCards = [
     "name": "Bazyliszek",
     "collection": "Warszawa i Urzecze",
     "type": "Figur",
-    "effect": "Lässt eine hörbare, sichtbare gegnerische Figur am Ort verstummen. Ein Spiegel wirft den Blick zurück.",
+    "effect": "Beim Eintritt darfst du hier eine hörbare, sichtbare gegnerische Figur verstummen lassen (0 Stimmen). Ein Spiegel wirft den Blick zurück.",
     "lore": "Im Keller am Krzywe Koło genügt eine einzige Begegnung mit seinem Blick.",
     "art": "browser/bazyliszek.webp",
     "artAlt": "Ein geflügelter Basilisk unter dem Gewölbe eines Kellers"
@@ -62,7 +62,7 @@ const podaniaCards = [
     "name": "Pajęczyna",
     "collection": "Kraków i okolice",
     "type": "Gegenstand",
-    "effect": "Verbirgt eine eigene Figur vor gegnerischer Zielwahl.",
+    "effect": "Verbirgt eine eigene Figur. Gegner können sie nicht direkt anvisieren.",
     "lore": "Vor dem Höhleneingang hängt ein unversehrtes Netz. Wer würde dahinter einen Flüchtigen suchen?",
     "art": "browser/pajeczyna.webp",
     "artAlt": "Ein Spinnennetz spannt sich quer über einen dunklen Höhleneingang."
@@ -81,7 +81,7 @@ const podaniaCards = [
     "name": "Grota Łokietka",
     "collection": "Kraków i okolice",
     "type": "Ort",
-    "effect": "Verbergen weckt die Höhle. Verborgene Stimmen zählen dann doppelt.",
+    "effect": "Wendet sich, sobald hier eine Figur verborgen ist. Auf der Sagenseite zählen verborgene, hörbare Figuren doppelt.",
     "lore": "Die Kalksteinhöhle bei Ojców gilt in der Sage als Zuflucht des späteren Königs.",
     "art": "browser/grota-lokietka.webp",
     "artAlt": "Ein steiniger Weg führt durch Herbstlaub zum Eingang der Höhle."
@@ -91,7 +91,7 @@ const podaniaCards = [
     "name": "Karczma „Rzym”",
     "collection": "Kraków i okolice",
     "type": "Ort",
-    "effect": "Ein Vertrag weckt das Wirtshaus. Ein einzelner hörbarer Gast seiner Seite zählt dann doppelt.",
+    "effect": "Wendet sich, wenn hier ein Vertrag geschlossen wird. Hat eine Seite hier genau eine Figur und ist sie hörbar, zählt diese auf der Sagenseite doppelt.",
     "lore": "Der Name über der Wirtshaustür erfüllt die Klausel im Vertrag.",
     "art": null
   },
@@ -100,7 +100,7 @@ const podaniaCards = [
     "name": "Wieża mariacka",
     "collection": "Kraków i okolice",
     "type": "Ort",
-    "effect": "Ein verstummter Blick-Gegner oder der abgebrochene Ruf weckt den Turm. Dann zählt je Seite höchstens eine Stimme.",
+    "effect": "Wendet sich, wenn hier der Ruf abbricht oder ein Basiliskenblick eine Figur verstummen lässt. Auf der Sagenseite zählt jede Seite höchstens eine Stimme.",
     "lore": "Über dem Krakauer Rynek trägt der Wind den Ruf des Trompeters.",
     "art": null
   },
@@ -133,5 +133,32 @@ const podaniaCards = [
     "lore": "In den Gewölben des Ostrogski-Palasts verspricht die goldene Ente Reichtum unter einer Bedingung.",
     "art": "browser/zlota-kaczka.webp",
     "artAlt": "Eine goldene Ente in einem dunklen Gewölbe."
+  },
+  {
+    "id": "piwnica-bazyliszka",
+    "name": "Piwnica Bazyliszka",
+    "collection": "Warszawa i Urzecze",
+    "type": "Ort",
+    "effect": "Wendet sich, wenn hier ein Basiliskenblick eine Figur verstummen lässt. Auf der Sagenseite erhält jede Seite höchstens eine zusätzliche Stimme, wenn sie hier mindestens eine hörbare Figur mit Spiegel oder eine hörbare verborgene Figur hat.",
+    "lore": "In einem Warschauer Keller wartet laut der Sage ein Wesen mit tödlichem Blick.",
+    "art": null
+  },
+  {
+    "id": "lochy-palacu-ostrogskich",
+    "name": "Lochy pałacu Ostrogskich",
+    "collection": "Warszawa i Urzecze",
+    "type": "Ort",
+    "effect": "Wendet sich, wenn hörbare Figuren von mindestens zwei Seiten hier stehen. Auf der Sagenseite erhält jede Seite mit mindestens zwei hörbaren Figuren hier eine zusätzliche Stimme.",
+    "lore": "Die Sage von der goldenen Ente führt in Gewölbe unter dem Ostrogski-Palast.",
+    "art": null
+  },
+  {
+    "id": "brzeg-wisly",
+    "name": "Brzeg Wisły",
+    "collection": "Warszawa i Urzecze",
+    "type": "Ort",
+    "effect": "Wendet sich, sobald eine Figur hierher bewegt wird. Auf der Sagenseite zählen nur hörbare Figuren, die seit ihrem Ausspielen hier stehen.",
+    "lore": "Die Warschauer Meerjungfrau ist mit der Weichsel verbunden.",
+    "art": null
   }
 ];

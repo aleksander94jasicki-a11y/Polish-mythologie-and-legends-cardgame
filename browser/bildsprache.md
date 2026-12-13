@@ -10,7 +10,9 @@ Sammlung links und Typ rechts erhalten ein Zeichen und den ausgeschriebenen Name
 
 In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Felder `effect`, `lore`, `collection`, `type`, `name` und `art` sind voneinander unabhängig. `art` verweist auf eine separate Bilddatei oder ist leer. Hand, Kartenbuch, Aktionshinweis und Druckbogen beziehen ihre Texte aus dieser Datei. Für reine Textkorrekturen genügt der Eintrag in `effect`. Wenn sich die tatsächliche Regel ändert, muss auch ihre Ausführung im Regelkern geprüft werden.
 
-## Designregister · 13. Dezember 2026
+## Designregister · Grundspiel v0.3 · 13. Dezember 2026
+
+Grundspiel v0.4 ergänzt drei Warschauer Orte mit der typografischen Vorlage. Das Kartenbuch umfasst damit 17 Motive.
 
 **9 fertige Illustrationen, 9 vollständig illustrierte und gesetzte Karten.** Im Kartenbuch sind insgesamt 14 Motive gesetzt. 5 davon verwenden die typografische Vorlage. Im Browserduell sind 9 der 13 verwendeten Motive illustriert. Świtezianka steht im Kartenbuch und Druckbogen.
 
