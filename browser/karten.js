@@ -6,7 +6,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Verbirgt sich beim Eintritt.",
     "lore": "Ein Spinnennetz vor der Höhle soll den Verfolgern den Weg gewiesen haben – fort vom verborgenen König.",
-    "art": null
+    "art": "browser/wladyslaw-lokietek.webp",
+    "artAlt": "Łokietek kauert in einem Felsversteck und blickt nach draußen."
   },
   {
     "id": "pan-twardowski",
@@ -63,7 +64,8 @@ const podaniaCards = [
     "type": "Gegenstand",
     "effect": "Verbirgt eine eigene Figur vor gegnerischer Zielwahl.",
     "lore": "Vor dem Höhleneingang hängt ein unversehrtes Netz. Wer würde dahinter einen Flüchtigen suchen?",
-    "art": null
+    "art": "browser/pajeczyna.webp",
+    "artAlt": "Ein Spinnennetz spannt sich quer über einen dunklen Höhleneingang."
   },
   {
     "id": "cyrograf",
@@ -81,7 +83,8 @@ const podaniaCards = [
     "type": "Ort",
     "effect": "Verbergen weckt die Höhle. Verborgene Stimmen zählen dann doppelt.",
     "lore": "Die Kalksteinhöhle bei Ojców gilt in der Sage als Zuflucht des späteren Königs.",
-    "art": null
+    "art": "browser/grota-lokietka.webp",
+    "artAlt": "Ein steiniger Weg führt durch Herbstlaub zum Eingang der Höhle."
   },
   {
     "id": "karczma-rzym",

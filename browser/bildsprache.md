@@ -12,7 +12,7 @@ In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Feld
 
 ## Designregister · 13. Dezember 2026
 
-**4 fertige Illustrationen, 4 vollständig illustrierte und gesetzte Karten.** Im Kartenbuch sind insgesamt 12 Motive gesetzt. 8 davon verwenden die typografische Vorlage. Im Browserduell sind 3 der 11 verwendeten Motive illustriert. Skuba ist im Tischstarter spielbar und im digitalen Kartenbuch und Druckbogen als Tischkarte ausgewiesen.
+**7 fertige Illustrationen, 7 vollständig illustrierte und gesetzte Karten.** Im Kartenbuch sind insgesamt 12 Motive gesetzt. 5 davon verwenden die typografische Vorlage. Im Browserduell sind 6 der 11 verwendeten Motive illustriert. Skuba ist im Tischstarter spielbar und im digitalen Kartenbuch und Druckbogen als Tischkarte ausgewiesen.
 
 | Fertig illustriert und gesetzt | Sammlung | Kartentyp | Einsatz |
 |---|---|---|---|
@@ -20,7 +20,10 @@ In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Feld
 | Bazyliszek | Warszawa i Urzecze | Figur | Browser und Tisch |
 | Zwierciadło | Warszawa i Urzecze | Gegenstand | Browser und Tisch |
 | Szewczyk Skuba | Kraków i okolice | Figur | Tisch, digitales Kartenbuch und Druck |
+| Władysław Łokietek | Kraków i okolice | Figur | Browser und Tisch |
+| Pajęczyna | Kraków i okolice | Gegenstand | Browser und Tisch |
+| Grota Łokietka | Kraków i okolice | Ort | Browser und Tisch |
 
-**Typografisch gesetzt, Illustration offen:** Władysław Łokietek, Hejnalista, Świtezianka, Pajęczyna, Cyrograf, Grota Łokietka, Karczma „Rzym” und Wieża mariacka. Diese Zählung umfasst das aktuelle Kartenbuch. Ideenfundus und Spielbalance haben eigene Arbeitsstände.
+**Typografisch gesetzt, Illustration offen:** Hejnalista, Świtezianka, Cyrograf, Karczma „Rzym” und Wieża mariacka. Diese Zählung umfasst das aktuelle Kartenbuch. Ideenfundus und Spielbalance haben eigene Arbeitsstände.
 
-Die drei neuen [Druckoriginale](../assets/originale/) sind PNGs in 1024 × 1536 Pixeln. Das Spiel lädt die separaten WebP-Fassungen. Die Druckansicht verwendet ebenfalls die Webbilder als Layoutvorschau.
+Die archivierten [Druckoriginale](../assets/originale/) sind PNGs in 1024 × 1536 Pixeln. Das Spiel lädt die separaten WebP-Fassungen. Die Druckansicht verwendet ebenfalls die Webbilder als Layoutvorschau.
