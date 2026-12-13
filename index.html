@@ -246,6 +246,11 @@
   #deck-preview, #deck-message { min-height:1.3em; color:#f4d59c; }
   #deck-sites label { padding:.24rem 0; }
 }
+@media screen {
+  #board .site-heading { display:flex; gap:.65rem; align-items:flex-start; }
+  #board .site-heading > div { min-width:0; }
+  #board .site-portrait { flex:0 0 auto; display:block; width:clamp(54px,6vw,82px); aspect-ratio:3/4; object-fit:cover; border:1px solid #805b3c; border-radius:4px; }
+}
 </style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
 <label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
 <div id="deck-selects"><label><span>Mein Deck</span> <select id="deck-seat-0"></select></label>
@@ -821,8 +826,9 @@ function render() {
     const {saga,locked} = locationAt(s,i);
     const sideText = (saga ? 'Sagenseite' : 'Alltagsseite') + (locked ? ' · Ausgang gesperrt' : '');
     return '<article tabindex="0" data-site="' + id + '" aria-label="' + name + '" class="' + (saga ? 'saga' : '') + '">' +
-      '<div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
-      '<small>' + sideText + '</small><h3>' + name + '</h3><small>' + site.effect + '</small>' +
+      '<div class="site-heading">' + (site.art ? '<img class="site-portrait" src="' + site.art + '" alt="' + site.artAlt + '">' : '') +
+      '<div><div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
+      '<small>' + sideText + '</small><h3>' + name + '</h3></div></div><small>' + site.effect + '</small>' +
       '<div class="card-field" aria-label="Ausgespielte Figuren"></div><b>Stimmen ' + votes(s, i).map((points, side) => sideName(side) + ': ' + points).join(' / ') + '</b></article>';
   }).join('');
   drawBoardCards();

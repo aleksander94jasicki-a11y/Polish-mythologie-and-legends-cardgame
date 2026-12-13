@@ -141,7 +141,8 @@ const podaniaCards = [
     "type": "Ort",
     "effect": "Wendet sich, wenn hier ein Basiliskenblick eine Figur verstummen lässt. Auf der Sagenseite erhält jede Seite höchstens eine zusätzliche Stimme, wenn sie hier mindestens eine hörbare Figur mit Spiegel oder eine hörbare verborgene Figur hat.",
     "lore": "In einem Warschauer Keller wartet laut der Sage ein Wesen mit tödlichem Blick.",
-    "art": null
+    "art": "browser/piwnica-bazyliszka.webp",
+    "artAlt": "Ein Basilisk lauert im gemauerten Keller hinter einer Kerze."
   },
   {
     "id": "lochy-palacu-ostrogskich",
@@ -150,7 +151,8 @@ const podaniaCards = [
     "type": "Ort",
     "effect": "Wendet sich, wenn hörbare Figuren von mindestens zwei Seiten hier stehen. Auf der Sagenseite erhält jede Seite mit mindestens zwei hörbaren Figuren hier eine zusätzliche Stimme.",
     "lore": "Die Sage von der goldenen Ente führt in Gewölbe unter dem Ostrogski-Palast.",
-    "art": null
+    "art": "browser/lochy-palacu-ostrogskich.webp",
+    "artAlt": "Eine goldene Ente schwimmt durch überflutete Gewölbe."
   },
   {
     "id": "brzeg-wisly",
@@ -159,7 +161,8 @@ const podaniaCards = [
     "type": "Ort",
     "effect": "Wendet sich, sobald eine Figur hierher bewegt wird. Auf der Sagenseite zählen nur hörbare Figuren, die seit ihrem Ausspielen hier stehen.",
     "lore": "Die Warschauer Meerjungfrau ist mit der Weichsel verbunden.",
-    "art": null
+    "art": "browser/brzeg-wisly.webp",
+    "artAlt": "Ein Ruderboot am Weichselufer, mit Warszawa auf der anderen Flussseite."
   },
   {
     "id": "lajkonik",

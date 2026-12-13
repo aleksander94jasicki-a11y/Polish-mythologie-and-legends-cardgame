@@ -6,13 +6,21 @@ Für weitere Motive bleiben Gesicht, Hände und erzählender Gegenstand innerhal
 
 Sammlung links und Typ rechts erhalten ein Zeichen und den ausgeschriebenen Namen. Der gleiche neutrale Rücken schützt alle verdeckten Handkarten. Im Kartenbuch stehen elf Figuren, Gegenstände und Fertigkeiten sowie drei gemeinsame Schauplätze. Der Browserdruck zeigt sie mit eigenem Textfeld. Für die Offlineansicht mit Illustration den Projektordner herunterladen und index.html öffnen.
 
+## Warschauer Ortsbilder
+
+- **Piwnica Bazyliszka**
+- **Lochy pałacu Ostrogskich**
+- **Brzeg Wisły**
+
+Die drei PNG-Originale liegen unter [assets/originale](../assets/originale/). Die WebP-Dateien sind mit denselben stabilen Orts-IDs verknüpft.
+
 ## Nach einem Spieltest einen Text ändern
 
 In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Felder `effect`, `lore`, `collection`, `type`, `name` und `art` sind voneinander unabhängig. `art` verweist auf eine separate Bilddatei oder ist leer. Hand, Kartenbuch, Aktionshinweis und Druckbogen beziehen ihre Texte aus dieser Datei. Für reine Textkorrekturen genügt der Eintrag in `effect`. Wenn sich die tatsächliche Regel ändert, muss auch ihre Ausführung im Regelkern geprüft werden.
 
 ## Designregister · Grundspiel v0.3 · 13. Dezember 2026
 
-Grundspiel v0.4 ergänzt drei Warschauer Orte mit der typografischen Vorlage. Grundspiel v0.5 ergänzt zwölf typografisch gesetzte Karten. Das Kartenbuch umfasst jetzt 29 Motive.
+Grundspiel v0.4 ergänzt drei Warschauer Orte mit der typografischen Vorlage. Grundspiel v0.5 ergänzt zwölf typografisch gesetzte Karten. Das Kartenbuch umfasst jetzt 29 Motive. Zwölf sind illustriert. Die drei Warschauer Ortsbilder erscheinen im Kartenbuch und beim gezogenen Ort auf dem Brett.
 
 **9 fertige Illustrationen, 9 vollständig illustrierte und gesetzte Karten.** Im Kartenbuch sind insgesamt 14 Motive gesetzt. 5 davon verwenden die typografische Vorlage. Im Browserduell sind 9 der 13 verwendeten Motive illustriert. Świtezianka steht im Kartenbuch und Druckbogen.
 
