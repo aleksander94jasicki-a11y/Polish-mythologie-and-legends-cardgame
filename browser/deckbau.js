@@ -1,3 +1,4 @@
+const allDeckRecipes = [...podaniaRecipes,...podaniaNewRecipes];
 const deckStorageKey = 'podania.decks.v1';
 const deckSize = 10;
 const maxCopies = 2;
@@ -46,7 +47,7 @@ function option(value, title) {
 }
 function deckOptions(select, selected) {
   select.replaceChildren();
-  for (const [title,decks] of [['Starter',podaniaStarter.decks],['Testrezepte',podaniaRecipes],['Meine Decks',savedDecks]]) {
+  for (const [title,decks] of [['Starter',podaniaStarter.decks],['Testrezepte',allDeckRecipes],['Meine Decks',savedDecks]]) {
     if (!decks.length) continue;
     const group = document.createElement('optgroup');
     group.label = title;
@@ -57,7 +58,7 @@ function deckOptions(select, selected) {
 }
 
 function chosenDecks(mode) {
-  const decks = [...podaniaStarter.decks,...podaniaRecipes,...savedDecks];
+  const decks = [...podaniaStarter.decks,...allDeckRecipes,...savedDecks];
   return Array.from({length:Math.max(2,mode)},(_,i) =>
     decks.find(deck => deck.id === el('deck-seat-'+i).value) || seatDeck(Math.max(2,mode),i,0));
 }
@@ -110,6 +111,34 @@ function drawDraft() {
   }
   el('deck-count').textContent=total+'/'+deckSize+' Karten · '+figures+' Figuren (mind. '+minFigures+') · '+deckDraft.sites.size+'/3 Orte';
 }
+// Deck codes carry only a schema version and deck data. Import always starts a new draft.
+const codePrefix = 'PODANIA1.';
+const codeId = 'custom-00000000-0000-0000-0000-000000000000';
+function encodeDeckCode(draft) {
+  const deck = validateDeck({...draft,id:codeId});
+  if (!deck) throw Error('Deck entspricht nicht den Regeln.');
+  const {title,cards,sites} = deck;
+  const bytes = new TextEncoder().encode(JSON.stringify({title,cards,sites}));
+  return codePrefix + btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeDeckCode(raw) {
+  if (typeof raw !== 'string' || raw.length > 6144) throw Error('Der Deckcode ist zu lang.');
+  const input = raw.trim();
+  if (!input.startsWith(codePrefix)) throw Error('Unbekannte Deckcode-Version.');
+  const body = input.slice(codePrefix.length);
+  if (!/^[A-Za-z0-9_-]+$/.test(body) || body.length % 4 === 1) throw Error('Der Deckcode ist beschädigt.');
+  let parsed;
+  try {
+    const binary = atob(body.replace(/-/g,'+').replace(/_/g,'/'));
+    const bytes = Uint8Array.from(binary,char=>char.charCodeAt(0));
+    parsed = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  } catch {throw Error('Der Deckcode ist beschädigt.');}
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw Error('Der Deckcode enthält kein gültiges Deck.');
+  const deck = validateDeck({id:codeId,title:parsed.title,cards:parsed.cards,sites:parsed.sites});
+  if (!deck) throw Error('Der Deckcode enthält unbekannte Karten oder verletzt die Deckregeln.');
+  return deck;
+}
+
 function initDeckEditor() {
   try {
     const stored = readSavedDecks();
@@ -151,7 +180,7 @@ function initDeckEditor() {
   el('deck-empty').onclick=()=>{loadDraft();editorMessage('Neuer Entwurf.');el('deck-title').focus();};
   el('deck-load').onclick=()=>{
     const custom=savedDecks.find(d=>d.id===library.value);
-    const deck=custom || [...podaniaStarter.decks,...podaniaRecipes].find(d=>d.id===library.value);
+    const deck=custom || [...podaniaStarter.decks,...allDeckRecipes].find(d=>d.id===library.value);
     if(!deck)return;
     loadDraft(deck,Boolean(custom));
     editorMessage(custom?'Gespeichertes Deck geöffnet.':'Vorlage kopiert. Die Kopiengrenzen gelten beim Speichern.');
@@ -171,6 +200,23 @@ function initDeckEditor() {
     deckOptions(library,id);
     gameDeckOptions();
     editorMessage('Deck gespeichert. Es ist jetzt oben für jeden Spieler und den Bot wählbar.');
+  };
+  const codeInput=el('deck-code');
+  const codeMessage=message=>{el('deck-code-message').textContent=message;};
+  el('deck-export').onclick=()=>{
+    try {
+      codeInput.value=encodeDeckCode({title:el('deck-title').value,cards:deckDraft.cards,sites:[...deckDraft.sites]});
+      codeInput.focus();codeInput.select();
+      codeMessage('Deckcode erstellt. Du kannst ihn jetzt kopieren und weitergeben.');
+    } catch(error) {codeMessage(error.message);}
+  };
+  el('deck-import').onclick=()=>{
+    try {
+      const deck=decodeDeckCode(codeInput.value);
+      loadDraft(deck,false);
+      el('deck-title').value=deck.title;
+      codeMessage('Deck als neuen Entwurf geladen. Speichere es, wenn du es in der Auswahl sehen willst.');
+    } catch(error) {codeMessage(error.message);}
   };
   loadDraft();
 }

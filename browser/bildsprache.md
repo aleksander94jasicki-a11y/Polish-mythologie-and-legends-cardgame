@@ -20,7 +20,7 @@ In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Feld
 
 ## Designregister · Grundspiel v0.3 · 13. Dezember 2026
 
-Grundspiel v0.4 ergänzt drei Warschauer Orte mit der typografischen Vorlage. Grundspiel v0.5 ergänzt zwölf typografisch gesetzte Karten. Das Kartenbuch umfasst jetzt 29 Motive. Zwölf sind illustriert. Die drei Warschauer Ortsbilder erscheinen im Kartenbuch und beim gezogenen Ort auf dem Brett.
+Grundspiel v0.4 ergänzt drei Warschauer Orte mit der typografischen Vorlage. Grundspiel v0.5 ergänzt zwölf typografisch gesetzte Karten. Das Kartenbuch umfasst mit v0.6 jetzt 37 Motive. Die [Illustrationspriorität der acht neuen Motive](spielstand-v0.6.md#illustrationspriorität) steht im aktuellen Spielstand. Zwölf sind illustriert. Die drei Warschauer Ortsbilder erscheinen im Kartenbuch und beim gezogenen Ort auf dem Brett.
 
 **9 fertige Illustrationen, 9 vollständig illustrierte und gesetzte Karten.** Im Kartenbuch sind insgesamt 14 Motive gesetzt. 5 davon verwenden die typografische Vorlage. Im Browserduell sind 9 der 13 verwendeten Motive illustriert. Świtezianka steht im Kartenbuch und Druckbogen.
 

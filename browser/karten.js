@@ -271,5 +271,77 @@ const podaniaCards = [
     "effect": "Bewege eine eigene Figur bei freiem Ausgang an einen anderen Ort. Sie erhält +1 Stimme für diese Runde.",
     "lore": "Die Strömung der Weichsel als Motiv aus Syrenkas Welt.",
     "art": null
+  },
+  {
+    "id": "smok-wawelski",
+    "name": "Smok Wawelski",
+    "collection": "Kraków i okolice",
+    "type": "Figur",
+    "effect": "Beim Eintritt darfst du eine sichtbare gegnerische Figur von hier an einen leeren, für Bewegung offenen Ort vertreiben. Ihr Ausgang muss frei sein.",
+    "lore": "Der Drache der Krakauer Sage haust in der Smocza Jama am Wawel.",
+    "art": null
+  },
+  {
+    "id": "klucz-florianski",
+    "name": "Klucz Bramy Floriańskiej",
+    "collection": "Kraków i okolice",
+    "type": "Gegenstand",
+    "effect": "Wähle eine eigene Figur. Zu ihrem Ort kann bis Rundenende niemand hinziehen. Direktes Ausspielen bleibt möglich. Ziehe eine Karte.",
+    "lore": "Der Schlüssel ist eine Spieldeutung des Krakauer Florianstors.",
+    "art": null
+  },
+  {
+    "id": "stopka-jadwigi",
+    "name": "Stopka królowej Jadwigi",
+    "collection": "Kraków i okolice",
+    "type": "Fertigkeit",
+    "effect": "Wähle eine eigene Figur. Hebe ihr Verstummen auf. War sie bereits hörbar, schützt du sie stattdessen vor dem nächsten Basiliskenblick. Ziehe eine Karte.",
+    "lore": "Der Krakauer Fußspursage nach half Jadwiga einem Steinmetz.",
+    "art": null
+  },
+  {
+    "id": "uczen-twardowskiego",
+    "name": "Uczeń Twardowskiego",
+    "collection": "Kraków i okolice",
+    "type": "Figur",
+    "effect": "Option in Runde 1 oder 2, einmal je Spieler und Runde: Setze eine sichtbare Wette auf diesen Ort. Bei alleinigem Ortsgewinn zieht dein Sitz nächste Runde eine Karte mehr, sonst eine weniger.",
+    "lore": "Ein erfundener Lehrling erprobt den Wortlaut eines Pakts aus Twardowskis Sagenkreis.",
+    "art": null
+  },
+  {
+    "id": "kamien-krzywego-kola",
+    "name": "Kamień z Krzywego Koła",
+    "collection": "Warszawa i Urzecze",
+    "type": "Gegenstand",
+    "effect": "Eine eigene Figur kann diese Runde nicht durch Gegner bewegt werden. Sie darf selbst reisen. Ziehe eine Karte.",
+    "lore": "Der Stein ist ein Spielmotiv aus der Warschauer Altstadt, am Schauplatz der Basiliskensage.",
+    "art": null
+  },
+  {
+    "id": "wioslo-flisaka",
+    "name": "Wiosło flisaka",
+    "collection": "Warszawa i Urzecze",
+    "type": "Fertigkeit",
+    "effect": "Bewege eine eigene Figur auch bei gesperrtem Ausgang zu einem für Bewegung offenen Ort.",
+    "lore": "Ein Ruder aus der Welt der Warschauer Weichselüberlieferungen.",
+    "art": null
+  },
+  {
+    "id": "umowa-z-rybakiem",
+    "name": "Umowa z rybakiem",
+    "collection": "Warszawa i Urzecze",
+    "type": "Fertigkeit",
+    "effect": "Wähle eine eigene Figur und ziehe eine Karte. Bei geteilter Führung an ihrem Ort darfst du sie zusätzlich an einen anderen Ort bewegen, wenn der Weg frei ist.",
+    "lore": "Ein erfundenes Abkommen am Fluss, angeregt durch die Warschauer Meerjungfrau und die Fischer in ihrer Sage.",
+    "art": null
+  },
+  {
+    "id": "kramarz-z-rynku",
+    "name": "Kramarz z Rynku",
+    "collection": "Warszawa i Urzecze",
+    "type": "Figur",
+    "effect": "Wenn deine Seite nach seinem Eintritt an diesem Ort gleichauf an der Spitze liegt, ziehe eine Karte.",
+    "lore": "Ein fiktiver Händler auf dem Warschauer Altstadtmarkt.",
+    "art": null
   }
 ];

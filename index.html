@@ -251,6 +251,10 @@
   #board .site-heading > div { min-width:0; }
   #board .site-portrait { flex:0 0 auto; display:block; width:clamp(54px,6vw,82px); aspect-ratio:3/4; object-fit:cover; border:1px solid #805b3c; border-radius:4px; }
 }
+@media screen {
+  #deck-code { box-sizing:border-box; display:block; width:100%; max-width:46rem; margin:.3rem 0; font:inherit; }
+  .place-pledge { margin:.35rem 0; font-size:.83rem; font-weight:bold; }
+}
 </style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
 <label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
 <div id="deck-selects"><label><span>Mein Deck</span> <select id="deck-seat-0"></select></label>
@@ -278,6 +282,14 @@
     <button type="submit" class="primary">Deck speichern</button>
   </form>
   <p id="deck-message" role="status"></p>
+  <details class="deck-share">
+    <summary>Deckcode importieren oder exportieren</summary>
+    <p>Exportiere den geöffneten Entwurf oder füge einen Deckcode ein. Importierte Decks erscheinen nach dem Speichern in der Auswahl.</p>
+    <label>Deckcode <textarea id="deck-code" rows="3" maxlength="6144" spellcheck="false"></textarea></label>
+    <button id="deck-export" type="button">Deckcode erzeugen</button>
+    <button id="deck-import" type="button">Deckcode laden</button>
+    <p id="deck-code-message" role="status"></p>
+  </details>
 </details>
 <details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Zu Beginn werden drei unterschiedliche Orte aus den Ortskarten eurer Starter gezogen und offen ausgelegt. Gleiche Ortskarten kommen einmal in den Pool. Jeder Spieler hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Spieler zweimal direkt hintereinander. Zu viert spielen 1 und 3 gegen 2 und 4. Jeder Sitz kann sein Deck wählen.</p></details>
 <section id="duel-table" class="duel" aria-label="Spieltisch" aria-describedby="table-help" tabindex="0">
@@ -291,6 +303,7 @@
       <dt>Verborgen oder versteckt</dt><dd>Gegner können die Figur nicht direkt anvisieren. Sie zählt weiterhin, solange sie hörbar ist.</dd>
       <dt>Hörbar und hörbarer Gast</dt><dd>Eine hörbare Figur ist nicht verstummt. Auf der Sagenseite des Wirtshauses zählt ein Gast doppelt, wenn er hörbar und die einzige Figur seiner Seite am Ort ist.</dd>
       <dt>Stimme und Ruhm</dt><dd>Figuren geben normalerweise eine Stimme. Zusatzstimmen gelten nur für hörbare Figuren bis Rundenende; Ortsboni verdoppeln die Grundstimme. Stimmen entscheiden jeden Ort am Rundenende. Wer dort allein die meisten Stimmen hat, erhält einen Ruhm. Gesammelter Ruhm entscheidet die Partie.</dd>
+      <dt>Ortswette</dt><dd>Der Einsatz steht offen am Ort. Gewinnt deine Seite ihn allein, ziehst du nächste Runde eine Karte mehr; bei Patt oder Niederlage eine weniger.</dd>
       <dt>Alltagsseite und Sagenseite</dt><dd>Orte starten auf der Alltagsseite. Der Auslöser auf der Karte oder „Sage erzählen“ wendet den Ort. Seine neue Regel gilt für alle bis zum Spielende.</dd>
     </dl>
   </details>
@@ -304,7 +317,7 @@
   <section id="controls" aria-label="Hand und Aktionen"></section>
   <div id="confirm-action"></div>
 </section><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
-<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 29 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/deckbau.js"></script><script>
+<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
 const locationAt = (s,l) => s.locations[s.siteIds[l]];
@@ -342,8 +355,8 @@ function start(n, seed, first = seed % n, firstDeck = 0, selected = null) {
   }
   // Keep the location draw independent of deck shuffles.
   const siteIds = drawSites(starters, rng(seed ^ 0x7f4a7c15), chosen);
-  const locations = Object.fromEntries(siteIds.map(id => [id, {saga:false, locked:false}]));
-  return {n,seed,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
+  const locations = Object.fromEntries(siteIds.map(id => [id, {saga:false, locked:false, closed:false}]));
+  return {n,seed,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
 }
 function side(s,p){return s.n===4?p%2:p}
 function votes(s,l) {
@@ -370,6 +383,12 @@ function votes(s,l) {
 }
 function lead(v){const m=Math.max(...v);return m&&v.filter(x=>x===m).length===1?v.indexOf(m):-1}
 
+function tiedForLead(v, team) {
+  const max = Math.max(...v);
+  return max > 0 && v[team] === max && v.filter(points => points === max).length > 1;
+}
+const canArrive = (s,l) => !locationAt(s,l).closed;
+
 function moves(s) {
   if (s.done) return [];
   const actions = [];
@@ -381,9 +400,12 @@ function moves(s) {
         actions.push({c,l,t:-1});
         const targets = c === 'bazyliszek'
           ? figures.filter(unit => side(s,unit.p) !== side(s,s.p) && unit.l === l && !unit.hide && !unit.mute)
-          : waterGuide(c) ? own.filter(unit => unit.l !== l && !locationAt(s,unit.l).locked) : [];
+          : waterGuide(c) && canArrive(s,l) ? own.filter(unit => unit.l !== l && !locationAt(s,unit.l).locked) : [];
         for (const unit of targets) actions.push({c,l,t:unit.i});
         if (c === 'czart-z-karczmy' && s.decks[s.p].length) actions.push({c,l,t:-1,wager:true});
+        if (c === 'uczen-twardowskiego' && s.round < 3 && s.pledges[s.p] === null) {
+          actions.push({c,l,t:-1,pledge:true});
+        }
         if (c === 'jadwiga' || c === 'sawa') {
           for (const unit of own) {
             if (unit.l === l && (c === 'jadwiga' ? unit.mute : !unit.hide)) actions.push({c,l,t:unit.i});
@@ -392,14 +414,17 @@ function moves(s) {
         if (c === 'wars' && !locationAt(s,l).locked) {
           for (const unit of own.filter(unit => unit.l === l)) {
             for (let destination = 0; destination < s.siteIds.length; destination++) {
-              if (destination !== l) actions.push({c,l,t:unit.i,destination});
+              if (destination !== l && canArrive(s,destination)) actions.push({c,l,t:unit.i,destination});
             }
           }
         }
-        if (c === 'szewczyk-skuba' && !locationAt(s,l).locked) {
-          for (const beast of figures.filter(unit => unit.c === 'bazyliszek' && unit.l === l && side(s,unit.p) !== side(s,s.p) && !unit.hide)) {
+        if ((c === 'szewczyk-skuba' || c === 'smok-wawelski') && !locationAt(s,l).locked) {
+          for (const rival of figures.filter(unit => unit.l === l && side(s,unit.p) !== side(s,s.p) && !unit.hide && !unit.anchored)) {
+            if (c === 'szewczyk-skuba' && rival.c !== 'bazyliszek') continue;
             for (let destination = 0; destination < s.siteIds.length; destination++) {
-              if (destination !== l) actions.push({c,l,t:beast.i,destination});
+              if (destination === l || !canArrive(s,destination)) continue;
+              if (c === 'smok-wawelski' && figures.some(unit => unit.l === destination)) continue;
+              actions.push({c,l,t:rival.i,destination});
             }
           }
         }
@@ -407,20 +432,26 @@ function moves(s) {
     } else {
       for (const unit of own) {
         if (c === 'pajeczyna' && unit.hide) continue;
-        if (c === 'nurt-wisly') {
-          if (!locationAt(s,unit.l).locked) {
-            for (let l = 0; l < s.siteIds.length; l++) if (l !== unit.l) actions.push({c,l,t:unit.i});
+        if (c === 'nurt-wisly' || c === 'wioslo-flisaka') {
+          if (c === 'wioslo-flisaka' || !locationAt(s,unit.l).locked) {
+            for (let l = 0; l < s.siteIds.length; l++) if (l !== unit.l && canArrive(s,l)) actions.push({c,l,t:unit.i});
           }
           continue;
         }
-        const destinations = c === 'zwierciadlo' && !locationAt(s,unit.l).locked ? s.siteIds.map((_,i) => i) : [unit.l];
+        if (c === 'umowa-z-rybakiem' && !locationAt(s,unit.l).locked && tiedForLead(votes(s,unit.l),side(s,s.p))) {
+          for (let destination = 0; destination < s.siteIds.length; destination++) {
+            if (destination !== unit.l && canArrive(s,destination)) actions.push({c,l:unit.l,t:unit.i,destination});
+          }
+        }
+        const destinations = c === 'zwierciadlo' && !locationAt(s,unit.l).locked
+          ? s.siteIds.map((_,i) => i).filter(i => i === unit.l || canArrive(s,i)) : [unit.l];
         for (const l of destinations) actions.push({c,l,t:unit.i});
       }
     }
   }
   for (const unit of own) {
     if (!locationAt(s,unit.l).locked) {
-      for (let l = 0; l < s.siteIds.length; l++) if (l !== unit.l) actions.push({c:'reposition',l,t:unit.i});
+      for (let l = 0; l < s.siteIds.length; l++) if (l !== unit.l && canArrive(s,l)) actions.push({c:'reposition',l,t:unit.i});
     }
     if (!locationAt(s,unit.l).saga && !actions.some(move => move.c === 'retell' && move.l === unit.l)) {
       actions.push({c:'retell',l:unit.l,t:unit.i});
@@ -448,6 +479,10 @@ function act(s, move) {
     const figure = {c,l,p,hide:c === 'wladyslaw-lokietek',mute:false,mirror:false};
     const allies = s.units.filter(unit => unit.l === l && side(s,unit.p) === side(s,p));
     s.units.push(figure);
+    if (move.pledge) {
+      s.pledges[p] = id;
+    }
+    if (c === 'kramarz-z-rynku' && tiedForLead(votes(s,l),side(s,p))) draw(s,p,1);
     if (c === 'lajkonik' && !allies.length) addVote(figure);
     if (c === 'jadwiga' && target) target.mute = false;
     if (c === 'wawrzus' && allies.some(unit => !unit.mute)) draw(s,p,1);
@@ -473,11 +508,17 @@ function act(s, move) {
       if (id === 'wieza-mariacka') here.saga = true;
     }
     if (c === 'bazyliszek' && target) {
-      (target.mirror ? figure : target).mute = true;
-      if (id === 'wieza-mariacka' || id === 'piwnica-bazyliszka') here.saga = true;
+      const victim = target.mirror ? figure : target;
+      if (victim.ward) {
+        victim.ward = false;
+        s.log.push('Schutz · ' + cardName(victim.c) + ' bleibt hörbar');
+      } else {
+        victim.mute = true;
+        if (id === 'wieza-mariacka' || id === 'piwnica-bazyliszka') here.saga = true;
+      }
     }
     if (waterGuide(c) && target) moveFigure(s,target,l);
-    if (c === 'szewczyk-skuba' && target) moveFigure(s,target,destination);
+    if ((c === 'szewczyk-skuba' || c === 'smok-wawelski') && target) moveFigure(s,target,destination);
     if (c === 'zlota-kaczka' && wasEmpty) draw(s,p,1);
   } else if (c === 'zwierciadlo') {
     target.mute = false;
@@ -504,6 +545,21 @@ function act(s, move) {
   } else if (c === 'nurt-wisly') {
     moveFigure(s,target,l);
     addVote(target);
+  } else if (c === 'klucz-florianski') {
+    here.closed = true;
+    draw(s,p,1);
+  } else if (c === 'stopka-jadwigi') {
+    if (target.mute) target.mute = false;
+    else target.ward = true;
+    draw(s,p,1);
+  } else if (c === 'kamien-krzywego-kola') {
+    target.anchored = true;
+    draw(s,p,1);
+  } else if (c === 'wioslo-flisaka') {
+    moveFigure(s,target,l);
+  } else if (c === 'umowa-z-rybakiem') {
+    draw(s,p,1);
+    if (destination !== undefined) moveFigure(s,target,destination);
   } else if (c === 'reposition') {
     moveFigure(s,target,l);
   } else if (c === 'retell') {
@@ -521,13 +577,37 @@ function label(s, move, seatName) {
   const {c,l,t,destination} = move, target = s.units[t];
   return cardName(c) + (l >= 0 ? ' · ' + siteName(s,l) : '') +
     (target ? ' · ' + cardName(target.c) + ' (' + seatName(target.p) + ')' : '') +
-    (destination !== undefined ? ' → ' + siteName(s,destination) : '') + (move.wager ? ' · Pakt gewählt' : '');
+    (destination !== undefined ? ' → ' + siteName(s,destination) : '') + (move.wager ? ' · Pakt gewählt' : '') + (move.pledge ? ' · Ortswette' : '');
 }
 function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' + (i + 1)}) {
- s.log.push(names.seat(s.p) + ' · ' + label(s, m, names.seat));act(s,m);s.step++;
- if(s.step===2*s.n){for(let l=0;l<s.siteIds.length;l++){const w=lead(votes(s,l));if(w>=0)s.score[w]++;s.log.push(siteName(s,l)+' · '+(w>=0?'Ruhm · '+names.side(w):'geteilt / leer'))}
- if(s.round===3){s.done=true;return} s.first=(s.first+1)%s.n;s.p=s.first;s.round++;s.step=0;s.units=[];for(const place of Object.values(s.locations))place.locked=false;for(let p=0;p<s.n;p++)draw(s,p,2)
- }else if(!(s.n===2&&s.round===3&&s.step===2))s.p=(s.p+1)%s.n}
+  s.log.push(names.seat(s.p) + ' · ' + label(s, m, names.seat));
+  act(s,m);
+  s.step++;
+  if (s.step !== 2*s.n) {
+    if (!(s.n===2 && s.round===3 && s.step===2)) s.p=(s.p+1)%s.n;
+    return;
+  }
+  const winners = s.siteIds.map((id,l) => {
+    const winner = lead(votes(s,l));
+    if(winner>=0) s.score[winner]++;
+    s.log.push(siteName(s,l)+' · '+(winner>=0?'Ruhm · '+names.side(winner):'geteilt / leer'));
+    return winner;
+  });
+  if (s.round===3) {s.done=true;return;}
+  s.first=(s.first+1)%s.n;
+  s.p=s.first;
+  s.round++;
+  s.step=0;
+  s.units=[];
+  for(const place of Object.values(s.locations)) {place.locked=false;place.closed=false;}
+  for(let p=0;p<s.n;p++){
+    const stake = s.pledges[p];
+    const extra = stake === null ? 0 : winners[s.siteIds.indexOf(stake)]===side(s,p) ? 1 : -1;
+    draw(s,p,2+extra);
+    if (extra) s.log.push(names.seat(p)+' · Wette '+(extra===1?'gewonnen (+1 Karte)':'verloren (−1 Karte)'));
+  }
+  s.pledges.fill(null);
+}
 
 function moveValue(s, move, team, topIndex = 0) {
   const trial = JSON.parse(JSON.stringify(s));
@@ -541,6 +621,11 @@ function moveValue(s, move, team, topIndex = 0) {
     const v = votes(trial,l);
     const delta = v[team] - Math.max(...v.filter((_,i) => i !== team));
     value += Math.sign(delta)*3 + Math.max(-3,Math.min(3,delta))*.4;
+  }
+  if (trial.pledges[s.p] !== null) {
+    const pledged = votes(trial,trial.siteIds.indexOf(trial.pledges[s.p]));
+    const margin = pledged[team] - Math.max(...pledged.filter((_,i) => i !== team));
+    value += margin > 1 ? .55 : margin > 0 ? .12 : -.45;
   }
   return value + trial.hands[s.p].length*.07 + trial.units.filter(u=>u.p===s.p&&!u.mute).length*.25;
 }
@@ -673,6 +758,8 @@ function moveText(move) {
   if (move.c === 'bazyliszek') return who ? 'Blick auf ' + target : 'Ohne Blick ausspielen';
   if (waterGuide(move.c)) return who ? target + ' herbeirufen' : 'Ohne Ruf ausspielen';
   if (move.c === 'szewczyk-skuba') return who ? target + ' nach ' + siteName(game,move.destination) + ' locken' : 'Ohne Köder ausspielen';
+  if (move.c === 'uczen-twardowskiego') return move.pledge ? 'Ortswette setzen · nächste Runde ±1 Karte' : 'Sicher ausspielen';
+  if (move.c === 'smok-wawelski') return who ? target + ' nach ' + siteName(game,move.destination) + ' vertreiben' : 'Ohne Vertreiben ausspielen';
   if (move.c === 'czart-z-karczmy') return move.wager ? 'Pakt wagen · Karte aufdecken' : 'Sicher ausspielen';
   if (move.c === 'wars') return who ? target + ' nach ' + siteName(game,move.destination) + ' bewegen' : 'Ohne Reise ausspielen';
   if (move.c === 'sawa') return who ? target + ' verbergen' : 'Ohne Verstecken ausspielen';
@@ -682,6 +769,11 @@ function moveText(move) {
   if (move.c === 'pajeczyna') return target + ' verbergen';
   if (move.c === 'cyrograf') return 'Vertrag mit ' + target;
   if (move.c === 'reposition') return target + ' hierher bewegen';
+  if (move.c === 'klucz-florianski') return 'Bei ' + target + ' Zuzug sperren';
+  if (move.c === 'stopka-jadwigi') return who.mute ? target + ' wieder hörbar machen' : target + ' vor einem Blick schützen';
+  if (move.c === 'kamien-krzywego-kola') return target + ' vor gegnerischer Bewegung schützen';
+  if (move.c === 'wioslo-flisaka') return target + ' hierher rudern';
+  if (move.c === 'umowa-z-rybakiem') return move.destination === undefined ? 'Bei ' + target + ' eine Karte ziehen' : target + ' nach ' + siteName(game,move.destination) + ' bewegen und ziehen';
   if (move.c === 'nurt-wisly') return target + ' hierher bewegen und stärken';
   if (move.c === 'dzwon-zygmunt') return 'Bei ' + target + ' den Ausgang sperren';
   if (move.c === 'rekawka' || move.c === 'tarcza-syrenki' || move.c === 'grosz-zlotej-kaczki') return target + ' stärken';
@@ -736,7 +828,7 @@ function drawFieldCard(unit) {
   const caption = document.createElement('figcaption');
   caption.textContent = card.name;
   const details = document.createElement('small');
-  details.textContent = [seatName(unit.p), unit.hide && 'verborgen', unit.mute && 'stumm', unit.mirror && 'Spiegel', unit.bonus && '+' + unit.bonus + ' Stimmen', unit.moved && game.siteIds[unit.l] === 'brzeg-wisly' && 'hierher bewegt'].filter(Boolean).join(' · ');
+  details.textContent = [seatName(unit.p), unit.hide && 'verborgen', unit.mute && 'stumm', unit.mirror && 'Spiegel', unit.ward && 'Blickschutz', unit.anchored && 'gesichert', unit.bonus && '+' + unit.bonus + ' Stimmen', unit.moved && game.siteIds[unit.l] === 'brzeg-wisly' && 'hierher bewegt'].filter(Boolean).join(' · ');
   caption.append(details);
   figure.append(picture, caption);
   return figure;
@@ -823,12 +915,14 @@ function render() {
   el('board').innerHTML = s.siteIds.map((id, i) => {
     const site = byId.get(id);
     const name = site.name;
-    const {saga,locked} = locationAt(s,i);
-    const sideText = (saga ? 'Sagenseite' : 'Alltagsseite') + (locked ? ' · Ausgang gesperrt' : '');
+    const {saga,locked,closed} = locationAt(s,i);
+    const bettors = s.pledges.flatMap((place,player) => place === id ? [seatName(player)] : []);
+    const sideText = (saga ? 'Sagenseite' : 'Alltagsseite') + (locked ? ' · Ausgang gesperrt' : '') + (closed ? ' · Zuzug gesperrt' : '');
     return '<article tabindex="0" data-site="' + id + '" aria-label="' + name + '" class="' + (saga ? 'saga' : '') + '">' +
       '<div class="site-heading">' + (site.art ? '<img class="site-portrait" src="' + site.art + '" alt="' + site.artAlt + '">' : '') +
       '<div><div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
       '<small>' + sideText + '</small><h3>' + name + '</h3></div></div><small>' + site.effect + '</small>' +
+      (bettors.length ? '<p class="place-pledge">Ortswette · ' + bettors.join(' / ') + '</p>' : '') +
       '<div class="card-field" aria-label="Ausgespielte Figuren"></div><b>Stimmen ' + votes(s, i).map((points, side) => sideName(side) + ': ' + points).join(' / ') + '</b></article>';
   }).join('');
   drawBoardCards();
