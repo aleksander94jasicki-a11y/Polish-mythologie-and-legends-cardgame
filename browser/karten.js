@@ -171,7 +171,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Beim Eintritt erhält Lajkonik +1 Stimme für diese Runde, wenn deine Seite hier noch keine Figur hat.",
     "lore": "Der Reiter mit dem Steckenpferd zieht in einem Krakauer Stadtbrauch durch Zwierzyniec.",
-    "art": null
+    "art": "browser/lajkonik.webp",
+    "artAlt": "Lajkonik tanzt mit seinem geschmückten Pferdekostüm auf dem Krakauer Marktplatz."
   },
   {
     "id": "jadwiga",
@@ -180,7 +181,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Beim Eintritt darfst du das Verstummen einer eigenen Figur hier aufheben.",
     "lore": "Die Krakauer Fußspursage erzählt, wie die Königin einem Steinmetz half.",
-    "art": null
+    "art": "browser/jadwiga.webp",
+    "artAlt": "Königin Jadwiga trägt Krone und Schleier unter gotischen Bögen."
   },
   {
     "id": "wawrzus",
@@ -216,7 +218,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Optional beim Eintritt: Decke die oberste Karte deines Stapels auf und ziehe sie. Bei einer Fertigkeit erhält der Czart +2 Stimmen für diese Runde. Bei einer anderen Karte verstummt er.",
     "lore": "Der Teufel nutzt im Wirtshaus den Wortlaut von Twardowskis Pakt.",
-    "art": null
+    "art": "browser/czart-z-karczmy.webp",
+    "artAlt": "Ein gehörnter Mann lehnt bei Kerzenlicht über einem Schanktisch."
   },
   {
     "id": "wars",
@@ -225,7 +228,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Beim Eintritt darfst du eine andere eigene Figur von hier an einen anderen Ort bewegen, falls der Ausgang frei ist.",
     "lore": "Wars gehört mit Sawa zu den Gründungsfiguren der Warschauer Namenssage.",
-    "art": null
+    "art": "browser/wars.webp",
+    "artAlt": "Ein Fischer zieht im Kahn ein Netz aus der Weichsel."
   },
   {
     "id": "sawa",
@@ -234,7 +238,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Beim Eintritt darfst du eine andere eigene Figur am selben Ort verbergen.",
     "lore": "Sawa gehört zu den Varianten der Erzählung über den Namen Warszawa.",
-    "art": null
+    "art": "browser/sawa.webp",
+    "artAlt": "Sawa bindet ein Tuch an einen Pfosten ihrer Hütte an der Weichsel."
   },
   {
     "id": "straznik-krzywego-kola",
