@@ -279,7 +279,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Beim Eintritt darfst du eine sichtbare gegnerische Figur von hier an einen leeren, für Bewegung offenen Ort vertreiben. Ihr Ausgang muss frei sein.",
     "lore": "Der Drache der Krakauer Sage haust in der Smocza Jama am Wawel.",
-    "art": null
+    "art": "browser/smok-wawelski.webp",
+    "artAlt": "Ein Drache beugt sich vor seiner Höhle am Wawel zu einem ausgestopften Schaf."
   },
   {
     "id": "klucz-florianski",
@@ -306,7 +307,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Option in Runde 1 oder 2, einmal je Spieler und Runde: Setze eine sichtbare Wette auf diesen Ort. Bei alleinigem Ortsgewinn zieht dein Sitz nächste Runde eine Karte mehr, sonst eine weniger.",
     "lore": "Ein erfundener Lehrling erprobt den Wortlaut eines Pakts aus Twardowskis Sagenkreis.",
-    "art": null
+    "art": "browser/uczen-twardowskiego.webp",
+    "artAlt": "Twardowskis Lehrling legt bei Kerzenlicht eine Münze auf eine Stadtkarte."
   },
   {
     "id": "kamien-krzywego-kola",
