@@ -191,7 +191,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Beim Eintritt ziehst du eine Karte, wenn hier schon eine andere hörbare Figur deiner Seite steht.",
     "lore": "Der Schnitzerjunge aus der Geschichte um den gelben Schuh.",
-    "art": null
+    "art": "browser/wawrzus.webp",
+    "artAlt": "Ein junger Schnitzer hält in seiner Werkstatt einen kleinen goldenen Schuh hoch."
   },
   {
     "id": "rekawka",
@@ -200,7 +201,8 @@ const podaniaCards = [
     "type": "Fertigkeit",
     "effect": "Eine eigene Figur erhält +1 Stimme für diese Runde. Ist sie verborgen, ziehst du außerdem eine Karte.",
     "lore": "Das Krakauer Frühlingsfest am Kopiec Krakusa.",
-    "art": null
+    "art": "browser/rekawka.webp",
+    "artAlt": "Ein Kind greift am Wiesenhang nach einem Apfel. Dahinter feiern Menschen auf dem Hügel."
   },
   {
     "id": "dzwon-zygmunt",
@@ -209,7 +211,8 @@ const podaniaCards = [
     "type": "Fertigkeit",
     "effect": "Wähle eine eigene Figur. Ihr Ort ist bis Rundenende für Abreisen gesperrt. Ziehe eine Karte.",
     "lore": "Die große Glocke der Wawelkathedrale.",
-    "art": null
+    "art": "browser/dzwon-zygmunt.webp",
+    "artAlt": "Eine große Bronzeglocke hängt zwischen Holzbalken. Daneben hängt das Zugseil."
   },
   {
     "id": "czart-z-karczmy",
@@ -248,7 +251,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Beim Eintritt endet Verbergen bei allen gegnerischen Figuren an diesem Ort.",
     "lore": "Ein Wächter an der Gasse des Basilisken. Eigene Figur aus dem Schauplatz der Sage entwickelt.",
-    "art": null
+    "art": "browser/straznik-krzywego-kola.webp",
+    "artAlt": "Ein Wächter in rotem Mantel trägt eine Laterne durch eine nächtliche Warschauer Gasse."
   },
   {
     "id": "tarcza-syrenki",
@@ -257,7 +261,8 @@ const podaniaCards = [
     "type": "Gegenstand",
     "effect": "Hebe das Verstummen einer eigenen Figur auf. Sie erhält +1 Stimme für diese Runde.",
     "lore": "Schild der Warschauer Meerjungfrau.",
-    "art": null
+    "art": "browser/tarcza-syrenki.webp",
+    "artAlt": "Ein bronzener Rundschild mit Schuppenmuster lehnt am steinigen Weichselufer."
   },
   {
     "id": "grosz-zlotej-kaczki",
@@ -266,7 +271,8 @@ const podaniaCards = [
     "type": "Fertigkeit",
     "effect": "Wähle eine eigene Figur und ziehe eine Karte. Wenn sie die einzige Figur deiner Seite am Ort ist, erhält sie +1 Stimme für diese Runde.",
     "lore": "Eine Münze aus dem Schatz der Goldenen Ente.",
-    "art": null
+    "art": "browser/grosz-zlotej-kaczki.webp",
+    "artAlt": "Goldmünze mit Entenmotiv über einem dunklen Wasserbecken."
   },
   {
     "id": "nurt-wisly",
@@ -275,7 +281,8 @@ const podaniaCards = [
     "type": "Fertigkeit",
     "effect": "Bewege eine eigene Figur bei freiem Ausgang an einen anderen Ort. Sie erhält +1 Stimme für diese Runde.",
     "lore": "Die Strömung der Weichsel als Motiv aus Syrenkas Welt.",
-    "art": null
+    "art": "browser/nurt-wisly.webp",
+    "artAlt": "Die Weichsel strömt zwischen Felsen hindurch."
   },
   {
     "id": "smok-wawelski",
@@ -304,7 +311,8 @@ const podaniaCards = [
     "type": "Fertigkeit",
     "effect": "Wähle eine eigene Figur. Hebe ihr Verstummen auf. War sie bereits hörbar, schützt du sie stattdessen vor dem nächsten Basiliskenblick. Ziehe eine Karte.",
     "lore": "Der Krakauer Fußspursage nach half Jadwiga einem Steinmetz.",
-    "art": null
+    "art": "browser/stopka-jadwigi.webp",
+    "artAlt": "Ein Fußabdruck im hellen Stein. Daneben liegen Hammer und Meißel."
   },
   {
     "id": "uczen-twardowskiego",
@@ -343,7 +351,8 @@ const podaniaCards = [
     "type": "Fertigkeit",
     "effect": "Wähle eine eigene Figur und ziehe eine Karte. Bei geteilter Führung an ihrem Ort darfst du sie zusätzlich an einen anderen Ort bewegen, wenn der Weg frei ist.",
     "lore": "Ein erfundenes Abkommen am Fluss, angeregt durch die Warschauer Meerjungfrau und die Fischer in ihrer Sage.",
-    "art": null
+    "art": "browser/umowa-z-rybakiem.webp",
+    "artAlt": "Zwei Männer beugen sich nachts an der Weichsel über eine Vereinbarung auf einem Fass."
   },
   {
     "id": "kramarz-z-rynku",
@@ -352,6 +361,7 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Wenn deine Seite nach seinem Eintritt an diesem Ort gleichauf an der Spitze liegt, ziehe eine Karte.",
     "lore": "Ein fiktiver Händler auf dem Warschauer Altstadtmarkt.",
-    "art": null
+    "art": "browser/kramarz-z-rynku.webp",
+    "artAlt": "Ein Händler sitzt mit einer Balkenwaage unter seinem gestreiften Marktstand."
   }
 ];

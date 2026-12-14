@@ -20,7 +20,7 @@ In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Feld
 
 ## Designregister · Browserfassung 0.6 · 14. Dezember 2026
 
-Das Kartenbuch umfasst 37 Motive. **22 Motive sind illustriert und gesetzt.** Die übrigen 15 nutzen die typografische Vorlage. Die Tabelle zählt jede Karte einmal, unabhängig von der Anzahl Exemplare im Deck.
+Das Kartenbuch umfasst 37 Motive. **32 Motive sind illustriert und gesetzt.** Die übrigen 5 nutzen die typografische Vorlage. Die Tabelle zählt jede Karte einmal, unabhängig von der Anzahl Exemplare im Deck.
 
 | Fertig illustriert und gesetzt | Sammlung | Kartentyp | Einsatz |
 |---|---|---|---|
@@ -46,5 +46,17 @@ Das Kartenbuch umfasst 37 Motive. **22 Motive sind illustriert und gesetzt.** Di
 | Czart z karczmy | Kraków i okolice | Figur | Browser |
 | Wars | Warszawa i Urzecze | Figur | Browser |
 | Sawa | Warszawa i Urzecze | Figur | Browser |
+| Wawrzuś | Kraków i okolice | Figur | Browser |
+| Rękawka | Kraków i okolice | Fertigkeit | Browser |
+| Dzwon Zygmunt | Kraków i okolice | Fertigkeit | Browser |
+| Strażnik z Krzywego Koła | Warszawa i Urzecze | Figur | Browser |
+| Tarcza Syrenki | Warszawa i Urzecze | Gegenstand | Browser |
+| Grosz Złotej Kaczki | Warszawa i Urzecze | Fertigkeit | Browser |
+| Nurt Wisły | Warszawa i Urzecze | Fertigkeit | Browser |
+| Stopka królowej Jadwigi | Kraków i okolice | Fertigkeit | Browser |
+| Umowa z rybakiem | Warszawa i Urzecze | Fertigkeit | Browser |
+| Kramarz z Rynku | Warszawa i Urzecze | Figur | Browser |
 
-Die archivierten [Druckoriginale](../assets/originale/) sind PNGs in 1024 × 1536 Pixeln. Für Smok Wawelski und Uczeń Twardowskiego enthält dieses Repository die WebP-Fassungen; ihre PNG-Originale liegen in der Projektablage. Die drei Gegenstände sowie Czart z karczmy, Jadwiga, Lajkonik, Wars und Sawa sind als WebP eingebunden. Ihre PNG-Originale liegen in der Projektablage. Das Spiel lädt die separaten WebP-Fassungen. Die Druckansicht verwendet ebenfalls die Webbilder als Layoutvorschau.
+Die archivierten [Druckoriginale](../assets/originale/) sind PNGs in 1024 × 1536 Pixeln. Für Smok Wawelski und Uczeń Twardowskiego enthält dieses Repository die WebP-Fassungen; ihre PNG-Originale liegen in der Projektablage. Die drei Gegenstände sowie Czart z karczmy, Jadwiga, Lajkonik, Wars und Sawa sind als WebP eingebunden. Die zweite Etappe ergänzt Wawrzuś, Rękawka, Dzwon Zygmunt, Strażnik z Krzywego Koła und Tarcza Syrenki. Die dritte Etappe ergänzt Grosz Złotej Kaczki, Nurt Wisły, Stopka królowej Jadwigi, Umowa z rybakiem und Kramarz z Rynku. Ihre PNG-Originale liegen ebenfalls in der Projektablage. Das Spiel lädt die separaten WebP-Fassungen. Die Druckansicht verwendet ebenfalls die Webbilder als Layoutvorschau.
+
+Die typografische Vorlage bleibt für Hejnalista, Cyrograf, Karczma „Rzym“, Wieża mariacka und Świtezianka sichtbar. Świtezianka steht außerhalb der zwei Grundsammlungen.
