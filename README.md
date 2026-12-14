@@ -12,6 +12,8 @@ In [Podania 0.6](browser/spielstand-v0.6.md) lassen sich eigene Decks lokal spei
 
 Nach jeder Runde zeigt die **Rundenwertung** die drei Orte und ihren Ruhm. Öffne einen Ort, um die Aktionen, ihren Einfluss auf die Stimmen und den Wechsel zur späteren Ortsführung nachzuvollziehen. Nach dem Ergebnis kannst du mit denselben Decks einen Rückkampf starten. Im Duell ist auch der Seitentausch möglich.
 
+[Próby losu testen](https://aleksander94jasicki-a11y.github.io/Polish-mythologie-and-legends-cardgame/?proby=1). Eine optionale Aktion für eine sichere Zusatzstimme oder ein einmaliges Wagnis. [Regel und Vergleich](browser/proby-losu.md).
+
 Ein Kartenduell um drei Orte der polnischen Sagenwelt. Sobald jemand die Geschichte eines Ortes nachspielt, ändert sich dort die Regel für alle.
 
 ## Erste Partie am Tisch

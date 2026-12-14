@@ -254,7 +254,7 @@
 @media screen {
   #deck-code { box-sizing:border-box; display:block; width:100%; max-width:46rem; margin:.3rem 0; font:inherit; }
   .dragon-choice { display:block; margin:.5rem 0 .12rem; }
-  #dragon-choice-help { display:block; margin-bottom:.5rem; }
+  #dragon-choice-help, #probe-choice-help { display:block; margin-bottom:.5rem; }
   .dragon-test-status { display:flex; gap:.4rem .8rem; align-items:baseline; flex-wrap:wrap; padding:.35rem .55rem; margin:.3rem 0; border:1px solid #bf8747; border-radius:6px; font-size:.84rem; }
   .dragon-test-status[hidden] { display:none; }
   .dragon-test-status a { color:inherit; }
@@ -402,7 +402,9 @@
 </details>
 <div class="game-setup"><details id="match-setup" open><summary>Partie und Decks</summary><label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
 <label class="dragon-choice"><input id="dragon-opt-in" type="checkbox" aria-describedby="dragon-choice-help"> Drachenhort testen</label>
-<small id="dragon-choice-help">Testregel für Botduell und zwei am selben Gerät. Die Auswahl gilt ab der nächsten Partie.</small>
+<small id="dragon-choice-help">Testregeln für Botduell und zwei am selben Gerät. Die Auswahl gilt ab der nächsten Partie.</small>
+<label class="dragon-choice"><input id="probe-opt-in" type="checkbox" aria-describedby="probe-choice-help"> Próby losu testen</label>
+<small id="probe-choice-help">Einmal je Spieler und Partie. Eine Aktion für +1 sichere Stimme oder ein Wagnis an einer eigenen Figur einsetzen.</small>
 <div id="deck-selects"><label><span>Mein Deck</span> <select id="deck-seat-0"></select></label>
 <label><span>Deck des Gegners</span> <select id="deck-seat-1"></select></label>
 <label hidden><span>Deck für Spieler 3</span> <select id="deck-seat-2"></select></label>
@@ -447,6 +449,11 @@
     <div id="review-sites" class="review-sites" role="group" aria-label="Ortswertung ansehen"></div>
     <p id="review-rollup" class="review-rollup"></p>
   </details>
+  <details id="probe-test-status" class="game-glossary" hidden>
+    <summary>Testregel · Próby losu</summary>
+    <p>Für eine eigene Figur, die derzeit Stimmen abgibt, darfst du eine Aktion einsetzen. Sicher erhält sie +1 Stimme. Beim Wagnis erhält sie mit 50 % Chance +2 Stimmen, sonst +0. Jede Seite hat eine Probe pro Partie.</p>
+    <p id="probe-uses"></p>
+  </details>
   <div id="dragon-test-status" class="dragon-test-status" hidden><strong>Testregel · Drachenhort</strong> <a href="index.html">Standardpartie öffnen</a></div>
   <div id="test-duel-session" class="test-duel-session" hidden>
     <strong id="test-duel-pairing"></strong>
@@ -485,7 +492,7 @@ const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
 const locationAt = (s,l) => s.locations[s.siteIds[l]];
 const orderedCards = [...podaniaCards];
-const actionNames = {reposition: 'Reisen', retell: 'Sage erzählen', 'drive-dragon': 'Drachen vertreiben', pass: 'Passen'};
+const actionNames = {reposition: 'Reisen', retell: 'Sage erzählen', 'drive-dragon': 'Drachen vertreiben', probe: 'Próba losu', pass: 'Passen'};
 const cardName = id => byId.get(id)?.name ?? actionNames[id];
 const isFigure = id => byId.get(id)?.type === 'Figur';
 const waterGuide = id => id === 'switezianka' || id === 'syrenka-warszawska';
@@ -505,7 +512,7 @@ function drawSites(starters, rand, selected = podaniaStarter.decks.filter(deck =
   const pool = podaniaStarter.decks.flatMap(deck => deck.sites).filter(id => activeSites.has(id));
   return shuffle(pool, rand).slice(0, podaniaStarter.boardSize);
 }
-function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragonRule = false) {
+function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragonRule = false, trialRule = false) {
   const rand = rng(seed), hands = [], decks = [], starters = [];
   const chosen = selected ?? Array.from({length:n}, (_,seat) => seatDeck(n, seat, firstDeck));
   for (let seat = 0; seat < n; seat++) {
@@ -521,6 +528,7 @@ function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragon
   const locations = Object.fromEntries(siteIds.map(id => [id, {saga:false, locked:false, closed:false}]));
   const match = {n,seed,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
   if (dragonRule && n === 2) match.dragonRewardUsed = Array(n).fill(false);
+  if (trialRule && n === 2) match.trialUsed = Array(n).fill(false);
   return match;
 }
 function side(s,p){return s.n===4?p%2:p}
@@ -674,6 +682,13 @@ function moves(s) {
       actions.push({c:'retell',l:unit.l,t:unit.i});
     }
   }
+  if (s.trialUsed && !s.trialUsed[s.p]) {
+    for (const unit of own) {
+      if (figureVotes(s,unit.l,unit).points > 0) {
+        actions.push({c:'probe',l:unit.l,t:unit.i}, {c:'probe',l:unit.l,t:unit.i,risk:true});
+      }
+    }
+  }
   actions.push({c:'pass',l:-1,t:-1});
   return s.dragonRewardUsed ? dragonMoves(s, actions) : actions;
 }
@@ -688,7 +703,7 @@ function addVote(unit, source, amount = 1) {
   unit.bonus = (unit.bonus || 0) + amount;
   (unit.bonusFrom ||= []).push(source);
 }
-function act(s, move) {
+function act(s, move, riskHit) {
   const {c,l,t,destination} = move, p = s.p, target = s.units[t];
   const id = s.siteIds[l], here = locationAt(s,l);
   if (s.dragonRewardUsed) {
@@ -787,6 +802,13 @@ function act(s, move) {
   } else if (c === 'umowa-z-rybakiem') {
     draw(s,p,1);
     if (destination !== undefined) moveFigure(s,target,destination);
+  } else if (c === 'probe') {
+    s.trialUsed[p] = true;
+    const stamp = (s.round - 1) * 2 * s.n + s.step + 1;
+    const hit = move.risk && (riskHit ?? rng(s.seed ^ Math.imul(stamp,0x9e3779b9))() < 0.5);
+    const extra = move.risk ? (hit ? 2 : 0) : 1;
+    if (extra) addVote(target,c,extra);
+    s.log.push('Próba losu · ' + (move.risk ? 'Wagnis' : 'Sicher') + ' · +' + extra + (extra === 1 ? ' Stimme' : ' Stimmen'));
   } else if (c === 'reposition') {
     moveFigure(s,target,l);
   } else if (c === 'retell') {
@@ -816,7 +838,7 @@ function label(s, move, seatName) {
   return cardName(c) + (l >= 0 ? ' · ' + siteName(s,l) : '') +
     (target ? ' · ' + cardName(target.c) + ' (' + seatName(target.p) + ')' : '') +
     (destination !== undefined ? ' → ' + siteName(s,destination) : '') + (move.wager ? ' · Pakt gewählt' : '') + (move.pledge ? ' · Ortswette' : '') +
-    (move.sheep ? ' · Schafattrappe' : '');
+    (move.sheep ? ' · Schafattrappe' : '') + (c === 'probe' ? (move.risk ? ' · Wagnis' : ' · Sicher') : '');
 }
 function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' + (i + 1)}) {
   const message = names.seat(s.p) + ' · ' + label(s, m, names.seat);
@@ -863,13 +885,13 @@ function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' +
   s.pledges.fill(null);
 }
 
-function moveValue(s, move, team, topIndex = 0) {
+function moveValue(s, move, team, topIndex = 0, riskHit) {
   const trial = JSON.parse(JSON.stringify(s));
   if (move.wager && topIndex !== 0) {
     const deck = trial.decks[s.p];
     [deck[0], deck[topIndex]] = [deck[topIndex], deck[0]];
   }
-  act(trial, move);
+  act(trial, move, riskHit);
   let value = 0;
   for (let l = 0; l < s.siteIds.length; l++) {
     const v = votes(trial,l);
@@ -898,7 +920,7 @@ function bot(s, rand) {
     // A wager is evaluated across the remaining mix, never by peeking at the top card.
     const value = move.wager
       ? deck.reduce((sum,_,i) => sum + moveValue(s,move,team,i),0) / deck.length
-      : moveValue(s,move,team);
+      : move.risk ? (moveValue(s,move,team,0,true) + moveValue(s,move,team,0,false)) / 2 : moveValue(s,move,team);
     const ranked = value + rand()*.35;
     if (ranked > best) {best=ranked;pick=move;}
   }
@@ -937,15 +959,15 @@ let game, mode, rand, covered, group, duelSource, duelSetup;
 
 function newGame() {
   const nextMode = Number(el('mode').value);
-  beginDuel(nextMode,chosenDecks(nextMode),el('dragon-opt-in').checked);
+  beginDuel(nextMode,chosenDecks(nextMode),el('dragon-opt-in').checked,'setup',el('probe-opt-in').checked);
 }
 
-function beginDuel(nextMode, decks, dragonRule, source = 'setup') {
+function beginDuel(nextMode, decks, dragonRule, source = 'setup', trialRule = false) {
   mode = nextMode;
   duelSource = source;
-  duelSetup = {decks,dragonRule};
+  duelSetup = {decks,dragonRule,trialRule};
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  game = start(Math.max(2, mode), seed, undefined, 0, decks, dragonRule);
+  game = start(Math.max(2, mode), seed, undefined, 0, decks, dragonRule, trialRule);
   game.review = {rounds:[],actions:[]};
   for (const id of Object.keys(dragonEffects)) {
     el('collection').querySelector('[data-card="' + id + '"]').replaceWith(face(duelCard(byId.get(id))));
@@ -957,8 +979,8 @@ function beginDuel(nextMode, decks, dragonRule, source = 'setup') {
 }
 
 function rematch(swap) {
-  const {decks,dragonRule} = duelSetup;
-  beginDuel(mode,swap ? [...decks].reverse() : decks,dragonRule,duelSource);
+  const {decks,dragonRule,trialRule} = duelSetup;
+  beginDuel(mode,swap ? [...decks].reverse() : decks,dragonRule,duelSource,trialRule);
   el('duel-table').focus();
 }
 
@@ -1060,6 +1082,7 @@ function moveText(move) {
   if (move.c === 'zwierciadlo') return who.l === move.l ? 'Spiegel an ' + target : target + ' mit Spiegel hierher versetzen';
   if (move.c === 'pajeczyna') return target + ' verbergen';
   if (move.c === 'cyrograf') return 'Vertrag mit ' + target;
+  if (move.c === 'probe') return (move.risk ? 'Wagnis · 50 % für +2, sonst +0 · ' : 'Sicher · +1 Stimme · ') + target;
   if (move.c === 'reposition') return target + ' hierher bewegen';
   if (move.c === 'klucz-florianski') return 'Bei ' + target + ' Zuzug sperren';
   if (move.c === 'stopka-jadwigi') return who.mute ? target + ' wieder hörbar machen' : target + ' vor einem Blick schützen';
@@ -1299,6 +1322,9 @@ function render() {
   const left = 2-Math.floor(s.step/s.n);
   el('action-budget').textContent = s.done ? '' : 'Noch '+left+(left===1?' Aktion':' Aktionen');
   el('dragon-test-status').hidden = !s.dragonRewardUsed;
+  el('probe-test-status').hidden = !s.trialUsed;
+  el('probe-uses').textContent = s.trialUsed ? s.trialUsed.map((used,p) =>
+    seatName(p) + (used ? ': eingesetzt' : ': verfügbar')).join(' · ') : '';
   el('test-duel-session').hidden = duelSource !== 'recipe';
   if (duelSource === 'recipe') el('test-duel-pairing').textContent = 'Testduell · ' + s.deckTitles.join(' gegen ');
   el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => sideName(i) + ': ' + points).join(' / ');
@@ -1390,18 +1416,21 @@ function render() {
   drawTargets(all.filter(move => move.c === group));
 }
 showcase();for(const card of orderedCards)el('printCards').append(face(card));el('duel-table').addEventListener('keydown', handleTableKeys);
-function updateDragonChoice() {
-  el('dragon-opt-in').disabled = Number(el('mode').value) > 2;
+function updateTestRules() {
+  const unsupported = Number(el('mode').value) > 2;
+  el('dragon-opt-in').disabled = unsupported;
+  el('probe-opt-in').disabled = unsupported;
 }
 el('mode').addEventListener('change', gameDeckOptions);
-el('mode').addEventListener('change', updateDragonChoice);
+el('mode').addEventListener('change', updateTestRules);
 initDeckEditor();
 initTestDuels();
 if (new URLSearchParams(location.search).get('drachenhort') === '1') {
   el('dragon-opt-in').checked = true;
   el('deck-seat-0').value = 'stadttor';
 }
-updateDragonChoice();
+if (new URLSearchParams(location.search).get('proby') === '1') el('probe-opt-in').checked = true;
+updateTestRules();
 el('new').onclick=() => {
   if (mobileBoard.matches) el('match-setup').open = false;
   newGame();

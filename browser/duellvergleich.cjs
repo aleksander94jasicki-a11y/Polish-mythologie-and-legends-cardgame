@@ -13,7 +13,7 @@ const seedCount = Number(countArg);
 const firstSeed = Number(firstArg);
 if (!Number.isSafeInteger(seedCount) || !Number.isSafeInteger(firstSeed) ||
     seedCount < 1 || firstSeed < 1 || firstSeed + seedCount > 0xffffffff) {
-  throw Error('Aufruf: node browser/duellvergleich.cjs basis|chronik|anlauf|drache|drache-kurz|drache-plus <Anzahl Seeds> <Erster Seed>');
+  throw Error('Aufruf: node browser/duellvergleich.cjs basis|chronik|anlauf|drache|drache-kurz|drache-plus|probe|probe-eng <Anzahl Seeds> <Erster Seed>');
 }
 
 const program = `
@@ -29,7 +29,7 @@ function gameSeed(index) {
 function duel(deckA, deckB, index, firstDeck, swapSeats, stats) {
   const seed = gameSeed(index);
   const first = firstDeck ^ swapSeats;
-  const match = start(2, seed, first, 0, [deckA, deckB], experiment === 'drache-plus');
+  const match = start(2, seed, first, 0, [deckA, deckB], experiment === 'drache-plus', (experiment === 'probe' || experiment === 'probe-eng'));
   if (swapSeats) {
     for (const key of ['hands', 'decks', 'starters', 'deckTitles']) match[key].reverse();
   }
@@ -51,6 +51,7 @@ function duel(deckA, deckB, index, firstDeck, swapSeats, stats) {
       } else watched.safe++;
     }
     if (move.pledge) watched.pledge++;
+    if (move.c === 'probe') watched[move.risk ? 'probeRisk' : 'probeSafe']++;
     if (match.hands[seat].includes('smok-wawelski')) {
       watched.dragonInHand++;
       const available = moves(match).some(action => action.c === 'smok-wawelski');
@@ -72,6 +73,7 @@ function duel(deckA, deckB, index, firstDeck, swapSeats, stats) {
     const before = match.log.length;
     turn(match, move);
     const messages = match.log.slice(before);
+    watched.probeHits += messages.filter(line => line === 'Próba losu · Wagnis · +2 Stimmen').length;
     watched.dragonRewards += messages.filter(line => line.includes(' · Drachenhort · +1 Karte')).length;
     watched.bonus += messages.filter(line => line.startsWith('Chronikbonus · ') || line.startsWith('Anlauf · ')).length;
     if (++turns > 12) throw Error('Duell überschreitet zwölf Aktionen.');
@@ -89,7 +91,7 @@ function duel(deckA, deckB, index, firstDeck, swapSeats, stats) {
 
 function stats() {
   return {games:0, a:0, b:0, ties:0, firstWins:0, secondWins:0, mirrorFlips:0,
-    actions:{retell:0, travel:0, risk:0, riskSuccess:0, safe:0, pledge:0, empty:0, contested:0, bonus:0, dragonInHand:0, dragonNoMove:0, dragonNoFirstMove:0, dragon:0, sheep:0, calm:0, lairTurns:0, dragonRewards:0}};
+    actions:{retell:0, travel:0, risk:0, riskSuccess:0, safe:0, pledge:0, empty:0, contested:0, bonus:0, dragonInHand:0, dragonNoMove:0, dragonNoFirstMove:0, dragon:0, sheep:0, calm:0, lairTurns:0, dragonRewards:0, probeRisk:0, probeSafe:0, probeHits:0}};
 }
 
 function compare(count, offset) {
@@ -123,6 +125,8 @@ const variants = {
   drache: dragonTrial,
   'drache-kurz': dragonTrial,
   'drache-plus': '',
+  probe: '',
+  'probe-eng': '',
   basis: '',
   chronik: `
 const play = act;
@@ -174,7 +178,12 @@ act = function(s, move) {
 `
 };
 if (!Object.hasOwn(variants, experiment)) throw Error('Unbekannte Variante: ' + experiment);
-const result = vm.runInNewContext(data + engine + variants[experiment] + program + '\ncompare(seedCount,firstSeed)', {
+const probeAnchor = 'if (figureVotes(s,unit.l,unit).points > 0) {';
+if (experiment === 'probe-eng' && !engine.includes(probeAnchor)) throw Error('Position der Probenregel fehlt.');
+const activeEngine = experiment === 'probe-eng'
+  ? engine.replace(probeAnchor, 'if (!unit.mute && votes(s,unit.l)[1 - s.p] > 0) {')
+  : engine;
+const result = vm.runInNewContext(data + activeEngine + variants[experiment] + program + '\ncompare(seedCount,firstSeed)', {
   experiment, seedCount, firstSeed
 });
 process.stdout.write(JSON.stringify(result, null, 2) + '\n');

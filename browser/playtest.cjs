@@ -79,3 +79,39 @@ assert(!start(3,9,0,0,null,true).dragonRewardUsed && !start(4,9,0,0,null,true).d
 console.log('Drachenhort, erste Aktion, Flucht, Konter, Punkte und einmaliger Bonus bestanden.');
 `;
 Function(read('karten.js') + read('starter-v0.4.js') + engine + dragonTests)();
+
+
+const probeTests = `
+const assert = (condition, message) => { if (!condition) throw Error(message); };
+const standard = start(2,7,0);
+const trio = start(3,7,0,0,null,false,true);
+assert(!standard.trialUsed && !trio.trialUsed,'Probe optional und nur im Duell');
+const s = start(2,7,0,0,null,false,true);
+s.units = [{c:'wars', p:0, l:0, mute:false}, {c:'sawa', p:1, l:0, mute:false}];
+const options = moves(s).filter(move=>move.c==='probe');
+assert(options.length===2 && options[0].t===0 && options[1].risk,'Zwei Optionen an umkämpftem Ort');
+function tryProbe(option,hit,points) {
+  const copy = JSON.parse(JSON.stringify(s));
+  const hand = copy.hands[0].slice();
+  act(copy,option,hit);
+  assert(figureVotes(copy,0,copy.units[0]).points===points,'Stimmen stimmen für gewählte Ausführung');
+  assert(copy.hands[0].join()===hand.join() && copy.trialUsed[0] && !copy.trialUsed[1],'Keine Handkarte, nur eigener Einsatz verbraucht');
+  assert(!moves(copy).some(move=>move.c==='probe'),'Nur einmal je Partie');
+  return copy;
+}
+tryProbe(options[0],false,2);
+tryProbe(options[1],false,1);
+tryProbe(options[1],true,3);
+s.units[1].mute = true;
+assert(moves(s).filter(move=>move.c==='probe').length===2,'Probe auch an einem eigenen Ort ohne Gegenstimme');
+s.units[1].mute = false;
+s.units[0].mute = true;
+assert(!moves(s).some(move=>move.c==='probe'),'Eigene Figur muss hörbar sein');
+s.units[0].mute = false;
+const pass = {c:'pass',l:-1,t:-1};
+turn(s,options[0]);
+assert(s.p===1 && s.step===1 && !s.done,'Eine Aktion normal verbraucht');
+turn(s,pass); turn(s,pass); turn(s,pass);
+assert(s.round===2 && s.score[0]===1 && s.trialUsed[0], 'Ruhm normal gewertet, Verbrauch bleibt');
+console.log('Próby losu: Opt-in, sicheres Ergebnis, beide Wagnisergebnisse, Kosten und Verbrauch geprüft.');`;
+Function(read('karten.js') + read('starter-v0.4.js') + engine + probeTests)();
