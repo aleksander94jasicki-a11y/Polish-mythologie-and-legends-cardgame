@@ -289,7 +289,8 @@ const podaniaCards = [
     "type": "Gegenstand",
     "effect": "Wähle eine eigene Figur. Zu ihrem Ort kann bis Rundenende niemand hinziehen. Direktes Ausspielen bleibt möglich. Ziehe eine Karte.",
     "lore": "Der Schlüssel ist eine Spieldeutung des Krakauer Florianstors.",
-    "art": null
+    "art": "browser/klucz-florianski.webp",
+    "artAlt": "Eiserner Schlüssel auf einer Ledertasche vor dem Florianstor"
   },
   {
     "id": "stopka-jadwigi",
@@ -317,7 +318,8 @@ const podaniaCards = [
     "type": "Gegenstand",
     "effect": "Eine eigene Figur kann diese Runde nicht durch Gegner bewegt werden. Sie darf selbst reisen. Ziehe eine Karte.",
     "lore": "Der Stein ist ein Spielmotiv aus der Warschauer Altstadt, am Schauplatz der Basiliskensage.",
-    "art": null
+    "art": "browser/kamien-krzywego-kola.webp",
+    "artAlt": "Großer Pflasterstein mit heller Ader in einer Warschauer Altstadtgasse"
   },
   {
     "id": "wioslo-flisaka",
@@ -326,7 +328,8 @@ const podaniaCards = [
     "type": "Fertigkeit",
     "effect": "Bewege eine eigene Figur auch bei gesperrtem Ausgang zu einem für Bewegung offenen Ort.",
     "lore": "Ein Ruder aus der Welt der Warschauer Weichselüberlieferungen.",
-    "art": null
+    "art": "browser/wioslo-flisaka.webp",
+    "artAlt": "Hölzernes Floßruder an der Weichsel, daneben eine Ente"
   },
   {
     "id": "umowa-z-rybakiem",

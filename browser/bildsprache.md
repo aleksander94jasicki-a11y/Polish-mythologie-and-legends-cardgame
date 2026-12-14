@@ -20,7 +20,7 @@ In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Feld
 
 ## Designregister · Browserfassung 0.6 · 14. Dezember 2026
 
-Das Kartenbuch umfasst 37 Motive. **14 Motive sind illustriert und gesetzt.** Die übrigen 23 nutzen die typografische Vorlage. Die Tabelle zählt jede Karte einmal, unabhängig von der Anzahl Exemplare im Deck.
+Das Kartenbuch umfasst 37 Motive. **17 Motive sind illustriert und gesetzt.** Die übrigen 20 nutzen die typografische Vorlage. Die Tabelle zählt jede Karte einmal, unabhängig von der Anzahl Exemplare im Deck.
 
 | Fertig illustriert und gesetzt | Sammlung | Kartentyp | Einsatz |
 |---|---|---|---|
@@ -38,5 +38,8 @@ Das Kartenbuch umfasst 37 Motive. **14 Motive sind illustriert und gesetzt.** Di
 | Brzeg Wisły | Warszawa i Urzecze | Ort | Browser |
 | Smok Wawelski | Kraków i okolice | Figur | Browser |
 | Uczeń Twardowskiego | Kraków i okolice | Figur | Browser |
+| Klucz Bramy Floriańskiej | Kraków i okolice | Gegenstand | Browser |
+| Wiosło flisaka | Warszawa i Urzecze | Gegenstand | Browser |
+| Kamień z Krzywego Koła | Warszawa i Urzecze | Gegenstand | Browser |
 
-Die archivierten [Druckoriginale](../assets/originale/) sind PNGs in 1024 × 1536 Pixeln. Für Smok Wawelski und Uczeń Twardowskiego enthält dieses Repository die WebP-Fassungen; ihre PNG-Originale liegen in der Projektablage. Das Spiel lädt die separaten WebP-Fassungen. Die Druckansicht verwendet ebenfalls die Webbilder als Layoutvorschau.
+Die archivierten [Druckoriginale](../assets/originale/) sind PNGs in 1024 × 1536 Pixeln. Für Smok Wawelski und Uczeń Twardowskiego enthält dieses Repository die WebP-Fassungen; ihre PNG-Originale liegen in der Projektablage. Die drei neuen Gegenstände sind ebenfalls als WebP eingebunden. Ihre PNG-Originale liegen in der Projektablage. Das Spiel lädt die separaten WebP-Fassungen. Die Druckansicht verwendet ebenfalls die Webbilder als Layoutvorschau.
