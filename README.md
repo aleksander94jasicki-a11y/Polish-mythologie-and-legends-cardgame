@@ -12,6 +12,8 @@ In [Podania 0.6](browser/spielstand-v0.6.md) lassen sich eigene Decks lokal spei
 
 Nach jeder Runde zeigt die **Rundenwertung** die drei Orte und ihren Ruhm. Öffne einen Ort, um die Aktionen, ihren Einfluss auf die Stimmen und den Wechsel zur späteren Ortsführung nachzuvollziehen. Nach dem Ergebnis kannst du mit denselben Decks einen Rückkampf starten. Im Duell ist auch der Seitentausch möglich.
 
+Oben im Spiel lässt sich zwischen Deutsch und Englisch umschalten. Die Spracheinstellung bleibt in diesem Browser gespeichert. Kartennamen und Ortsnamen bleiben auf Polnisch.
+
 Ein Kartenduell um drei Orte der polnischen Sagenwelt. Sobald jemand die Geschichte eines Ortes nachspielt, ändert sich dort die Regel für alle.
 
 ## Erste Partie am Tisch

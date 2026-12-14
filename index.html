@@ -278,6 +278,8 @@
     .test-duels summary { font-size:.88rem; }
     .test-duel-decks { grid-template-columns:minmax(0,1fr); }
   }
+  .language-switch { display:inline-flex; align-items:center; gap:.4rem; margin-left:auto; font-size:.84rem; }
+  .language-switch select { padding:.25rem .35rem; font:inherit; }
   .round-review { margin:.4rem 0; padding:.4rem; border:1px solid #a77c4d; border-radius:6px; background:#382519; }
   .round-review summary { font-weight:bold; cursor:pointer; }
   .review-rounds { display:flex; flex-wrap:wrap; gap:.2rem; margin:.35rem 0; }
@@ -373,7 +375,7 @@
     #confirm-action button { font-size:.84rem; }
   }
 }
-</style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
+</style><main><header><h1>Podania</h1><b>Das Sagenduell</b><label class="language-switch" for="language-choice"><span>Sprache</span><select id="language-choice"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select></label></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
 <details class="test-duels" id="test-duels">
   <summary>Testduelle · Pakt, Bewegung, Schutz</summary>
   <form id="test-duel-form">
@@ -480,7 +482,7 @@
   <h2 id="table-detail-title"></h2>
   <div id="table-detail-body"></div>
 </dialog>
-<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script src="browser/partieverlauf.js"></script><script>
+<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script src="browser/partieverlauf.js"></script><script src="browser/karten-en.js"></script><script src="browser/sprache.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
 const locationAt = (s,l) => s.locations[s.siteIds[l]];
@@ -1166,7 +1168,7 @@ function drawTargets(available) {
   el('mobile-targets').hidden = true;
   if (group === null) return;
   const title = cardName(group);
-  const effect = byId.has(group) ? ' ' + byId.get(group).effect : '';
+  const effect = byId.has(group) ? ' · ' + duelCard(byId.get(group)).effect : '';
   if (group === 'pass') {
     hint.textContent = 'Passen bestätigen · 1 Aktion';
     button(el('confirm-action'), 'Passen bestätigen', () => playMove(available[0]));
@@ -1407,4 +1409,5 @@ el('new').onclick=() => {
   newGame();
 };
 newGame();
+initLanguage();
 </script></html>
