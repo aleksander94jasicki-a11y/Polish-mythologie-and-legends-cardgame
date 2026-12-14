@@ -10,7 +10,7 @@ const root = join(__dirname,'..');
 const read = name => readFileSync(join(root,name),'utf8');
 const engine = read('index.html').split('<script>')[1].split('const el=id=>')[0];
 const data = ['browser/karten.js','browser/starter-v0.4.js'].map(read).join('\n');
-const rules = runInNewContext(data + engine + '\n({start, moves, turn, lead, label, votes, locationAt, figureVotes, decks:podaniaStarter.decks, cards:podaniaCards})');
+const rules = runInNewContext(data + engine + '\n({start, moves, turn, lead, label, votes, locationAt, figureVotes, decks:podaniaStarter.decks, cards:podaniaCards, matchRulesVersion})');
 const deckById = new Map(rules.decks.map(deck => [deck.id,deck]));
 const token = () => randomBytes(24).toString('base64url');
 const digest = value => createHash('sha256').update(value).digest();
@@ -54,7 +54,7 @@ function playerFor(req,room) {
 
 function publicState(room, player) {
   const s = room.match;
-  const lobby = {player,seq:room.seq, decks:room.decks.map(id=>deckById.get(id).title)};
+  const lobby = {player,seq:room.seq,rulesVersion:room.rulesVersion ?? 1,decks:room.decks.map(id=>deckById.get(id).title)};
   if (!s) return {...lobby,waiting:true};
   return {...lobby,waiting:false, round:s.round, active:s.p, finished:s.done,
     scores:s.score, winner:s.done ? rules.lead(s.score) : null,
@@ -97,7 +97,8 @@ function createDuelServer() {
         window.count++;
         lastCreate.set(ip,window);
         const id = token(), invite = token(), session = token();
-        const room = {seq:0,expires:now+roomTTL,invite:digest(invite),sessions:[digest(session)],decks:[body.deck],match:null};
+        const rulesVersion = body.rulesVersion === rules.matchRulesVersion ? rules.matchRulesVersion : 1;
+        const room = {seq:0,rulesVersion,expires:now+roomTTL,invite:digest(invite),sessions:[digest(session)],decks:[body.deck],match:null};
         rooms.set(id,room);
         return json(res,201,{id,invite,session,state:publicState(room,0)});
       }
@@ -115,6 +116,7 @@ function createDuelServer() {
           room.sessions.push(digest(session));
           room.decks.push(body.deck);
           room.match = rules.start(2,randomBytes(4).readUInt32BE(),undefined,0,room.decks.map(id=>deckById.get(id)));
+          room.match.rulesVersion = room.rulesVersion;
           room.seq++;
           return json(res,200,{id,session,state:publicState(room,1)});
         }

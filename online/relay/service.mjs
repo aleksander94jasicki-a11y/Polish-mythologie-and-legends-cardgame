@@ -1,4 +1,4 @@
-const rules={start,moves,turn,lead,label,votes,locationAt,figureVotes,cards:podaniaCards,decks:podaniaStarter.decks};
+const rules={start,moves,turn,lead,label,votes,locationAt,figureVotes,cards:podaniaCards,decks:podaniaStarter.decks,matchRulesVersion};
 const deckById = new Map(rules.decks.map(deck=>[deck.id,deck]));
 const allowedOrigin = 'https://aleksander94jasicki-a11y.github.io';
 const opaque = /^[A-Za-z0-9_-]{32}$/;
@@ -78,7 +78,8 @@ async function service(request,env) {
       await DB.batch([DB.prepare('DELETE FROM room_rate WHERE bucket<?').bind(bucket-1),
         DB.prepare('DELETE FROM rooms WHERE expires<=?').bind(now)]);
       const id=token(),invite=token(),session=token();
-      const room={seq:0,decks:[data.deck],invite:await digest(invite),sessions:[await digest(session)],match:null};
+      const rulesVersion=data.rulesVersion===rules.matchRulesVersion ? rules.matchRulesVersion : 1;
+      const room={seq:0,rulesVersion,decks:[data.deck],invite:await digest(invite),sessions:[await digest(session)],match:null};
       const written=await DB.prepare('INSERT INTO rooms (id,seq,expires,record) SELECT ?,0,?,? WHERE (SELECT COUNT(*) FROM rooms)<256')
         .bind(id,now+ttl,JSON.stringify(room)).run();
       if (!written.meta.changes) return error(429,'try_later');
@@ -107,6 +108,7 @@ async function service(request,env) {
       room.sessions.push(await digest(session));
       room.decks.push(data.deck);
       room.match=rules.start(2,crypto.getRandomValues(new Uint32Array(1))[0],undefined,0,room.decks.map(id=>deckById.get(id)));
+      room.match.rulesVersion=room.rulesVersion ?? 1;
       if (!await save()) return error(404,'room_unavailable');
       return respond(200,{id,session,state:publicState(room,1)});
     }

@@ -1,4 +1,9 @@
 const englishText = {
+  "Kraków i okolice": "Kraków and Its Surroundings",
+  "Warszawa i Urzecze": "Warsaw and the Riverlands",
+  "G": "O",
+  "Karteneffekt": "card effect",
+  "Köder": "Bait",
   "Privates Online-Duell": "Private online duel",
   "Podania · Das Sagenduell": "Podania · Duel of Legends",
   "Das Sagenduell": "Duel of Legends",
@@ -171,7 +176,7 @@ const englishText = {
   "Pakt gewählt": "Pact chosen",
   "Pakt": "Pact",
   "Schutz": "Protection",
-  "Czart verstummt": "Czart is silenced",
+  "Czart verstummt": "The Inn Devil is silenced",
   "Schafattrappe": "Decoy sheep",
   "Drachen hierher locken": "lure the dragon here",
   "Woher die Stimmen kamen": "Where the votes came from",
@@ -208,32 +213,32 @@ const englishText = {
   "Diese Karte hat kein legales Ziel.": "This card has no legal target.",
   "Ohne weitere Aktion bestätigen (1 Aktion).": "Confirm (uses 1 action).",
   "Ziel wählen (1 Aktion).": "Choose a target (1 action).",
-  "Alle anderen Figuren bleiben draußen. Skuba kann den Drachen weglocken. Eine hörbare Figur an einem anderen offenen Ort kann ihn mit der Aktion „Drachen vertreiben“ zu sich locken.": "Other figures cannot enter. Skuba can lure the dragon away. An audible figure at another open location can use Drive away dragon to lure it there.",
+  "Alle anderen Figuren bleiben draußen. Skuba kann den Drachen weglocken. Eine hörbare Figur an einem anderen offenen Ort kann ihn mit der Aktion „Drachen vertreiben“ zu sich locken.": "Other figures cannot enter. Skuba the Cobbler can lure the dragon away. An audible figure at another open location can use Drive away dragon to lure it there.",
   "In der Schlussrunde entfällt der Nachziehbonus.": "There is no draw bonus in the final round.",
   "Der Nachziehbonus wurde in dieser Partie bereits genutzt.": "The draw bonus has already been used this match.",
   "Hält der Drache den Hort bis zur Wertung, zieht sein Spieler zu Beginn der nächsten Runde eine Karte mehr, sofern nach dem regulären Nachziehen noch eine Karte im Stapel liegt.": "If the dragon holds the lair until scoring, its player draws one extra card at the start of the next round if the deck still has a card after the regular draw.",
-  "Nur als erste eigene Aktion: Alle anderen Figuren am Ort fliehen zu einem leeren, offenen Ort deiner Wahl. Können sie nicht alle fliehen, kannst du Smok dort nicht ausspielen. Solange der Hort aktiv ist, darf dort niemand eine Figur ausspielen oder hinbewegen. Hält dein Drache den Hort bis zur Wertung in Runde 1 oder 2, ziehst du zu Beginn der Folgerunde 1 Karte mehr, einmal je Spieler und Partie.": "First action only. All other figures at the location flee to an empty, open location of your choice. If they cannot all flee, you cannot play Smok there. While the lair is active, nobody may play a figure there or move one in. If your dragon holds it until scoring in round 1 or 2, draw one extra card at the start of the next round, once per player per match.",
-  "Skuba ist gegen gegnerisches Versetzen gesichert. Lockt mit der Schafattrappe einen Drachen aus einem aktiven Hort zu sich an einen anderen offenen Ort. Ohne Schafattrappe kannst du wie üblich einen sichtbaren Basilisken vom eigenen Ausspielort vertreiben.": "Opponents cannot move Skuba. His decoy sheep lures a dragon from an active lair to another open location. Without the decoy, you can still drive a visible basilisk away from Skuba’s location."
+  "Nur als erste eigene Aktion: Alle anderen Figuren am Ort fliehen zu einem leeren, offenen Ort deiner Wahl. Können sie nicht alle fliehen, kannst du Smok dort nicht ausspielen. Solange der Hort aktiv ist, darf dort niemand eine Figur ausspielen oder hinbewegen. Hält dein Drache den Hort bis zur Wertung in Runde 1 oder 2, ziehst du zu Beginn der Folgerunde 1 Karte mehr, einmal je Spieler und Partie.": "First action only. All other figures at the location flee to an empty, open location of your choice. If they cannot all flee, you cannot play the Wawel Dragon there. While the lair is active, nobody may play a figure there or move one in. If your dragon holds it until scoring in round 1 or 2, draw one extra card at the start of the next round, once per player per match.",
+  "Beim Ausspielen darfst du eine sichtbare, ungesicherte gegnerische Figur von Skubas Ort an einen anderen Ort mit freiem Zuzug locken. Der Ausgang muss frei sein. Skuba ist gegen gegnerisches Versetzen gesichert. Mit der Schafattrappe kann er einen Drachen aus einem aktiven Hort zu sich an einen anderen offenen Ort locken.": "When played, you may lure one visible, unanchored enemy figure at Skuba’s location to another location that allows entry. The exit must be open. Skuba is anchored against enemy movement. His decoy sheep can lure a dragon out of an active lair to Skuba at another open location."
 };
 const englishGuides = {
   "pakt": [
     "Choose a safe figure or risk a pact for two extra votes.",
-    "Czart is silenced if the pact does not reveal a skill."
+    "The Inn Devil is silenced if the pact does not reveal a skill."
   ],
   "mobil": [
-    "Use Syrenka to summon one of your figures from another location and shift your pressure.",
+    "Use the Warsaw Mermaid to summon one of your figures from another location and shift your pressure.",
     "Blocked exits and entries limit your strongest moves."
   ],
   "schutz": [
-    "Hide a figure with Sawa. Jadwiga makes silenced figures audible again.",
-    "Strażnik reveals hidden figures here. Opponents can score at other locations."
+    "Hide a figure with Sawa of the Vistula. Queen Jadwiga restores a silenced figure’s voice.",
+    "The Krzywe Koło Watchman reveals hidden figures at his location. Opponents can score at other locations."
   ],
   "druck": [
-    "Play Lajkonik where your side has no other figure and start him with two votes.",
+    "Play Lajkonik the Hobbyhorse where your side has no other figure and start him with two votes.",
     "Spreading your figures makes a contested location harder to reinforce."
   ],
   "stoerung": [
-    "Use Bazyliszek to silence a visible figure or Hejnalista to block departures.",
+    "Use the Basilisk to silence a visible figure or the Trumpeter of St Mary’s to block departures.",
     "A mirror reflects the gaze. Hidden figures cannot be targeted."
   ],
   "wette": [
@@ -241,11 +246,11 @@ const englishGuides = {
     "A tie or loss leaves you with one fewer card next round."
   ],
   "patt": [
-    "Draw with Kramarz when tied for the lead and threaten to move to another location.",
-    "If you remain behind after playing him, Kramarz draws no card."
+    "Draw with the Market Square Peddler when tied for the lead and threaten to move to another location.",
+    "If you remain behind after playing him, the Peddler draws no card."
   ],
   "stadttor": [
-    "Combine protection with targeted displacement. Smok can drive a visible opponent to an empty location.",
+    "Combine protection with targeted displacement. The Wawel Dragon can drive a visible opponent to an empty location.",
     "Hidden or anchored figures stay. A full board leaves no destination."
   ],
   "krakow": [
@@ -253,7 +258,7 @@ const englishGuides = {
     "Few card effects move figures. Choose the first location carefully."
   ],
   "warszawa": [
-    "Play the golden duck at empty locations to draw a card.",
+    "Play the Golden Duck at empty locations to draw a card.",
     "If the opponent occupies the locations first, you lose those draws."
   ]
 };
@@ -270,6 +275,9 @@ const languagePatterns = [
   [/^Runde (\d+) von (\d+)$/, 'Round $1 of $2'], [/^Runde (\d+)$/, 'Round $1'],
   [/^Am Zug: (.+)$/, (_m,seat) => seat === 'Ich' ? 'Your turn' : seat === 'Gegner' ? 'Opponent’s turn' : 'Turn: ' + englishSeat(seat)], [/^Noch (\d+) Aktion(?:en)?$/, (_m,n) => n + (+n===1 ? ' action left' : ' actions left')],
   [/^Deine Hand$/, 'Your hand'], [/^Gerät weitergeben$/, 'Pass the device'],
+  [/^Endstand (.+)$/, 'Final tally $1'], [/^(\d+) vor Seitenregel$/, '$1 before the location rule'],
+  [/^([+−-]?\d+) Ortsregel$/, '$1 from the location rule'],
+  [/^([+−-]?\d+) Karteneffekt$/, '$1 from a card effect'],
   [/^([^·]+): Hand zeigen$/, (_m,seat) => englishSeat(seat) + ': Show hand'],
   [/^(.+) gewinnt$/, (_m,seat) => englishSeat(seat) + ' wins'],
   [/^Deck für Spieler (\d+)$/, 'Deck for Player $1'], [/^Testduell · (.+?) gegen (.+)$/, '$1 vs $2 · Trial duel'],
@@ -283,7 +291,7 @@ const languagePatterns = [
   [/^Karteninfo: (.+)$/, 'Card info: $1'], [/^(.+) auswählen$/, 'Select $1'], [/^(.+) wählen$/, 'Choose $1'],
   [/^Auswählen ×(\d+)$/, 'Select ×$1'], [/^Blick auf (.+)$/, 'Gaze at $1'], [/^(.+) herbeirufen$/, 'Summon $1'],
   [/^Drachen zu (.+) nach (.+) vertreiben$/, 'Drive the dragon to $1 at $2'],
-  [/^(.+) nach (.+) locken$/, 'Lure $1 to $2'], [/^(.+) nach (.+) vertreiben$/, 'Drive $1 to $2'],
+  [/^(.+) nach (.+) (?:weg)?locken$/, 'Lure $1 to $2'], [/^(.+) nach (.+) vertreiben$/, 'Drive $1 to $2'],
   [/^Alle anderen nach (.+) fliehen lassen$/, 'Make all others flee to $1'],
   [/^(.+) nach (.+) bewegen und ziehen$/, 'Move $1 to $2 and draw'], [/^(.+) nach (.+) bewegen$/, 'Move $1 to $2'],
   [/^(.+) mit Spiegel hierher versetzen$/, 'Move $1 here with the mirror'], [/^Spiegel an (.+)$/, 'Give the mirror to $1'],
@@ -301,10 +309,21 @@ const languagePatterns = [
   [/^([♟◇✧⌂]) (Figur|Gegenstand|Fertigkeit|Ort)$/, (_m,mark,type) => mark+' '+englishText[type]]
 ];
 
+const englishGameNames = new Map(podaniaCards.map(card => [card.name,englishCardNames[card.id]]));
+for (const title of ['Kraków i okolice','Warszawa i Urzecze']) englishGameNames.set(title,englishText[title]);
+const gameNamesPattern = new RegExp('(?<![\\p{L}\\p{N}])(?:' +
+  [...englishGameNames.keys()].sort((a,b)=>b.length-a.length)
+    .map(name=>name.replace(/[.*+?^\${}()|[\]\\]/g,'\\function englishPart(text)')).join('|') +
+  ')(?![\\p{L}\\p{N}])','gu');
+
+function englishNamesIn(text) {
+  return text.replace(gameNamesPattern,name=>englishGameNames.get(name));
+}
+
 function englishPart(text) {
   if (Object.hasOwn(englishText,text)) return englishText[text];
   for (const [match,replacement] of languagePatterns) {
-    if (match.test(text)) return text.replace(match,replacement);
+    if (match.test(text)) return englishNamesIn(text).replace(match,replacement);
   }
   return text;
 }
@@ -318,7 +337,12 @@ function translateGameText(value) {
   const trimmed = value.trim();
   if (!trimmed) return value;
   let translated = englishPart(trimmed);
-  if (translated === trimmed) translated = trimmed.split(' · ').map(englishPart).join(' · ');
+  if (translated === trimmed) {
+    translated = trimmed.split(' · ').map(part => {
+      const phrase = englishPart(part);
+      return phrase === part ? englishNamesIn(part) : phrase;
+    }).join(' · ');
+  }
   for (const [original,english] of Object.entries(englishDeckTitles)) {
     if (translated.includes(original)) translated = translated.replaceAll(original,english);
   }
@@ -338,6 +362,7 @@ function initLanguage() {
     const [effect,lore] = englishCards[card.id];
     englishText[card.effect] = effect;
     englishText[card.lore] = lore;
+    if (card.artAlt) englishText[card.artAlt] = englishCardArt[card.id];
   }
   for (const [id,translations] of Object.entries(englishGuides)) {
     for (let i=0;i<translations.length;i++) englishText[testDuelGuides[id][i]] = translations[i];
@@ -346,7 +371,7 @@ function initLanguage() {
   try { if (localStorage.getItem(languageKey) === 'en') currentLanguage = 'en'; } catch {}
   dropdown.value = currentLanguage;
   const root = document.querySelector('main');
-  const attributes = ['aria-label','title','placeholder','label'];
+  const attributes = ['aria-label','title','placeholder','label','alt'];
   const config = {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes};
   const observer = new MutationObserver(refresh);
 
@@ -373,7 +398,8 @@ function initLanguage() {
       const value = valueFor(node,'text',node.data);
       if (value !== node.data) node.data = value;
     }
-    for (const element of root.querySelectorAll('[aria-label],[title],[placeholder],optgroup[label]')) {
+    for (const element of root.querySelectorAll('[aria-label],[title],[placeholder],optgroup[label],[alt]')) {
+      if (element.closest('[data-language-keep]')) continue;
       for (const name of attributes) {
         const old = element.getAttribute(name);
         if (!old) continue;

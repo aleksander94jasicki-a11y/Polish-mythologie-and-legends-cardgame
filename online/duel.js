@@ -31,7 +31,7 @@ if (invitation && invitation.id !== session?.id) session = null;
 let view, choice = null, busy = false, errorKey = '';
 
 const tx = (de,en) => lang === 'en' ? en : de;
-const nameOf = id => cardMap.get(id)?.name || publicText(actionsText[id] || id);
+const nameOf = id => publicText(cardMap.get(id)?.name || actionsText[id] || id);
 const publicText = message => lang === 'en' ? translateGameText(message) : message;
 const us = seat => seat === view.player ? tx('Ich','Me') : tx('Gegner','Opponent');
 const errors = {
@@ -58,8 +58,11 @@ function control(parent,text,fn) {
 }
 function showCard(id) {
   const card = cardMap.get(id);
-  const [effect,lore] = lang === 'en' ? englishCards[id] : [card.effect,card.lore];
-  $('info-title').textContent = card.name;
+  let [effect,lore] = lang === 'en' ? englishCards[id] : [card.effect,card.lore];
+  if (id === 'szewczyk-skuba' && (view?.rulesVersion ?? 1) < 2) {
+    effect = tx("In diesem Raum kann Skuba beim Ausspielen nur einen sichtbaren, ungesicherten gegnerischen Basilisken von seinem Ort weglocken. Der Ausgang und der Zuzug am Ziel müssen frei sein.", "In this room, Skuba can only lure a visible, unanchored enemy Basilisk away from his location when played. The exit and the destination’s entry must be open.");
+  }
+  $('info-title').textContent = nameOf(id);
   $('info-effect').textContent = effect;
   $('info-lore').textContent = lore;
   $('info').showModal();
@@ -79,6 +82,16 @@ function repaint() {
   $('enter').textContent = invitation ? tx('Einladung annehmen','Join invitation') : tx('Raum erstellen','Create room');
   $('enter').disabled = busy;
   $('close-info').textContent = tx('Schließen','Close');
+  $('back-to-game').hidden = !relayOrigin;
+  $('back-to-game').textContent = tx('Zum Hauptspiel','Back to the main game');
+  for (const option of $('deck').options) option.textContent = publicText(option.dataset.title);
+  $('glossary-title').textContent = tx('So spielst du und Spielbegriffe','How to play and glossary');
+  $('glossary-rules').textContent = tx(
+    'Zwei Aktionen je Spieler und Runde. Wähle eine Karte oder Aktion, dann den Ort und die gewünschte Option. Die meisten Stimmen an einem Ort bringen 1 Ruhm. Bei Gleichstand gibt es keinen Punkt.',
+    'Each player gets two actions per round. Choose a card or action, then a location and an option. The sole leader at each location earns 1 Renown. A tie earns no point.');
+  $('glossary-states').textContent = tx(
+    'Verstummt: 0 Stimmen. Verborgen: nicht direkt gegnerisch anvisierbar. Gesichert: Gegner können die Figur nicht versetzen. Die Ortsregel kann sich ändern, wenn der Ort auf die Sagenseite wechselt.',
+    'Silenced: 0 votes. Hidden: opponents cannot target the figure directly. Anchored: opponents cannot move the figure. The location’s rule can change when it flips to its legend side.');
   $('connection').textContent = message();
   $('lobby').hidden = Boolean(session);
   $('invitation').hidden = !(session?.invite && view?.waiting);
@@ -93,12 +106,14 @@ function repaint() {
     $('copy').textContent = tx('Link kopieren','Copy link');
   }
   if (!view || view.waiting) return;
+  $('action-hint').textContent = view.finished ? '' : view.active !== view.player ? tx('Warte auf den gegnerischen Zug.','Waiting for your opponent.') :
+    choice ? tx('Wähle einen markierten Ort oder eine Option.','Choose a highlighted location or an option.') : tx('Wähle eine Karte oder Aktion.','Choose a card or action.');
   $('score').textContent = tx('Ruhm','Renown') + ' · ' + view.scores.map((points,seat)=>us(seat)+' '+points).join(' · ');
   $('turn').textContent = view.finished ?
     (view.winner < 0 ? tx('Partieende · geteilter Sieg','Match over · draw') :
       (view.winner === view.player ? tx('Ich habe gewonnen','I won') : tx('Der Gegner hat gewonnen','The opponent won'))) :
-      tx('Runde ','Round ') + view.round + ' / 3 · ' + us(view.active);
-  $('hand-label').textContent = tx('Meine Hand','My hand') + ' · ' + view.decks[view.player] +
+      tx('Runde ','Round ') + view.round + ' / 3 · ' + (view.active === view.player ? tx('Du bist am Zug','Your turn') : tx('Gegner ist am Zug','Opponent’s turn'));
+  $('hand-label').textContent = tx('Meine Hand','My hand') + ' · ' + publicText(view.decks[view.player]) +
     ' · ' + tx('Verdeckte Gegnerkarten: ','Hidden opponent cards: ') + view.opponentHandSize;
   $('log-label').textContent = tx('Partieprotokoll','Match log');
   $('log').replaceChildren(...view.history.map(line=>{
@@ -110,8 +125,10 @@ function repaint() {
     const location = place(board,'article','');
     if (where.legend) location.classList.add('legend');
     place(location,'h4',nameOf(where.id));
-    place(location,'small',where.legend ? tx('Sagenseite','Legend side') : tx('Alltagsseite','Everyday side'));
-    place(location,'div',where.votes.map((points,seat)=>us(seat)+' '+points).join(' · '));
+    const conditions = [where.legend ? tx('Sagenseite','Legend side') : tx('Alltagsseite','Everyday side'),
+      where.exitBlocked && tx('Ausgang gesperrt','exit blocked'), where.entryBlocked && tx('Zuzug gesperrt','entry blocked')].filter(Boolean);
+    place(location,'small',conditions.join(' · '));
+    place(location,'div',tx('Stimmen','Votes')+' · '+where.votes.map((points,seat)=>us(seat)+' '+points).join(' · '));
     const figures = place(location,'ul','');
     for (const figure of where.figures) {
       const states = [figure.hidden && tx('verborgen','hidden'),figure.silenced && tx('verstummt','silenced'),
@@ -135,10 +152,10 @@ function repaint() {
     if (motif.art) {
       const img=document.createElement('img');
       img.src='../'+motif.art;
-      img.alt='';
+      img.alt = lang === 'en' ? englishCardArt[id] : motif.artAlt;
       card.append(img);
     }
-    place(card,'strong',motif.name);
+    place(card,'strong',nameOf(id));
     control(card,tx('Info','Info'),()=>showCard(id));
     const select=control(card,tx('Auswählen','Select'),()=>selectAction(id));
     select.setAttribute('aria-pressed',String(choice===id));
@@ -240,7 +257,7 @@ $('lobby-form').onsubmit=async event=>{
   repaint();
   try {
     const deck=$('deck').value;
-    const reply=invitation ? await api('/'+invitation.id+'/join',{deck,invite:invitation.invite}) : await api('',{deck});
+    const reply=invitation ? await api('/'+invitation.id+'/join',{deck,invite:invitation.invite}) : await api('',{deck,rulesVersion:2});
     session={id:reply.id,session:reply.session,invite:reply.invite};
     try {sessionStorage.setItem(sessionKey,JSON.stringify(session));} catch {}
     accept(reply.state);

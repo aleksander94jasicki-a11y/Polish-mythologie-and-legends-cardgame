@@ -14,10 +14,11 @@
 <body><main>
 <header><h1>Podania</h1><label><span id="language-label">Sprache</span><select id="language"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select></label></header>
 <h2 id="heading"></h2>
+<a id="back-to-game" href="../">Zum Hauptspiel</a>
 <p id="connection" role="status"></p>
 <section id="lobby">
 <form id="lobby-form">
-<label><span id="deck-label"></span><select id="deck"><option value="krakow">Kraków i okolice</option><option value="warszawa">Warszawa i Urzecze</option></select></label>
+<label><span id="deck-label"></span><select id="deck"><option value="krakow" data-title="Kraków i okolice">Kraków i okolice</option><option value="warszawa" data-title="Warszawa i Urzecze">Warszawa i Urzecze</option></select></label>
 <button type="submit" id="enter"></button>
 </form>
 </section>
@@ -29,6 +30,8 @@
 <h3 id="score"></h3>
 <p id="turn"></p>
 <button id="new-room" type="button" hidden></button>
+<details><summary id="glossary-title"></summary><p id="glossary-rules"></p><p id="glossary-states"></p></details>
+<p id="action-hint" role="status"></p>
 <section id="locations"></section>
 <section id="targets" hidden></section>
 <h3 id="hand-label"></h3>

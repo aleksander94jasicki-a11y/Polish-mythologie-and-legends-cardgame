@@ -17,7 +17,12 @@ test('private online 1v1 preserves hands, legal turns, and ordered updates', asy
     return {status:res.status,body:await res.json()};
   };
   try {
-    const host=await send('',{deck:'krakow'});
+    const legacy=await send('',{deck:'krakow'});
+    assert.equal(legacy.body.state.rulesVersion,1);
+    const lateJoin=await send('/'+legacy.body.id+'/join',{deck:'warszawa',invite:legacy.body.invite});
+    assert.equal(lateJoin.body.state.rulesVersion,1);
+    const host=await send('',{deck:'krakow',rulesVersion:2});
+    assert.equal(host.body.state.rulesVersion,2);
     assert.equal(host.status,201);
     const {id,invite,session} = host.body;
     const path = '/'+id;
@@ -32,6 +37,7 @@ test('private online 1v1 preserves hands, legal turns, and ordered updates', asy
       assert.ok(views.every(result=>result.status===200));
       for (const view of [a,b]) {
         assert.equal(view.seq,step+1);
+        assert.equal(view.rulesVersion,2);
         for (const key of ['hands','opponentHand','seed','deck','drawPile','sessions','invite']) assert.equal(Object.hasOwn(view,key),false);
         assert.equal(view.player,a===view?0:1);
       }

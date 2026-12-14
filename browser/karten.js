@@ -114,7 +114,7 @@ const podaniaCards = [
     "name": "Szewczyk Skuba",
     "collection": "Kraków i okolice",
     "type": "Figur",
-    "effect": "Beim Eintritt darfst du einen sichtbaren gegnerischen Bazyliszek von hier an einen anderen Ort locken, sofern der Ausgang frei ist.",
+    "effect": "Beim Ausspielen darfst du eine sichtbare, ungesicherte gegnerische Figur von Skubas Ort an einen anderen Ort mit freiem Zuzug locken. Der Ausgang muss frei sein.",
     "lore": "Der Schuster bereitet in der Krakauer Drachensage einen Köder für den Drachen vom Wawel vor.",
     "artAlt": "Der Schuster Skuba näht bei Lampenlicht am Köder für den Drachen",
     "art": "browser/szewczyk-skuba.webp"

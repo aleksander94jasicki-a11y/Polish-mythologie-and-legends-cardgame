@@ -32,3 +32,8 @@ Weitere 100 vollständige Duelle, Seeds 101–200: Ein Bot wählt in 35 % seiner
 Die eigenständige HTML-Datei in Chromium mit 390 × 844 Pixeln geöffnet, echte Steuerelemente benutzt und Zielaktionen per Enter bestätigt. Je eine vollständige Partie: Botduell Seed 3266529612 (0–4), lokal zu zweit 421351066 (0–2), zu dritt 358670675 (0–1–1), Team 286580460 (3–0). Alle vier erreichten das Partieende, ohne JavaScript-Fehler oder horizontalen Seitenüberlauf. Das ist ein lokaler Browsertest. Safari, physische Touchgeräte und menschlicher Spielspaß sind offen.
 
 Sagenvorlagen: [Höhle bei Ojców](https://visitmalopolska.pl/pl/obiekt/-/poi/jaskinia-lokietka-ojcowski-park-narodowy-), [Warschauer Stadtlegenden](https://muzeumwarszawy.pl/edukacja-online/legendy/), [Mickiewiczs Pani Twardowska](https://wolnelektury.pl/katalog/lektura/ballady-i-romanse-pani-twardowska/).
+
+
+## Skubas Köder und englische Anzeige
+
+Skuba kann beim Ausspielen eine sichtbare, ungesicherte gegnerische Figur von seinem Ort weglocken. Ausgang und Zuzug am gewählten Ziel müssen frei sein. Das Ausspielen mit Köder kostet wie die Variante ohne Köder eine Aktion. Die Schafattrappe bleibt in der optionalen Drachenhort-Regel verfügbar. Laufende Online-Räume behalten die bei ihrer Erstellung festgelegte Regelversion. Die englische Anzeige lokalisiert Namen und Kartentexte. Deckcodes verwenden weiterhin die stabilen Karten-IDs.

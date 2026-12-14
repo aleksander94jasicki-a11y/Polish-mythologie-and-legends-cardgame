@@ -509,6 +509,7 @@ function drawSites(starters, rand, selected = podaniaStarter.decks.filter(deck =
   const pool = podaniaStarter.decks.flatMap(deck => deck.sites).filter(id => activeSites.has(id));
   return shuffle(pool, rand).slice(0, podaniaStarter.boardSize);
 }
+const matchRulesVersion = 2;
 function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragonRule = false) {
   const rand = rng(seed), hands = [], decks = [], starters = [];
   const chosen = selected ?? Array.from({length:n}, (_,seat) => seatDeck(n, seat, firstDeck));
@@ -523,7 +524,7 @@ function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragon
   // Keep the location draw independent of deck shuffles.
   const siteIds = drawSites(starters, rng(seed ^ 0x7f4a7c15), chosen);
   const locations = Object.fromEntries(siteIds.map(id => [id, {saga:false, locked:false, closed:false}]));
-  const match = {n,seed,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
+  const match = {n,seed,rulesVersion:matchRulesVersion,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
   if (dragonRule && n === 2) match.dragonRewardUsed = Array(n).fill(false);
   return match;
 }
@@ -641,7 +642,7 @@ function moves(s) {
         }
         if ((c === 'szewczyk-skuba' || c === 'smok-wawelski') && !locationAt(s,l).locked) {
           for (const rival of figures.filter(unit => unit.l === l && side(s,unit.p) !== side(s,s.p) && !unit.hide && !unit.anchored)) {
-            if (c === 'szewczyk-skuba' && rival.c !== 'bazyliszek') continue;
+            if (c === 'szewczyk-skuba' && (s.rulesVersion ?? 1) < 2 && rival.c !== 'bazyliszek') continue;
             for (let destination = 0; destination < s.siteIds.length; destination++) {
               if (destination === l || !canArrive(s,destination)) continue;
               if (c === 'smok-wawelski' && figures.some(unit => unit.l === destination)) continue;
@@ -820,7 +821,7 @@ function label(s, move, seatName) {
   return cardName(c) + (l >= 0 ? ' · ' + siteName(s,l) : '') +
     (target ? ' · ' + cardName(target.c) + ' (' + seatName(target.p) + ')' : '') +
     (destination !== undefined ? ' → ' + siteName(s,destination) : '') + (move.wager ? ' · Pakt gewählt' : '') + (move.pledge ? ' · Ortswette' : '') +
-    (move.sheep ? ' · Schafattrappe' : '');
+    (move.sheep ? ' · Schafattrappe' : c === 'szewczyk-skuba' && target ? ' · Köder' : '');
 }
 function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' + (i + 1)}) {
   const message = names.seat(s.p) + ' · ' + label(s, m, names.seat);
@@ -930,7 +931,7 @@ function showcase(){const gallery=el('collection');for(const card of orderedCard
 
 const dragonEffects = {
   'smok-wawelski': 'Nur als erste eigene Aktion: Alle anderen Figuren am Ort fliehen zu einem leeren, offenen Ort deiner Wahl. Können sie nicht alle fliehen, kannst du Smok dort nicht ausspielen. Solange der Hort aktiv ist, darf dort niemand eine Figur ausspielen oder hinbewegen. Hält dein Drache den Hort bis zur Wertung in Runde 1 oder 2, ziehst du zu Beginn der Folgerunde 1 Karte mehr, einmal je Spieler und Partie.',
-  'szewczyk-skuba': 'Skuba ist gegen gegnerisches Versetzen gesichert. Lockt mit der Schafattrappe einen Drachen aus einem aktiven Hort zu sich an einen anderen offenen Ort. Ohne Schafattrappe kannst du wie üblich einen sichtbaren Basilisken vom eigenen Ausspielort vertreiben.'
+  'szewczyk-skuba': byId.get('szewczyk-skuba').effect + ' ' + 'Skuba ist gegen gegnerisches Versetzen gesichert. Mit der Schafattrappe kann er einen Drachen aus einem aktiven Hort zu sich an einen anderen offenen Ort locken.'
 };
 function duelCard(card) {
   const effect = game?.dragonRewardUsed && dragonEffects[card.id];
@@ -993,7 +994,10 @@ function button(parent, text, click, active) {
 }
 
 function starterTitle(seat) {
-  return game.deckTitles[seat];
+  const title = document.createElement('span');
+  title.textContent = game.deckTitles[seat];
+  if (game.starters[seat].startsWith('custom-')) title.dataset.languageKeep = '';
+  return title;
 }
 
 function drawHiddenHands() {
@@ -1007,7 +1011,7 @@ function drawHiddenHands() {
     const hand = document.createElement('div');
     hand.className = 'hidden-seat';
     const title = document.createElement('div');
-    title.textContent = name + ' · ' + starterTitle(seat) + ' · ' + count + (count === 1 ? ' verdeckte Karte' : ' verdeckte Karten');
+    title.append(name, ' · ', starterTitle(seat), ' · ', count + (count === 1 ? ' verdeckte Karte' : ' verdeckte Karten'));
     const backs = document.createElement('div');
     backs.className = 'backs';
     backs.setAttribute('aria-hidden', 'true');
@@ -1053,7 +1057,7 @@ function moveText(move) {
   }
   if (move.c === 'bazyliszek') return who ? 'Blick auf ' + target : 'Ohne Blick ausspielen';
   if (waterGuide(move.c)) return who ? target + ' herbeirufen' : 'Ohne Ruf ausspielen';
-  if (move.c === 'szewczyk-skuba') return who ? target + ' nach ' + siteName(game,move.destination) + ' locken' : 'Ohne Köder ausspielen';
+  if (move.c === 'szewczyk-skuba') return who ? target + ' nach ' + siteName(game,move.destination) + ' weglocken' : 'Ohne Köder ausspielen';
   if (move.c === 'uczen-twardowskiego') return move.pledge ? 'Ortswette setzen · nächste Runde ±1 Karte' : 'Sicher ausspielen';
   if (move.c === 'smok-wawelski') return who ? target + ' nach ' + siteName(game,move.destination) + ' vertreiben' : 'Ohne Vertreiben ausspielen';
   if (move.c === 'czart-z-karczmy') return move.wager ? 'Pakt wagen · Karte aufdecken' : 'Sicher ausspielen';
@@ -1351,7 +1355,7 @@ function render() {
     return;
   }
   const heading = document.createElement('h2');
-  heading.textContent = 'Deine Hand · ' + starterTitle(s.p);
+  heading.append('Deine Hand', ' · ', starterTitle(s.p));
   panel.append(heading);
   const all = moves(s);
   const shelf = document.createElement('div');
