@@ -20,7 +20,7 @@ In [karten.js](karten.js) die stabile ID suchen, etwa `pan-twardowski`. Die Feld
 
 ## Designregister · Browserfassung 0.6 · 14. Dezember 2026
 
-Das Kartenbuch umfasst 37 Motive. **32 Motive sind illustriert und gesetzt.** Die übrigen 5 nutzen die typografische Vorlage. Die Tabelle zählt jede Karte einmal, unabhängig von der Anzahl Exemplare im Deck.
+Das Kartenbuch umfasst 37 Motive. **Alle 37 Motive sind illustriert und gesetzt.** Die Tabelle zählt jede Karte einmal, unabhängig von der Anzahl Exemplare im Deck.
 
 | Fertig illustriert und gesetzt | Sammlung | Kartentyp | Einsatz |
 |---|---|---|---|
@@ -56,7 +56,12 @@ Das Kartenbuch umfasst 37 Motive. **32 Motive sind illustriert und gesetzt.** Di
 | Stopka królowej Jadwigi | Kraków i okolice | Fertigkeit | Browser |
 | Umowa z rybakiem | Warszawa i Urzecze | Fertigkeit | Browser |
 | Kramarz z Rynku | Warszawa i Urzecze | Figur | Browser |
+| Hejnalista | Kraków i okolice | Figur | Browser |
+| Świtezianka | Legendy Polski | Figur | Kartenbuch und Druckbogen |
+| Cyrograf | Kraków i okolice | Fertigkeit | Browser |
+| Karczma „Rzym” | Kraków i okolice | Ort | Browser |
+| Wieża mariacka | Kraków i okolice | Ort | Browser |
 
 Die archivierten [Druckoriginale](../assets/originale/) sind PNGs in 1024 × 1536 Pixeln. Für Smok Wawelski und Uczeń Twardowskiego enthält dieses Repository die WebP-Fassungen; ihre PNG-Originale liegen in der Projektablage. Die drei Gegenstände sowie Czart z karczmy, Jadwiga, Lajkonik, Wars und Sawa sind als WebP eingebunden. Die zweite Etappe ergänzt Wawrzuś, Rękawka, Dzwon Zygmunt, Strażnik z Krzywego Koła und Tarcza Syrenki. Die dritte Etappe ergänzt Grosz Złotej Kaczki, Nurt Wisły, Stopka królowej Jadwigi, Umowa z rybakiem und Kramarz z Rynku. Ihre PNG-Originale liegen ebenfalls in der Projektablage. Das Spiel lädt die separaten WebP-Fassungen. Die Druckansicht verwendet ebenfalls die Webbilder als Layoutvorschau.
 
-Die typografische Vorlage bleibt für Hejnalista, Cyrograf, Karczma „Rzym“, Wieża mariacka und Świtezianka sichtbar. Świtezianka steht außerhalb der zwei Grundsammlungen.
+Hejnalista, Cyrograf, Karczma „Rzym“, Wieża mariacka und Świtezianka verwenden die bereits erstellten Illustrationen. Ihre Originale sind in der Projektablage. Świtezianka steht außerhalb der zwei Grundsammlungen.

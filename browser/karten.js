@@ -26,7 +26,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Bricht den Ruf ab: Hier kann bis Rundenende niemand fortziehen.",
     "lore": "Mitten im Ruf bricht die Melodie vom Marienturm ab. Die Sage erzählt von einem Pfeil.",
-    "art": null
+    "art": "browser/hejnalista.webp",
+    "artAlt": "Ein Trompeter bläst den Hejnał aus dem Marienturm über Krakau."
   },
   {
     "id": "bazyliszek",
@@ -45,7 +46,8 @@ const podaniaCards = [
     "type": "Figur",
     "effect": "Darf beim Eintritt eine eigene Figur von anderswo herbeirufen.",
     "lore": "Am Ufer der Świteź prüft die Gestalt aus Mickiewiczs Ballade ein Treueversprechen.",
-    "art": null
+    "art": "browser/switezianka.webp",
+    "artAlt": "Świtezianka steht im Mondlicht am Ufer der Świteź. Ihr Kleid spiegelt sich im Wasser."
   },
   {
     "id": "zwierciadlo",
@@ -74,7 +76,8 @@ const podaniaCards = [
     "type": "Fertigkeit",
     "effect": "Am Ort einer eigenen Figur: Vertrag schließen und zwei Karten ziehen.",
     "lore": "Twardowskis Unterschrift bindet ihn an den Wortlaut seines Pakts.",
-    "art": null
+    "art": "browser/cyrograf.webp",
+    "artAlt": "Ein versiegeltes Pergament liegt bei Feder und Tintenfass in einer mondhellen Stube."
   },
   {
     "id": "grota-lokietka",
@@ -93,7 +96,8 @@ const podaniaCards = [
     "type": "Ort",
     "effect": "Wendet sich, wenn hier ein Vertrag geschlossen wird. Hat eine Seite hier genau eine Figur und ist sie hörbar, zählt diese auf der Sagenseite doppelt.",
     "lore": "Der Name über der Wirtshaustür erfüllt die Klausel im Vertrag.",
-    "art": null
+    "art": "browser/karczma-rzym.webp",
+    "artAlt": "Zwei Gestalten betreten ein belebtes Wirtshaus mit Holzbalken und warmem Laternenlicht."
   },
   {
     "id": "wieza-mariacka",
@@ -102,7 +106,8 @@ const podaniaCards = [
     "type": "Ort",
     "effect": "Wendet sich, wenn hier der Ruf abbricht oder ein Basiliskenblick eine Figur verstummen lässt. Auf der Sagenseite zählt jede Seite höchstens eine Stimme.",
     "lore": "Über dem Krakauer Rynek trägt der Wind den Ruf des Trompeters.",
-    "art": null
+    "art": "browser/wieza-mariacka.webp",
+    "artAlt": "Die beiden Türme der Marienkirche stehen über dem Krakauer Hauptmarkt."
   },
   {
     "id": "szewczyk-skuba",
