@@ -259,6 +259,25 @@
   .dragon-test-status[hidden] { display:none; }
   .dragon-test-status a { color:inherit; }
   .dragon-badge { display:block; margin:.25rem 0; padding:.2rem .25rem; border-radius:4px; background:#6a321c; color:#fff0d5; font-size:.69rem; font-weight:bold; line-height:1.2; }
+  .test-duels { margin:.55rem 0; padding:.5rem .7rem; border:1px solid #bb894f; border-radius:6px; background:#382519; }
+  .test-duels summary { min-height:30px; line-height:30px; font-weight:bold; cursor:pointer; }
+  .test-duels[open] { padding-bottom:.7rem; }
+  .test-duels label { display:block; font-weight:bold; }
+  .test-duels select { display:block; width:100%; min-width:0; margin:.2rem 0 .4rem; }
+  .test-duel-decks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin:.45rem 0 .65rem; }
+  .test-duel-decks > div { min-width:0; padding:.5rem; border:1px solid #8c623c; border-radius:5px; background:#2b1c14; }
+  .test-duel-guide { margin:.25rem 0 0; font-size:.89rem; }
+  .test-duel-guide dt { font-weight:bold; margin-top:.28rem; }
+  .test-duel-guide dd { margin:0; }
+  .test-duel-guide button { font:inherit; padding:.18rem .4rem; }
+  .test-duel-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .test-duel-session { display:flex; align-items:center; justify-content:space-between; gap:.3rem .65rem; flex-wrap:wrap; margin:.4rem 0; padding:.35rem .5rem; border:1px solid #bf8747; border-radius:5px; font-size:.83rem; }
+  .test-duel-session[hidden] { display:none; }
+  .test-duel-session button { font:inherit; }
+  @media (max-width:600px) {
+    .test-duels summary { font-size:.88rem; }
+    .test-duel-decks { grid-template-columns:minmax(0,1fr); }
+  }
   .place-pledge { margin:.35rem 0; font-size:.83rem; font-weight:bold; }
 }
 @media screen {
@@ -340,6 +359,32 @@
   }
 }
 </style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
+<details class="test-duels" id="test-duels">
+  <summary>Testduelle · Pakt, Bewegung, Schutz</summary>
+  <form id="test-duel-form">
+    <label for="test-duel-mode">Spielmodus</label>
+    <select id="test-duel-mode">
+      <option value="1">Du gegen den Bot</option>
+      <option value="2">Zwei am selben Gerät</option>
+    </select>
+    <div class="test-duel-decks">
+      <div>
+        <label id="test-deck-a-label" for="test-deck-a">Dein Rezept</label>
+        <select id="test-deck-a"></select>
+        <dl id="test-guide-a" class="test-duel-guide" aria-live="polite"></dl>
+      </div>
+      <div>
+        <label id="test-deck-b-label" for="test-deck-b">Gegnerrezept</label>
+        <select id="test-deck-b"></select>
+        <dl id="test-guide-b" class="test-duel-guide" aria-live="polite"></dl>
+      </div>
+    </div>
+    <div class="test-duel-actions">
+      <button type="submit" class="primary">Testduell starten</button>
+      <button type="button" id="test-duel-swap">Seiten tauschen</button>
+    </div>
+  </form>
+</details>
 <div class="game-setup"><details id="match-setup" open><summary>Partie und Decks</summary><label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
 <label class="dragon-choice"><input id="dragon-opt-in" type="checkbox" aria-describedby="dragon-choice-help"> Drachenhort testen</label>
 <small id="dragon-choice-help">Testregel für Botduell und zwei am selben Gerät. Die Auswahl gilt ab der nächsten Partie.</small>
@@ -382,6 +427,10 @@
   <h2 id="status" aria-live="polite"></h2>
   <div class="round-strip"><div id="score"></div><span id="action-budget"></span></div>
   <div id="dragon-test-status" class="dragon-test-status" hidden><strong>Testregel · Drachenhort</strong> <a href="index.html">Standardpartie öffnen</a></div>
+  <div id="test-duel-session" class="test-duel-session" hidden>
+    <strong id="test-duel-pairing"></strong>
+    <button type="button" id="test-duel-return">Zum Starterduell</button>
+  </div>
   <p id="table-help" class="table-help"><kbd>W A S D</kbd> bewegen · <kbd>Leertaste</kbd> wählen und spielen · <kbd>Esc</kbd> abbrechen</p>
   <details class="game-glossary">
     <summary>Begriffe am Spieltisch</summary>
@@ -410,7 +459,7 @@
   <h2 id="table-detail-title"></h2>
   <div id="table-detail-body"></div>
 </dialog>
-<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script>
+<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
 const locationAt = (s,l) => s.locations[s.siteIds[l]];
@@ -858,12 +907,19 @@ function duelCard(card) {
   return effect ? {...card,effect,edition:'Testregel · Drachenhort'} : card;
 }
 
-let game, mode, rand, covered, group;
+let game, mode, rand, covered, group, duelSource, replayDuel;
 
 function newGame() {
-  mode = Number(el('mode').value);
+  const nextMode = Number(el('mode').value);
+  beginDuel(nextMode,chosenDecks(nextMode),el('dragon-opt-in').checked);
+}
+
+function beginDuel(nextMode, decks, dragonRule, source = 'setup') {
+  mode = nextMode;
+  duelSource = source;
+  replayDuel = source === 'setup' ? newGame : () => beginDuel(nextMode,decks,dragonRule,source);
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  game = start(Math.max(2, mode), seed, undefined, 0, chosenDecks(mode), el('dragon-opt-in').checked);
+  game = start(Math.max(2, mode), seed, undefined, 0, decks, dragonRule);
   for (const id of Object.keys(dragonEffects)) {
     el('collection').querySelector('[data-card="' + id + '"]').replaceWith(face(duelCard(byId.get(id))));
   }
@@ -1210,6 +1266,8 @@ function render() {
   const left = 2-Math.floor(s.step/s.n);
   el('action-budget').textContent = s.done ? '' : 'Noch '+left+(left===1?' Aktion':' Aktionen');
   el('dragon-test-status').hidden = !s.dragonRewardUsed;
+  el('test-duel-session').hidden = duelSource !== 'recipe';
+  if (duelSource === 'recipe') el('test-duel-pairing').textContent = 'Testduell · ' + s.deckTitles.join(' gegen ');
   el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => sideName(i) + ': ' + points).join(' / ');
   el('board').innerHTML = s.siteIds.map((id, i) => {
     const site = byId.get(id);
@@ -1239,7 +1297,7 @@ function render() {
   panel.replaceChildren();
   if (s.done) {
     drawTargets([]);
-    button(panel, 'Noch einmal spielen', newGame).className = 'replay';
+    button(panel, 'Noch einmal spielen', replayDuel).className = 'replay';
     return;
   }
   if (covered) {
@@ -1301,6 +1359,7 @@ function updateDragonChoice() {
 el('mode').addEventListener('change', gameDeckOptions);
 el('mode').addEventListener('change', updateDragonChoice);
 initDeckEditor();
+initTestDuels();
 if (new URLSearchParams(location.search).get('drachenhort') === '1') {
   el('dragon-opt-in').checked = true;
   el('deck-seat-0').value = 'stadttor';
