@@ -257,24 +257,33 @@ const englishGuides = {
   ]
 };
 
+function englishSeat(label) {
+  return label.split(' / ').map(seat => {
+    if (seat === 'Ich') return 'Me';
+    if (seat === 'Gegner') return 'Opponent';
+    return seat.replace(/^Spieler (\d+)/,'Player $1');
+  }).join(' / ');
+}
+
 const languagePatterns = [
   [/^Runde (\d+) von (\d+)$/, 'Round $1 of $2'], [/^Runde (\d+)$/, 'Round $1'],
-  [/^Am Zug: (.+)$/, 'Turn: $1'], [/^Noch (\d+) Aktion(?:en)?$/, (_m,n) => n + (+n===1 ? ' action left' : ' actions left')],
+  [/^Am Zug: (.+)$/, (_m,seat) => seat === 'Ich' ? 'Your turn' : seat === 'Gegner' ? 'Opponent’s turn' : 'Turn: ' + englishSeat(seat)], [/^Noch (\d+) Aktion(?:en)?$/, (_m,n) => n + (+n===1 ? ' action left' : ' actions left')],
   [/^Deine Hand$/, 'Your hand'], [/^Gerät weitergeben$/, 'Pass the device'],
-  [/^(.+): Hand zeigen$/, '$1: Show hand'], [/^(.+) gewinnt$/, '$1 wins'],
+  [/^([^·]+): Hand zeigen$/, (_m,seat) => englishSeat(seat) + ': Show hand'],
+  [/^(.+) gewinnt$/, (_m,seat) => englishSeat(seat) + ' wins'],
   [/^Deck für Spieler (\d+)$/, 'Deck for Player $1'], [/^Testduell · (.+?) gegen (.+)$/, '$1 vs $2 · Trial duel'],
   [/^(\d+)\/(\d+) Karten$/, '$1/$2 cards'], [/^(\d+) Figuren \(mind\. (\d+)\)$/, '$1 figures (min. $2)'],
   [/^(\d+)\/(\d+) Orte$/, '$1/$2 locations'], [/^Ein Exemplar von (.+) entfernen$/, 'Remove one copy of $1'],
   [/^(\d+) verdeckte Karte(n)?$/, (_m,n) => n + (+n === 1 ? ' hidden card' : ' hidden cards')],
   [/^(.*) Grundstimme$/, '$1 base vote'], [/^\+1 Verbergen in der Höhle$/, '+1 hidden in the cave'],
   [/^(.*?)([+−-]?\d+) Stimme(n)?$/, (_m,prefix,num,plural) => prefix+num+(plural ? ' votes' : ' vote')],
-  [/^([+−-]?\d+) Ruhm(?: für (.+))?$/, (_m,n,side) => n + ' Renown' + (side ? ' for '+side : '')],
+  [/^([+−-]?\d+) Ruhm(?: für (.+))?$/, (_m,n,side) => n + ' Renown' + (side ? ' for '+englishSeat(side) : '')],
   [/^Ort wählen \(1 Aktion\)$/, 'Choose a location (1 action)'], [/^Option wählen \(1 Aktion\)$/, 'Choose an option (1 action)'],
   [/^Karteninfo: (.+)$/, 'Card info: $1'], [/^(.+) auswählen$/, 'Select $1'], [/^(.+) wählen$/, 'Choose $1'],
   [/^Auswählen ×(\d+)$/, 'Select ×$1'], [/^Blick auf (.+)$/, 'Gaze at $1'], [/^(.+) herbeirufen$/, 'Summon $1'],
+  [/^Drachen zu (.+) nach (.+) vertreiben$/, 'Drive the dragon to $1 at $2'],
   [/^(.+) nach (.+) locken$/, 'Lure $1 to $2'], [/^(.+) nach (.+) vertreiben$/, 'Drive $1 to $2'],
   [/^Alle anderen nach (.+) fliehen lassen$/, 'Make all others flee to $1'],
-  [/^Drachen zu (.+) nach (.+) vertreiben$/, 'Drive the dragon to $1 at $2'],
   [/^(.+) nach (.+) bewegen und ziehen$/, 'Move $1 to $2 and draw'], [/^(.+) nach (.+) bewegen$/, 'Move $1 to $2'],
   [/^(.+) mit Spiegel hierher versetzen$/, 'Move $1 here with the mirror'], [/^Spiegel an (.+)$/, 'Give the mirror to $1'],
   [/^(.+) verbergen$/, 'Hide $1'], [/^(.+) wieder hörbar machen$/, 'Restore $1’s voice'],
@@ -282,7 +291,9 @@ const languagePatterns = [
   [/^(.+) hierher bewegen und stärken$/, 'Move $1 here and strengthen it'], [/^Bei (.+) Zuzug sperren$/, 'Block arrivals at $1’s location'],
   [/^Bei (.+) den Ausgang sperren$/, 'Block departures from $1’s location'], [/^(.+) vor einem Blick schützen$/, 'Protect $1 from a gaze'],
   [/^(.+) vor gegnerischer Bewegung schützen$/, 'Protect $1 from opposing movement'], [/^Bei (.+) eine Karte ziehen$/, 'Draw a card with $1'],
-  [/^(.+) stärken$/, 'Strengthen $1'], [/^Drachenhort von (.+)$/, '$1’s dragon lair'],
+  [/^(.+) stärken$/, 'Strengthen $1'], [/^Drachenhort von (.+)$/, (_m,seat) => seat === 'Ich' ? 'Your dragon’s lair' : englishSeat(seat) + '’s dragon lair'],
+  [/^Ortswette (.+)$/, (_m,seats) => 'Location bet · ' + englishSeat(seats)],
+  [/^(Ich|Gegner)( \/ (Ich|Gegner))+$/, (_m) => englishSeat(_m)],
   [/^Wette gewonnen \(\+1 Karte\)$/, 'Bet won (+1 card)'], [/^Wette verloren \(−1 Karte\)$/, 'Bet lost (−1 card)'],
   [/^\+1 Karte$/, '+1 card'], [/^(.+) bleibt hörbar$/, '$1 remains audible'],
   [/^Keine Züge für .+$/, 'No legal moves for this selection'],
@@ -311,6 +322,7 @@ function translateGameText(value) {
     if (translated.includes(original)) translated = translated.replaceAll(original,english);
   }
   translated = translated.replace(/\bSpieler (\d+)\b/g,'Player $1')
+    .replace(/\((Ich|Gegner)\)/g,(_m,seat) => '('+englishSeat(seat)+')')
     .replace(/\bIch(?=:|\s\d)/g,'Me').replace(/\bGegner(?=:|\s\d)/g,'Opponent')
     .replace(/\b(Grundstimme|Ortsregel|Wertung und Regel)\b/g,word => englishText[word] || word);
   return value.replace(trimmed,() => translated);
