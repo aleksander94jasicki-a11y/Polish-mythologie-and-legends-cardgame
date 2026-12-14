@@ -255,13 +255,91 @@
   #deck-code { box-sizing:border-box; display:block; width:100%; max-width:46rem; margin:.3rem 0; font:inherit; }
   .place-pledge { margin:.35rem 0; font-size:.83rem; font-weight:bold; }
 }
+@media screen {
+  .round-strip { display:flex; flex-wrap:wrap; gap:.2rem .9rem; align-items:baseline; }
+  #action-budget { color:#ffdc9d; font-weight:bold; }
+  .move-strip { display:flex; align-items:center; justify-content:space-between; gap:.4rem; }
+  .move-strip p { flex:1; }
+  .site-info-button { align-self:flex-start; padding:.22rem .45rem; min-width:36px; font-size:.78rem; }
+  .mobile-place, .unit-chip, #mobile-targets { display:none; }
+  .vote-label { flex-basis:100%; font-weight:700; }
+  .place-votes { display:flex; gap:.4rem .7rem; flex-wrap:wrap; margin-top:auto; }
+  .team-vote { white-space:nowrap; }
+  #table-details { max-width:min(90vw,35rem); max-height:82vh; padding:1rem; border:3px solid #a7804f; border-radius:8px; background:#f5e3b9; color:#2c1e16; }
+  #table-details::backdrop { background:#1b100ac7; }
+  #table-details h2 { overflow-wrap:anywhere; }
+  #table-details form { display:flex; justify-content:flex-end; }
+  #table-details img { max-width:100%; }
+  .vote-detail-list { padding-left:1.2rem; }
+  .vote-detail-list li { margin:.2rem 0; }
+  @media (max-width:690px) {
+    main { padding:8px; min-width:0; }
+    header h1 { font-size:clamp(32px,9vw,43px); }
+    header b { font-size:.84rem; }
+    header + p { display:none; }
+    .game-setup { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
+    .game-setup > details { flex:1 1 auto; min-width:0; margin:0; padding:.3rem .5rem; border:1px solid #a3794b; border-radius:5px; background:#382519; }
+    .game-setup > details[open] { flex-basis:100%; }
+    .game-setup summary { font-size:.83rem; min-height:28px; line-height:28px; }
+    #duel-table { padding:7px; margin:.45rem 0; border-width:3px; }
+    #status { font-size:1rem; margin:.1rem 0; }
+    .round-strip { gap:.15rem .7rem; font-size:.85rem; }
+    #table-help { display:none; }
+    .game-glossary { padding:.15rem .45rem; margin:.35rem 0; font-size:.82rem; }
+    .game-glossary summary { min-height:32px; line-height:32px; }
+    .table-camera { margin:5px 0 7px; }
+    .table-plane { padding:4px; box-shadow:0 4px 0 #402719; }
+    #opponents { margin:0 0 3px; gap:4px; }
+    .hidden-seat { flex-basis:86px; padding:2px; font-size:.67rem; line-height:1.05; }
+    .hidden-seat .backs { margin-top:3px; gap:2px; }
+    .hidden-seat .back { width:16px; height:21px; font-size:.65rem; border-width:2px; }
+    #board { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+    #board article { padding:4px; border-width:2px; min-width:0; }
+    #board .site-heading { display:block; }
+    #board .site-heading small { font-size:.65rem; line-height:1.02; overflow-wrap:anywhere; }
+    #board h3 { font-size:clamp(.69rem,3.15vw,.9rem); line-height:1.1; min-height:2.2em; overflow-wrap:anywhere; }
+    #board .placebadge, #board .site-portrait, #board .site-rule, #board .place-pledge, #board .targets { display:none; }
+    #board .site-info-button { padding:2px 4px; min-height:30px; align-self:stretch; margin:0 0 2px; }
+    #board .card-field {
+      margin:3px 0; min-height:37px; max-height:76px; overflow:auto; padding:2px; gap:2px;
+      display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:flex-start;
+    }
+    #board .card-field:empty::after { flex:1; font-size:1rem; }
+    #board .field-card { flex:0 1 32px; position:relative; min-width:0; }
+    #board .field-picture { min-height:23px; font-size:.85rem; }
+    #board .field-card figcaption { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    #board .unit-chip { display:block; font-size:.62rem; text-align:center; line-height:1.3; }
+    #board .place-votes { display:grid; gap:0; font-size:.72rem; line-height:1.25; }
+    #board .team-vote { display:flex; justify-content:space-between; gap:2px; white-space:normal; font-variant-numeric:tabular-nums; }
+    #board .mobile-place { display:block; margin:4px 0 0; padding:.25rem; min-height:34px; font-size:.68rem; }
+    #board .mobile-place[aria-pressed=true] { outline:2px solid #216455; }
+    #target-hint { margin:.2rem 0; font-size:.83rem; }
+    .move-strip { margin-top:.35rem; }
+    #cancel-move { padding:.35rem .55rem; font-size:.78rem; }
+    #mobile-targets:not([hidden]) { display:grid; gap:3px; max-height:24vh; overflow:auto; margin-bottom:5px; }
+    #mobile-targets button { margin:0; padding:.5rem; font-size:.86rem; text-align:left; }
+    #controls { margin-top:5px; }
+    #controls h2 { margin:.25rem 0; font-size:1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #controls .shelf { flex-wrap:nowrap; justify-content:flex-start; gap:6px; overflow-x:auto; overscroll-behavior-x:contain; margin:2px 0; padding:3px; scroll-padding-inline:3px; }
+    #controls .hand-card { flex:0 0 clamp(82px,24vw,112px); }
+    #controls .hand-card .folio { display:grid; grid-template-columns:minmax(0,1fr) auto; padding:3px; }
+    #controls .hand-card .corners { display:none; }
+    #controls .hand-card .picture { aspect-ratio:1.1; }
+    #controls .hand-card .folio strong { grid-column:1/-1; margin:0; min-height:2em; overflow-wrap:anywhere; font-size:.72rem; padding:3px; }
+    #controls .hand-card .inspect { grid-column:1/-1; margin:1px; min-height:29px; font-size:.66rem; padding:1px; }
+    #controls .hand-card .reading { display:none; }
+    #controls .choose-card { margin-top:3px; min-height:35px; padding:2px; font-size:.72rem; }
+    .hand-actions button { padding:.25rem .42rem; font-size:.78rem; }
+    #confirm-action button { font-size:.84rem; }
+  }
+}
 </style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
-<label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
+<div class="game-setup"><details id="match-setup" open><summary>Partie und Decks</summary><label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
 <div id="deck-selects"><label><span>Mein Deck</span> <select id="deck-seat-0"></select></label>
 <label><span>Deck des Gegners</span> <select id="deck-seat-1"></select></label>
 <label hidden><span>Deck für Spieler 3</span> <select id="deck-seat-2"></select></label>
 <label hidden><span>Deck für Spieler 4</span> <select id="deck-seat-3"></select></label></div>
-<details class="deck-builder" id="deck-builder">
+</details><details class="deck-builder" id="deck-builder">
   <summary>Deck bauen und speichern</summary>
   <p>10 Karten, davon mindestens 7 Figuren. Höchstens 2 Exemplare pro Karte und 3 verschiedene Orte. Gespeicherte Decks sind an diesen Browser gebunden.</p>
   <div class="deck-toolbar">
@@ -291,10 +369,10 @@
     <p id="deck-code-message" role="status"></p>
   </details>
 </details>
-<details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Zu Beginn werden drei unterschiedliche Orte aus den Ortskarten eurer Starter gezogen und offen ausgelegt. Gleiche Ortskarten kommen einmal in den Pool. Jeder Spieler hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Spieler zweimal direkt hintereinander. Zu viert spielen 1 und 3 gegen 2 und 4. Jeder Sitz kann sein Deck wählen.</p></details>
+</div>
 <section id="duel-table" class="duel" aria-label="Spieltisch" aria-describedby="table-help" tabindex="0">
   <h2 id="status" aria-live="polite"></h2>
-  <div id="score"></div>
+  <div class="round-strip"><div id="score"></div><span id="action-budget"></span></div>
   <p id="table-help" class="table-help"><kbd>W A S D</kbd> bewegen · <kbd>Leertaste</kbd> wählen und spielen · <kbd>Esc</kbd> abbrechen</p>
   <details class="game-glossary">
     <summary>Begriffe am Spieltisch</summary>
@@ -313,10 +391,16 @@
       <div id="board" class="places" aria-label="Schauplätze"></div>
     </div>
   </div>
-  <p id="target-hint" aria-live="polite"></p>
-  <section id="controls" aria-label="Hand und Aktionen"></section>
+  <div class="move-strip"><p id="target-hint" aria-live="polite"></p><button id="cancel-move" type="button" hidden>Abbrechen</button></div>
+  <section id="mobile-targets" aria-label="Ziel am Ort wählen" hidden></section>
   <div id="confirm-action"></div>
-</section><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
+  <section id="controls" aria-label="Hand und Aktionen"></section>
+</section><details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Zu Beginn werden drei unterschiedliche Orte aus den Ortskarten eurer Starter gezogen und offen ausgelegt. Gleiche Ortskarten kommen einmal in den Pool. Jeder Spieler hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Spieler zweimal direkt hintereinander. Zu viert spielen 1 und 3 gegen 2 und 4. Jeder Sitz kann sein Deck wählen.</p></details><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
+<dialog id="table-details" aria-labelledby="table-detail-title">
+  <form method="dialog"><button type="submit" autofocus>Schließen</button></form>
+  <h2 id="table-detail-title"></h2>
+  <div id="table-detail-body"></div>
+</dialog>
 <aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
@@ -359,28 +443,45 @@ function start(n, seed, first = seed % n, firstDeck = 0, selected = null) {
   return {n,seed,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
 }
 function side(s,p){return s.n===4?p%2:p}
-function votes(s,l) {
-  const id = s.siteIds[l];
-  const {saga} = locationAt(s,l);
+function figureVotes(s,l,unit) {
+  const id = s.siteIds[l], saga = locationAt(s,l).saga;
+  if (unit.mute) return {points:0, reason:'Verstummt'};
+  if (saga && id === 'brzeg-wisly' && unit.moved) return {points:0, reason:'Am Ufer zählt eine gereiste Figur nicht'};
+  const hiddenBonus = Number(saga && id === 'grota-lokietka' && unit.hide);
+  const bonus = unit.bonus || 0;
+  const notes = [];
+  if (hiddenBonus) notes.push('+1 Verbergen in der Höhle');
+  if (bonus) {
+    const sources = (unit.bonusFrom || []).map(cardName).join(', ');
+    notes.push('+' + bonus + ' ' + (sources || 'Karteneffekt'));
+  }
+  return {points:1+bonus+hiddenBonus, reason:notes.length ? 'Grundstimme · '+notes.join(' · ') : 'Grundstimme'};
+}
+
+function tallyPlace(s,l) {
+  const id = s.siteIds[l], saga = locationAt(s,l).saga;
   const figures = s.units.filter(unit => unit.l === l);
   return s.score.map((_,team) => {
-    const own = figures.filter(unit => side(s, unit.p) === team);
+    const own = figures.filter(unit => side(s,unit.p) === team);
     const audible = own.filter(unit => !unit.mute);
-    const count = audible.length;
-    const sum = units => units.reduce((n,unit) => n + 1 + (unit.bonus || 0),0);
-    const strength = sum(audible);
-    if (!saga) return strength;
-    switch (id) {
-      case 'grota-lokietka': return strength + audible.filter(unit => unit.hide).length;
-      case 'karczma-rzym': return strength + Number(own.length === 1 && count === 1);
-      case 'wieza-mariacka': return Math.min(strength,1);
-      case 'piwnica-bazyliszka': return strength + Number(audible.some(unit => unit.hide || unit.mirror));
-      case 'lochy-palacu-ostrogskich': return strength + Number(count >= 2);
-      case 'brzeg-wisly': return sum(audible.filter(unit => !unit.moved));
-      default: return strength;
+    const subtotal = own.reduce((points,unit) => points + figureVotes(s,l,unit).points,0);
+    let modifier = 0, reason = '';
+    if (saga) {
+      if (id === 'karczma-rzym' && own.length === 1 && audible.length === 1) {
+        modifier = 1; reason = 'Einziger hörbarer Gast';
+      } else if (id === 'wieza-mariacka' && subtotal > 1) {
+        modifier = 1-subtotal; reason = 'Turm begrenzt die Seite auf 1 Stimme';
+      } else if (id === 'piwnica-bazyliszka' && audible.some(unit => unit.hide || unit.mirror)) {
+        modifier = 1; reason = 'Hörbare Figur mit Spiegel oder Versteck';
+      } else if (id === 'lochy-palacu-ostrogskich' && audible.length >= 2) {
+        modifier = 1; reason = 'Mindestens zwei hörbare Figuren';
+      }
     }
+    return {points:subtotal+modifier, modifier, reason};
   });
 }
+function votes(s,l) {return tallyPlace(s,l).map(team => team.points);}
+
 function lead(v){const m=Math.max(...v);return m&&v.filter(x=>x===m).length===1?v.indexOf(m):-1}
 
 function tiedForLead(v, team) {
@@ -467,8 +568,9 @@ function moveFigure(s, unit, destination) {
   unit.moved = true;
   if (s.siteIds[destination] === 'brzeg-wisly') locationAt(s,destination).saga = true;
 }
-function addVote(unit) {
-  unit.bonus = (unit.bonus || 0) + 1;
+function addVote(unit, source, amount = 1) {
+  unit.bonus = (unit.bonus || 0) + amount;
+  (unit.bonusFrom ||= []).push(source);
 }
 function act(s, move) {
   const {c,l,t,destination} = move, p = s.p, target = s.units[t];
@@ -483,14 +585,14 @@ function act(s, move) {
       s.pledges[p] = id;
     }
     if (c === 'kramarz-z-rynku' && tiedForLead(votes(s,l),side(s,p))) draw(s,p,1);
-    if (c === 'lajkonik' && !allies.length) addVote(figure);
+    if (c === 'lajkonik' && !allies.length) addVote(figure,c);
     if (c === 'jadwiga' && target) target.mute = false;
     if (c === 'wawrzus' && allies.some(unit => !unit.mute)) draw(s,p,1);
     if (c === 'czart-z-karczmy' && move.wager) {
       const revealed = s.decks[p][0];
       draw(s,p,1);
       const success = byId.get(revealed).type === 'Fertigkeit';
-      if (success) figure.bonus = 2;
+      if (success) addVote(figure,c,2);
       else figure.mute = true;
       s.log.push('Pakt · ' + cardName(revealed) + (success ? ' · +2 Stimmen' : ' · Czart verstummt'));
     }
@@ -530,21 +632,21 @@ function act(s, move) {
     if (id === 'karczma-rzym') here.saga = true;
     draw(s,p,2);
   } else if (c === 'rekawka') {
-    addVote(target);
+    addVote(target,c);
     if (target.hide) draw(s,p,1);
   } else if (c === 'dzwon-zygmunt') {
     here.locked = true;
     draw(s,p,1);
   } else if (c === 'tarcza-syrenki') {
     target.mute = false;
-    addVote(target);
+    addVote(target,c);
   } else if (c === 'grosz-zlotej-kaczki') {
     const atPlace = s.units.filter(unit => unit.l === l && side(s,unit.p) === side(s,p));
-    if (atPlace.length === 1) addVote(target);
+    if (atPlace.length === 1) addVote(target,c);
     draw(s,p,1);
   } else if (c === 'nurt-wisly') {
     moveFigure(s,target,l);
-    addVote(target);
+    addVote(target,c);
   } else if (c === 'klucz-florianski') {
     here.closed = true;
     draw(s,p,1);
@@ -743,7 +845,7 @@ function playMove(move) {
 function chooseGroup(card, keepFocus = false) {
   group = group === card ? null : card;
   render();
-  const target = document.querySelector('.targets button, #confirm-action button');
+  const target = document.querySelector(mobileBoard.matches ? '.mobile-place, #confirm-action button' : '.targets button, #confirm-action button');
   const selection = el('controls').querySelector('[aria-pressed="true"]');
   if (keepFocus) {
     [...el('controls').querySelectorAll('[data-choice]')].find(node => node.dataset.choice === card)?.focus();
@@ -780,19 +882,98 @@ function moveText(move) {
   return 'Sage hier erzählen';
 }
 
+const mobileBoard = window.matchMedia('(max-width: 690px)');
+if (mobileBoard.matches) el('match-setup').open = false;
+
+function openTableDetails(title, fill) {
+  const body = el('table-detail-body');
+  body.replaceChildren();
+  el('table-detail-title').textContent = title;
+  fill(body);
+  el('table-details').showModal();
+}
+function detailText(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function showHandInfo(card) {
+  openTableDetails(card.name, body => {
+    detailText(body,'p',card.collection+' · '+card.type+' · Ausspielen kostet 1 Aktion');
+    detailText(body,'h3','Effekt');
+    detailText(body,'p',card.effect);
+    detailText(body,'h3','Lore');
+    detailText(body,'p',card.lore);
+  });
+}
+function unitStates(unit) {
+  return [seatName(unit.p), unit.hide && 'verborgen', unit.mute && 'verstummt',
+    unit.mirror && 'Spiegel', unit.ward && 'Blickschutz', unit.anchored && 'gesichert',
+    unit.moved && game.siteIds[unit.l] === 'brzeg-wisly' && 'hierher bewegt'];
+}
+function showPlaceInfo(place) {
+  const site = byId.get(game.siteIds[place]);
+  openTableDetails(site.name, body => {
+    const {saga,locked,closed} = locationAt(game,place);
+    const bettors = game.pledges.flatMap((id,player) => id === site.id ? [seatName(player)] : []);
+    detailText(body,'p',[saga?'Sagenseite':'Alltagsseite',locked&&'Ausgang gesperrt',closed&&'Zuzug gesperrt',bettors.length&&'Ortswette '+bettors.join(' / ')].filter(Boolean).join(' · '));
+    detailText(body,'h3','Stimmen am Ort');
+    for (const [team,tally] of tallyPlace(game,place).entries()) {
+      detailText(body,'p',sideName(team)+': '+tally.points+' Stimmen');
+      const units = game.units.filter(unit => unit.l === place && side(game,unit.p) === team);
+      if (!units.length) continue;
+      const list = detailText(body,'ul','');
+      list.className = 'vote-detail-list';
+      for (const unit of units) {
+        const vote = figureVotes(game,place,unit);
+        const states = unitStates(unit).filter(Boolean);
+        detailText(list,'li',cardName(unit.c)+' · '+vote.points+' vor Seitenregel · '+vote.reason+' · '+states.join(' · '));
+      }
+      if (tally.modifier) detailText(list,'li',(tally.modifier>0?'+':'')+tally.modifier+' Ortsregel · '+tally.reason);
+    }
+    detailText(body,'h3','Ortsregel');
+    detailText(body,'p',site.effect);
+    detailText(body,'h3','Lore');
+    detailText(body,'p',site.lore);
+  });
+}
+
+function cancelMove() {
+  const selection = group;
+  group = null;
+  render();
+  const control = [...el('controls').querySelectorAll('[data-choice]')].find(node => node.dataset.choice === selection);
+  (control || el('duel-table')).focus();
+}
+el('cancel-move').onclick = cancelMove;
+
+function chooseMobilePlace(place, options, choice) {
+  const panel = el('mobile-targets');
+  panel.replaceChildren();
+  panel.hidden = false;
+  for (const node of el('board').querySelectorAll('.mobile-place')) node.setAttribute('aria-pressed', String(node === choice));
+  el('target-hint').textContent = cardName(group)+' · '+siteName(game,place)+' · Option wählen (1 Aktion)';
+  for (const move of options) button(panel,moveText(move),() => playMove(move));
+  panel.querySelector('button')?.focus();
+}
+
 function drawTargets(available) {
   const hint = el('target-hint');
-  hint.textContent = '';
+  hint.textContent = game.done || covered ? '' : 'Wähle eine Karte oder Aktion.';
+  el('cancel-move').hidden = group === null;
   el('confirm-action').replaceChildren();
+  el('mobile-targets').replaceChildren();
+  el('mobile-targets').hidden = true;
   if (group === null) return;
   const title = cardName(group);
   const effect = byId.has(group) ? ' ' + byId.get(group).effect : '';
   if (group === 'pass') {
-    hint.textContent = 'Du hast Passen gewählt.';
+    hint.textContent = 'Passen bestätigen · 1 Aktion';
     button(el('confirm-action'), 'Passen bestätigen', () => playMove(available[0]));
     return;
   }
-  hint.textContent = title + (available.length ? ' · Wähle ein Ziel auf dem Brett.' : ' · Momentan fehlt ein gültiges Ziel.') + effect;
+  hint.textContent = title + (available.length ? ' · Wähle einen Ort (1 Aktion).' : ' · Kein gültiges Ziel.') + (mobileBoard.matches ? '' : effect);
   const locations = el('board').children;
   for (let place = 0; place < locations.length; place++) {
     const options = available.filter(move => move.l === place);
@@ -807,6 +988,9 @@ function drawTargets(available) {
       target.setAttribute('aria-label', siteName(game,place) + ' · ' + text);
     }
     locations[place].append(targets);
+    const choice = button(locations[place],'Ort wählen',() => chooseMobilePlace(place,options,choice),false);
+    choice.className = 'mobile-place';
+    choice.setAttribute('aria-label',siteName(game,place)+' wählen');
   }
 }
 
@@ -828,9 +1012,16 @@ function drawFieldCard(unit) {
   const caption = document.createElement('figcaption');
   caption.textContent = card.name;
   const details = document.createElement('small');
-  details.textContent = [seatName(unit.p), unit.hide && 'verborgen', unit.mute && 'stumm', unit.mirror && 'Spiegel', unit.ward && 'Blickschutz', unit.anchored && 'gesichert', unit.bonus && '+' + unit.bonus + ' Stimmen', unit.moved && game.siteIds[unit.l] === 'brzeg-wisly' && 'hierher bewegt'].filter(Boolean).join(' · ');
+  const vote = figureVotes(game,unit.l,unit);
+  details.textContent = unitStates(unit).filter(Boolean).join(' · ') + ' · ' + vote.points + ' vor Seitenregel';
+  const chip = document.createElement('span');
+  chip.className = 'unit-chip';
+  chip.setAttribute('aria-hidden','true');
+  const team = side(game,unit.p);
+  const hasSideRule = tallyPlace(game,unit.l)[team].modifier !== 0;
+  chip.textContent = (mode === 1 ? (team === 0 ? 'I' : 'G') : unit.p + 1) + ' · ' + vote.points + (hasSideRule ? '*' : '');
   caption.append(details);
-  figure.append(picture, caption);
+  figure.append(picture, caption, chip);
   return figure;
 }
 
@@ -850,7 +1041,7 @@ function moveTableFocus(current, key) {
   const horizontal = key === 'a' || key === 'd';
   const direction = key === 'a' || key === 'w' ? -1 : 1;
   const step = (items, index) => items[Math.max(0, Math.min(items.length - 1, index + direction))];
-  const focusField = place => place?.querySelector('.targets button') || place;
+  const focusField = place => place?.querySelector(mobileBoard.matches ? '.mobile-place' : '.targets button') || place;
   const centerX = node => {
     const box = node.getBoundingClientRect();
     return box.left + box.width / 2;
@@ -865,7 +1056,7 @@ function moveTableFocus(current, key) {
     if (key === 'w') return focusField(closest(available, current));
   } else if (field) {
     if (horizontal) return focusField(step(available, available.indexOf(field)));
-    const choices = [...field.querySelectorAll('.targets button')];
+    const choices = [...field.querySelectorAll(mobileBoard.matches ? '.mobile-place' : '.targets button')];
     const index = choices.indexOf(current);
     if (key === 'w' && index > 0) return choices[index - 1];
     if (key === 's') return choices[index + 1] || closest(hand, field);
@@ -882,12 +1073,7 @@ function handleTableKeys(event) {
       current.closest('input, select, textarea, a, summary, [contenteditable], .inspect')) return;
   const key = event.key.toLowerCase();
   if (key === 'escape' && group !== null) {
-    const active = el('controls').querySelector('[aria-pressed="true"]');
-    const label = active?.getAttribute('aria-label') || active?.textContent;
-    group = null;
-    render();
-    const controls = [...el('controls').querySelectorAll('.choose-card, .hand-actions button')];
-    (controls.find(node => (node.getAttribute('aria-label') || node.textContent) === label) || el('duel-table')).focus();
+    cancelMove();
     event.preventDefault();
     return;
   }
@@ -911,6 +1097,8 @@ function render() {
       ? (leader === 0 ? 'Ich habe gewonnen' : 'Der Gegner hat gewonnen')
       : sideName(leader) + ' gewinnt')
     : 'Runde ' + s.round + ' von 3 · Am Zug: ' + seatName(s.p);
+  const left = 2-Math.floor(s.step/s.n);
+  el('action-budget').textContent = s.done ? '' : 'Noch '+left+(left===1?' Aktion':' Aktionen');
   el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => sideName(i) + ': ' + points).join(' / ');
   el('board').innerHTML = s.siteIds.map((id, i) => {
     const site = byId.get(id);
@@ -921,14 +1109,20 @@ function render() {
     return '<article tabindex="0" data-site="' + id + '" aria-label="' + name + '" class="' + (saga ? 'saga' : '') + '">' +
       '<div class="site-heading">' + (site.art ? '<img class="site-portrait" src="' + site.art + '" alt="' + site.artAlt + '">' : '') +
       '<div><div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
-      '<small>' + sideText + '</small><h3>' + name + '</h3></div></div><small>' + site.effect + '</small>' +
+      '<small>' + sideText + '</small><h3>' + name + '</h3></div></div><small class="site-rule">' + site.effect + '</small>' +
       (bettors.length ? '<p class="place-pledge">Ortswette · ' + bettors.join(' / ') + '</p>' : '') +
-      '<div class="card-field" aria-label="Ausgespielte Figuren"></div><b>Stimmen ' + votes(s, i).map((points, side) => sideName(side) + ': ' + points).join(' / ') + '</b></article>';
+      '<button class="site-info-button" type="button" aria-label="' + name + ' · Wertung und Regel">Ort-Info</button>' +
+      '<div class="card-field" aria-label="Ausgespielte Figuren"></div><div class="place-votes" aria-label="Stimmen"><small class="vote-label">Stimmen</small>' +
+      votes(s,i).map((points,team) => '<span class="team-vote">'+sideName(team)+': <b>'+points+'</b></span>').join('')+'</div></article>';
   }).join('');
   drawBoardCards();
+  for (const [place,article] of [...el('board').children].entries()) {
+    article.querySelector('.site-info-button').onclick = () => showPlaceInfo(place);
+  }
   el('history').innerHTML = s.log.map(entry => '<li>' + entry + '</li>').join('');
   drawHiddenHands();
   const panel = el('controls');
+  const previousScroll = panel.querySelector('.shelf')?.scrollLeft || 0;
   panel.replaceChildren();
   if (s.done) {
     drawTargets([]);
@@ -960,6 +1154,13 @@ function render() {
     entry.style.setProperty('--lift', Math.abs(offset) * 3 - 8 + 'px');
     const front = face(byId.get(card));
     front.querySelector('.picture').onclick = () => chooseGroup(card);
+    if (mobileBoard.matches) {
+      const info = front.querySelector('.inspect');
+      info.removeAttribute('aria-expanded');
+      info.removeAttribute('aria-controls');
+      info.setAttribute('aria-haspopup','dialog');
+      info.onclick = () => showHandInfo(byId.get(card));
+    }
     entry.append(front);
     shelf.append(entry);
     const count = s.hands[s.p].filter(id => id === card).length;
@@ -974,10 +1175,15 @@ function render() {
   for (const action of new Set(all.filter(move => Object.hasOwn(actionNames, move.c)).map(move => move.c))) {
     button(actions, actionNames[action], () => chooseGroup(action), group === action).dataset.choice = action;
   }
+  shelf.scrollLeft = previousScroll;
   drawTargets(all.filter(move => move.c === group));
 }
 showcase();for(const card of orderedCards)el('printCards').append(face(card));el('duel-table').addEventListener('keydown', handleTableKeys);
 el('mode').addEventListener('change', gameDeckOptions);
 initDeckEditor();
-el('new').onclick=newGame;newGame();
+el('new').onclick=() => {
+  if (mobileBoard.matches) el('match-setup').open = false;
+  newGame();
+};
+newGame();
 </script></html>
