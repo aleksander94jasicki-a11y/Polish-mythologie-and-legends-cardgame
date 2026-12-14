@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Podania</title>
+<link rel="stylesheet" href="/online/duel.css">
+<script defer src="/browser/karten.js"></script>
+<script defer src="/browser/karten-en.js"></script>
+<script defer src="/browser/sprache.js"></script>
+<script defer src="/online/duel.js"></script>
+</head>
+<body><main>
+<header><h1>Podania</h1><label><span id="language-label">Sprache</span><select id="language"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select></label></header>
+<h2 id="heading"></h2>
+<p id="connection" role="status"></p>
+<section id="lobby">
+<form id="lobby-form">
+<label><span id="deck-label"></span><select id="deck"><option value="krakow">Kraków i okolice</option><option value="warszawa">Warszawa i Urzecze</option></select></label>
+<button type="submit" id="enter"></button>
+</form>
+</section>
+<section id="invitation" hidden>
+<label><span id="invite-label"></span><input id="invite" readonly></label>
+<button type="button" id="copy"></button>
+</section>
+<section id="match" hidden>
+<h3 id="score"></h3>
+<p id="turn"></p>
+<section id="locations"></section>
+<section id="targets" hidden></section>
+<h3 id="hand-label"></h3>
+<section id="hand"></section>
+<section id="actions"></section>
+<details><summary id="log-label"></summary><ol id="log"></ol></details>
+</section>
+<dialog id="info"><form method="dialog"><button id="close-info"></button></form><h3 id="info-title"></h3><p id="info-effect"></p><p id="info-lore"></p></dialog>
+</main></body></html>
