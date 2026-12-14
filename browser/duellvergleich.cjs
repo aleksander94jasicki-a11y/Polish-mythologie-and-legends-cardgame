@@ -13,7 +13,7 @@ const seedCount = Number(countArg);
 const firstSeed = Number(firstArg);
 if (!Number.isSafeInteger(seedCount) || !Number.isSafeInteger(firstSeed) ||
     seedCount < 1 || firstSeed < 1 || firstSeed + seedCount > 0xffffffff) {
-  throw Error('Aufruf: node browser/duellvergleich.cjs basis|chronik|anlauf|drache|drache-kurz <Anzahl Seeds> <Erster Seed>');
+  throw Error('Aufruf: node browser/duellvergleich.cjs basis|chronik|anlauf|drache|drache-kurz|drache-plus <Anzahl Seeds> <Erster Seed>');
 }
 
 const program = `
@@ -29,7 +29,7 @@ function gameSeed(index) {
 function duel(deckA, deckB, index, firstDeck, swapSeats, stats) {
   const seed = gameSeed(index);
   const first = firstDeck ^ swapSeats;
-  const match = start(2, seed, first, 0, [deckA, deckB]);
+  const match = start(2, seed, first, 0, [deckA, deckB], experiment === 'drache-plus');
   if (swapSeats) {
     for (const key of ['hands', 'decks', 'starters', 'deckTitles']) match[key].reverse();
   }
@@ -41,6 +41,7 @@ function duel(deckA, deckB, index, firstDeck, swapSeats, stats) {
     const seat = match.p;
     const move = bot(match, randomByOrder[seat ^ first]);
     const watched = stats.actions;
+    watched.lairTurns += Object.values(match.locations).filter(place => place.fear).length;
     if (move.c === 'retell') watched.retell++;
     if (move.c === 'reposition') watched.travel++;
     if (move.c === 'czart-z-karczmy') {
@@ -71,6 +72,7 @@ function duel(deckA, deckB, index, firstDeck, swapSeats, stats) {
     const before = match.log.length;
     turn(match, move);
     const messages = match.log.slice(before);
+    watched.dragonRewards += messages.filter(line => line.includes(' · Drachenhort · +1 Karte')).length;
     watched.bonus += messages.filter(line => line.startsWith('Chronikbonus · ') || line.startsWith('Anlauf · ')).length;
     if (++turns > 12) throw Error('Duell überschreitet zwölf Aktionen.');
   }
@@ -87,7 +89,7 @@ function duel(deckA, deckB, index, firstDeck, swapSeats, stats) {
 
 function stats() {
   return {games:0, a:0, b:0, ties:0, firstWins:0, secondWins:0, mirrorFlips:0,
-    actions:{retell:0, travel:0, risk:0, riskSuccess:0, safe:0, pledge:0, empty:0, contested:0, bonus:0, dragonInHand:0, dragonNoMove:0, dragonNoFirstMove:0, dragon:0, sheep:0, calm:0}};
+    actions:{retell:0, travel:0, risk:0, riskSuccess:0, safe:0, pledge:0, empty:0, contested:0, bonus:0, dragonInHand:0, dragonNoMove:0, dragonNoFirstMove:0, dragon:0, sheep:0, calm:0, lairTurns:0, dragonRewards:0}};
 }
 
 function compare(count, offset) {
@@ -120,6 +122,7 @@ const dragonTrial = read('browser/duell-drachenversuch.js');
 const variants = {
   drache: dragonTrial,
   'drache-kurz': dragonTrial,
+  'drache-plus': '',
   basis: '',
   chronik: `
 const play = act;

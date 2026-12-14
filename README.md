@@ -6,6 +6,8 @@ In [Podania 0.6](browser/spielstand-v0.6.md) lassen sich eigene Decks lokal spei
 
 [Podania im Browser spielen](https://aleksander94jasicki-a11y.github.io/Polish-mythologie-and-legends-cardgame/). Offline den Projektordner mit `browser/` herunterladen und `index.html` öffnen. [Kartendaten und Bildsprache](browser/bildsprache.md). Solodu­ell gegen den Bot, lokales Spiel zu zweit oder dritt und 2v2 am selben Gerät. [Tests und Regelunterschiede](browser/tests.md). [Balancevergleich und Drachenprototyp](browser/duellvergleich.md).
 
+[Drachenhort im Botduell testen](https://aleksander94jasicki-a11y.github.io/Polish-mythologie-and-legends-cardgame/?drachenhort=1). In „Partie und Decks“ auch für zwei am selben Gerät anwählbar.
+
 Ein Kartenduell um drei Orte der polnischen Sagenwelt. Sobald jemand die Geschichte eines Ortes nachspielt, ändert sich dort die Regel für alle.
 
 ## Erste Partie am Tisch

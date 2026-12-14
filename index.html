@@ -253,6 +253,12 @@
 }
 @media screen {
   #deck-code { box-sizing:border-box; display:block; width:100%; max-width:46rem; margin:.3rem 0; font:inherit; }
+  .dragon-choice { display:block; margin:.5rem 0 .12rem; }
+  #dragon-choice-help { display:block; margin-bottom:.5rem; }
+  .dragon-test-status { display:flex; gap:.4rem .8rem; align-items:baseline; flex-wrap:wrap; padding:.35rem .55rem; margin:.3rem 0; border:1px solid #bf8747; border-radius:6px; font-size:.84rem; }
+  .dragon-test-status[hidden] { display:none; }
+  .dragon-test-status a { color:inherit; }
+  .dragon-badge { display:block; margin:.25rem 0; padding:.2rem .25rem; border-radius:4px; background:#6a321c; color:#fff0d5; font-size:.69rem; font-weight:bold; line-height:1.2; }
   .place-pledge { margin:.35rem 0; font-size:.83rem; font-weight:bold; }
 }
 @media screen {
@@ -335,6 +341,8 @@
 }
 </style><main><header><h1>Podania</h1><b>Das Sagenduell</b></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
 <div class="game-setup"><details id="match-setup" open><summary>Partie und Decks</summary><label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
+<label class="dragon-choice"><input id="dragon-opt-in" type="checkbox" aria-describedby="dragon-choice-help"> Drachenhort testen</label>
+<small id="dragon-choice-help">Testregel für Botduell und zwei am selben Gerät. Die Auswahl gilt ab der nächsten Partie.</small>
 <div id="deck-selects"><label><span>Mein Deck</span> <select id="deck-seat-0"></select></label>
 <label><span>Deck des Gegners</span> <select id="deck-seat-1"></select></label>
 <label hidden><span>Deck für Spieler 3</span> <select id="deck-seat-2"></select></label>
@@ -373,6 +381,7 @@
 <section id="duel-table" class="duel" aria-label="Spieltisch" aria-describedby="table-help" tabindex="0">
   <h2 id="status" aria-live="polite"></h2>
   <div class="round-strip"><div id="score"></div><span id="action-budget"></span></div>
+  <div id="dragon-test-status" class="dragon-test-status" hidden><strong>Testregel · Drachenhort</strong> <a href="index.html">Standardpartie öffnen</a></div>
   <p id="table-help" class="table-help"><kbd>W A S D</kbd> bewegen · <kbd>Leertaste</kbd> wählen und spielen · <kbd>Esc</kbd> abbrechen</p>
   <details class="game-glossary">
     <summary>Begriffe am Spieltisch</summary>
@@ -406,7 +415,7 @@ const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
 const locationAt = (s,l) => s.locations[s.siteIds[l]];
 const orderedCards = [...podaniaCards];
-const actionNames = {reposition: 'Reisen', retell: 'Sage erzählen', pass: 'Passen'};
+const actionNames = {reposition: 'Reisen', retell: 'Sage erzählen', 'drive-dragon': 'Drachen vertreiben', pass: 'Passen'};
 const cardName = id => byId.get(id)?.name ?? actionNames[id];
 const isFigure = id => byId.get(id)?.type === 'Figur';
 const waterGuide = id => id === 'switezianka' || id === 'syrenka-warszawska';
@@ -426,7 +435,7 @@ function drawSites(starters, rand, selected = podaniaStarter.decks.filter(deck =
   const pool = podaniaStarter.decks.flatMap(deck => deck.sites).filter(id => activeSites.has(id));
   return shuffle(pool, rand).slice(0, podaniaStarter.boardSize);
 }
-function start(n, seed, first = seed % n, firstDeck = 0, selected = null) {
+function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragonRule = false) {
   const rand = rng(seed), hands = [], decks = [], starters = [];
   const chosen = selected ?? Array.from({length:n}, (_,seat) => seatDeck(n, seat, firstDeck));
   for (let seat = 0; seat < n; seat++) {
@@ -440,7 +449,9 @@ function start(n, seed, first = seed % n, firstDeck = 0, selected = null) {
   // Keep the location draw independent of deck shuffles.
   const siteIds = drawSites(starters, rng(seed ^ 0x7f4a7c15), chosen);
   const locations = Object.fromEntries(siteIds.map(id => [id, {saga:false, locked:false, closed:false}]));
-  return {n,seed,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
+  const match = {n,seed,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
+  if (dragonRule && n === 2) match.dragonRewardUsed = Array(n).fill(false);
+  return match;
 }
 function side(s,p){return s.n===4?p%2:p}
 function figureVotes(s,l,unit) {
@@ -489,6 +500,41 @@ function tiedForLead(v, team) {
   return max > 0 && v[team] === max && v.filter(points => points === max).length > 1;
 }
 const canArrive = (s,l) => !locationAt(s,l).closed;
+
+function dragonMoves(s, actions) {
+  const sites = s.siteIds.map((_, l) => l);
+  const open = sites.filter(l => canArrive(s,l) && !locationAt(s,l).fear);
+  const legal = actions.filter(move => {
+    if (move.c === 'smok-wawelski') return false;
+    if (locationAt(s,move.destination)?.fear) return false;
+    if (!locationAt(s,move.l)?.fear) return true;
+    if (isFigure(move.c) || move.c === 'reposition') return false;
+    return !['zwierciadlo','nurt-wisly','wioslo-flisaka'].includes(move.c) ||
+      s.units[move.t].l === move.l;
+  });
+  if (s.step < s.n && s.hands[s.p].includes('smok-wawelski')) {
+    const empty = open.filter(l => s.units.every(unit => unit.l !== l));
+    for (const l of sites.filter(l => !locationAt(s,l).fear)) {
+      const present = s.units.filter(unit => unit.l === l);
+      if (!present.length) legal.push({c:'smok-wawelski', l, t:-1});
+      else if (!locationAt(s,l).locked && present.every(unit => !unit.anchored)) {
+        for (const destination of empty) legal.push({c:'smok-wawelski', l, t:-1, destination});
+      }
+    }
+  }
+  for (const l of sites.filter(l => locationAt(s,l).fear)) {
+    const {dragon} = locationAt(s,l).fear;
+    if (s.hands[s.p].includes('szewczyk-skuba')) {
+      for (const from of open) legal.push({c:'szewczyk-skuba', l:from, t:dragon, sheep:true});
+    }
+    for (const [witness, unit] of s.units.entries()) {
+      if (unit.p === s.p && !unit.mute && open.includes(unit.l)) {
+        legal.push({c:'drive-dragon', l, t:witness, destination:unit.l, calm:true});
+      }
+    }
+  }
+  return legal;
+}
 
 function moves(s) {
   if (s.done) return [];
@@ -559,7 +605,7 @@ function moves(s) {
     }
   }
   actions.push({c:'pass',l:-1,t:-1});
-  return actions;
+  return s.dragonRewardUsed ? dragonMoves(s, actions) : actions;
 }
 function draw(s,p,n){s.hands[p].push(...s.decks[p].splice(0,n))}
 function moveFigure(s, unit, destination) {
@@ -575,12 +621,21 @@ function addVote(unit, source, amount = 1) {
 function act(s, move) {
   const {c,l,t,destination} = move, p = s.p, target = s.units[t];
   const id = s.siteIds[l], here = locationAt(s,l);
+  if (s.dragonRewardUsed) {
+    if (c === 'smok-wawelski' && destination !== undefined) {
+      for (const unit of s.units.filter(unit => unit.l === l)) moveFigure(s,unit,destination);
+    }
+    if (move.sheep) moveFigure(s,target,l);
+    if (move.calm) moveFigure(s,s.units[here.fear.dragon],destination);
+  }
   if (byId.has(c)) s.hands[p].splice(s.hands[p].indexOf(c), 1);
   if (isFigure(c)) {
     const wasEmpty = !s.units.some(unit => unit.l === l);
     const figure = {c,l,p,hide:c === 'wladyslaw-lokietek',mute:false,mirror:false};
     const allies = s.units.filter(unit => unit.l === l && side(s,unit.p) === side(s,p));
     s.units.push(figure);
+    if (s.dragonRewardUsed && c === 'smok-wawelski') here.fear = {dragon:s.units.length - 1};
+    if (s.dragonRewardUsed && c === 'szewczyk-skuba') figure.anchored = true;
     if (move.pledge) {
       s.pledges[p] = id;
     }
@@ -620,7 +675,7 @@ function act(s, move) {
       }
     }
     if (waterGuide(c) && target) moveFigure(s,target,l);
-    if ((c === 'szewczyk-skuba' || c === 'smok-wawelski') && target) moveFigure(s,target,destination);
+    if ((c === 'szewczyk-skuba' || c === 'smok-wawelski') && target && !move.sheep) moveFigure(s,target,destination);
     if (c === 'zlota-kaczka' && wasEmpty) draw(s,p,1);
   } else if (c === 'zwierciadlo') {
     target.mute = false;
@@ -674,12 +729,24 @@ function act(s, move) {
     const heard = s.units.filter(unit => unit.l === cellar && !unit.mute);
     if (new Set(heard.map(unit => side(s,unit.p))).size >= 2) locationAt(s,cellar).saga = true;
   }
+  if (s.dragonRewardUsed) {
+    for (const [place, id] of s.siteIds.entries()) {
+      const fear = s.locations[id].fear;
+      if (fear && s.units[fear.dragon].l !== place) delete s.locations[id].fear;
+    }
+  }
+}
+
+function dragonReward(s, player) {
+  return s.round < 3 && s.dragonRewardUsed && !s.dragonRewardUsed[player] &&
+    Object.values(s.locations).some(place => place.fear && s.units[place.fear.dragon].p === player);
 }
 function label(s, move, seatName) {
   const {c,l,t,destination} = move, target = s.units[t];
   return cardName(c) + (l >= 0 ? ' · ' + siteName(s,l) : '') +
     (target ? ' · ' + cardName(target.c) + ' (' + seatName(target.p) + ')' : '') +
-    (destination !== undefined ? ' → ' + siteName(s,destination) : '') + (move.wager ? ' · Pakt gewählt' : '') + (move.pledge ? ' · Ortswette' : '');
+    (destination !== undefined ? ' → ' + siteName(s,destination) : '') + (move.wager ? ' · Pakt gewählt' : '') + (move.pledge ? ' · Ortswette' : '') +
+    (move.sheep ? ' · Schafattrappe' : '');
 }
 function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' + (i + 1)}) {
   s.log.push(names.seat(s.p) + ' · ' + label(s, m, names.seat));
@@ -696,17 +763,27 @@ function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' +
     return winner;
   });
   if (s.round===3) {s.done=true;return;}
+  const dragonRewards = s.dragonRewardUsed && s.hands.map((_,p) => dragonReward(s,p));
   s.first=(s.first+1)%s.n;
   s.p=s.first;
   s.round++;
   s.step=0;
   s.units=[];
-  for(const place of Object.values(s.locations)) {place.locked=false;place.closed=false;}
+  for(const place of Object.values(s.locations)) {
+    place.locked=false;
+    place.closed=false;
+    if (s.dragonRewardUsed) delete place.fear;
+  }
   for(let p=0;p<s.n;p++){
     const stake = s.pledges[p];
     const extra = stake === null ? 0 : winners[s.siteIds.indexOf(stake)]===side(s,p) ? 1 : -1;
     draw(s,p,2+extra);
     if (extra) s.log.push(names.seat(p)+' · Wette '+(extra===1?'gewonnen (+1 Karte)':'verloren (−1 Karte)'));
+    if (dragonRewards?.[p] && s.decks[p].length) {
+      draw(s,p,1);
+      s.dragonRewardUsed[p] = true;
+      s.log.push(names.seat(p)+' · Drachenhort · +1 Karte');
+    }
   }
   s.pledges.fill(null);
 }
@@ -728,6 +805,13 @@ function moveValue(s, move, team, topIndex = 0) {
     const pledged = votes(trial,trial.siteIds.indexOf(trial.pledges[s.p]));
     const margin = pledged[team] - Math.max(...pledged.filter((_,i) => i !== team));
     value += margin > 1 ? .55 : margin > 0 ? .12 : -.45;
+  }
+  if (trial.dragonRewardUsed) {
+    for (let p = 0; p < trial.n; p++) {
+      if (trial.decks[p].length > 2 && dragonReward(trial,p)) {
+        value += side(trial,p) === team ? .4 : -.4;
+      }
+    }
   }
   return value + trial.hands[s.p].length*.07 + trial.units.filter(u=>u.p===s.p&&!u.mute).length*.25;
 }
@@ -765,12 +849,24 @@ let detailId=0;
 function showcase(){const gallery=el('collection');for(const card of orderedCards)gallery.append(face(card));el('feature').append(face(byId.get('pan-twardowski')))}
 
 
+const dragonEffects = {
+  'smok-wawelski': 'Nur als erste eigene Aktion: Alle anderen Figuren am Ort fliehen zu einem leeren, offenen Ort deiner Wahl. Können sie nicht alle fliehen, kannst du Smok dort nicht ausspielen. Solange der Hort aktiv ist, darf dort niemand eine Figur ausspielen oder hinbewegen. Hält dein Drache den Hort bis zur Wertung in Runde 1 oder 2, ziehst du zu Beginn der Folgerunde 1 Karte mehr, einmal je Spieler und Partie.',
+  'szewczyk-skuba': 'Skuba ist gegen gegnerisches Versetzen gesichert. Lockt mit der Schafattrappe einen Drachen aus einem aktiven Hort zu sich an einen anderen offenen Ort. Ohne Schafattrappe kannst du wie üblich einen sichtbaren Basilisken vom eigenen Ausspielort vertreiben.'
+};
+function duelCard(card) {
+  const effect = game?.dragonRewardUsed && dragonEffects[card.id];
+  return effect ? {...card,effect,edition:'Testregel · Drachenhort'} : card;
+}
+
 let game, mode, rand, covered, group;
 
 function newGame() {
   mode = Number(el('mode').value);
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  game = start(Math.max(2, mode), seed, undefined, 0, chosenDecks(mode));
+  game = start(Math.max(2, mode), seed, undefined, 0, chosenDecks(mode), el('dragon-opt-in').checked);
+  for (const id of Object.keys(dragonEffects)) {
+    el('collection').querySelector('[data-card="' + id + '"]').replaceWith(face(duelCard(byId.get(id))));
+  }
   rand = rng(seed ^ 7291);
   covered = mode > 1;
   group = null;
@@ -838,7 +934,7 @@ function playMove(move) {
   group = null;
   covered = mode > 1;
   advance();
-  const next = el('controls').querySelector('.handoff, .replay, .choose-card, .hand-actions button');
+  const next = el('controls').querySelector('.handoff, .replay, .choose-card:not(:disabled), .hand-actions button');
   next?.focus({preventScroll: true});
 }
 
@@ -851,12 +947,17 @@ function chooseGroup(card, keepFocus = false) {
     [...el('controls').querySelectorAll('[data-choice]')].find(node => node.dataset.choice === card)?.focus();
   } else if (target) target.focus();
   else if (selection) selection.focus({preventScroll: true});
-  else el('controls').querySelector('.choose-card, .hand-actions button')?.focus({preventScroll: true});
+  else el('controls').querySelector('.choose-card:not(:disabled), .hand-actions button')?.focus({preventScroll: true});
 }
 
 function moveText(move) {
   const who = game.units[move.t];
   const target = who ? cardName(who.c) + ' (' + seatName(who.p) + ')' : '';
+  if (move.sheep) return 'Schafattrappe · Drachen hierher locken';
+  if (move.calm) return 'Drachen zu ' + target + ' nach ' + siteName(game,move.destination) + ' vertreiben';
+  if (game.dragonRewardUsed && move.c === 'smok-wawelski') {
+    return move.destination === undefined ? 'Drachenhort eröffnen' : 'Alle anderen nach ' + siteName(game,move.destination) + ' fliehen lassen';
+  }
   if (move.c === 'bazyliszek') return who ? 'Blick auf ' + target : 'Ohne Blick ausspielen';
   if (waterGuide(move.c)) return who ? target + ' herbeirufen' : 'Ohne Ruf ausspielen';
   if (move.c === 'szewczyk-skuba') return who ? target + ' nach ' + siteName(game,move.destination) + ' locken' : 'Ohne Köder ausspielen';
@@ -915,9 +1016,18 @@ function unitStates(unit) {
 function showPlaceInfo(place) {
   const site = byId.get(game.siteIds[place]);
   openTableDetails(site.name, body => {
-    const {saga,locked,closed} = locationAt(game,place);
+    const {saga,locked,closed,fear} = locationAt(game,place);
     const bettors = game.pledges.flatMap((id,player) => id === site.id ? [seatName(player)] : []);
     detailText(body,'p',[saga?'Sagenseite':'Alltagsseite',locked&&'Ausgang gesperrt',closed&&'Zuzug gesperrt',bettors.length&&'Ortswette '+bettors.join(' / ')].filter(Boolean).join(' · '));
+    if (fear) {
+      const owner = game.units[fear.dragon].p;
+      detailText(body,'h3','Drachenhort von ' + seatName(owner));
+      detailText(body,'p','Alle anderen Figuren bleiben draußen. Skuba kann den Drachen weglocken. Eine hörbare Figur an einem anderen offenen Ort kann ihn mit der Aktion „Drachen vertreiben“ zu sich locken.');
+      const reward = game.round === 3 ? 'In der Schlussrunde entfällt der Nachziehbonus.' :
+        game.dragonRewardUsed[owner] ? 'Der Nachziehbonus wurde in dieser Partie bereits genutzt.' :
+          'Hält der Drache den Hort bis zur Wertung, zieht sein Spieler zu Beginn der nächsten Runde eine Karte mehr, sofern nach dem regulären Nachziehen noch eine Karte im Stapel liegt.';
+      detailText(body,'p',reward);
+    }
     detailText(body,'h3','Stimmen am Ort');
     for (const [team,tally] of tallyPlace(game,place).entries()) {
       detailText(body,'p',sideName(team)+': '+tally.points+' Stimmen');
@@ -1031,7 +1141,7 @@ function drawBoardCards() {
 }
 
 function moveTableFocus(current, key) {
-  const hand = [...el('controls').querySelectorAll('.choose-card, .hand-actions button'),
+  const hand = [...el('controls').querySelectorAll('.choose-card:not(:disabled), .hand-actions button'),
     ...el('confirm-action').querySelectorAll('button')];
   const places = [...el('board').children];
   const legal = places.filter(place => place.classList.contains('has-target'));
@@ -1077,7 +1187,7 @@ function handleTableKeys(event) {
     event.preventDefault();
     return;
   }
-  if (key === ' ' && current.matches('.choose-card, .hand-actions button')) {
+  if (key === ' ' && current.matches('.choose-card:not(:disabled), .hand-actions button')) {
     event.preventDefault();
     if (!event.repeat) chooseGroup(current.dataset.choice, true);
     return;
@@ -1099,11 +1209,14 @@ function render() {
     : 'Runde ' + s.round + ' von 3 · Am Zug: ' + seatName(s.p);
   const left = 2-Math.floor(s.step/s.n);
   el('action-budget').textContent = s.done ? '' : 'Noch '+left+(left===1?' Aktion':' Aktionen');
+  el('dragon-test-status').hidden = !s.dragonRewardUsed;
   el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => sideName(i) + ': ' + points).join(' / ');
   el('board').innerHTML = s.siteIds.map((id, i) => {
     const site = byId.get(id);
     const name = site.name;
-    const {saga,locked,closed} = locationAt(s,i);
+    const {saga,locked,closed,fear} = locationAt(s,i);
+    const dragonBadge = fear ? '<small class="dragon-badge">Drachenhort · gesperrt' +
+      (dragonReward(s,s.units[fear.dragon].p) ? '<br>Halten: +1 Karte' : '') + '</small>' : '';
     const bettors = s.pledges.flatMap((place,player) => place === id ? [seatName(player)] : []);
     const sideText = (saga ? 'Sagenseite' : 'Alltagsseite') + (locked ? ' · Ausgang gesperrt' : '') + (closed ? ' · Zuzug gesperrt' : '');
     return '<article tabindex="0" data-site="' + id + '" aria-label="' + name + '" class="' + (saga ? 'saga' : '') + '">' +
@@ -1111,7 +1224,7 @@ function render() {
       '<div><div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
       '<small>' + sideText + '</small><h3>' + name + '</h3></div></div><small class="site-rule">' + site.effect + '</small>' +
       (bettors.length ? '<p class="place-pledge">Ortswette · ' + bettors.join(' / ') + '</p>' : '') +
-      '<button class="site-info-button" type="button" aria-label="' + name + ' · Wertung und Regel">Ort-Info</button>' +
+      dragonBadge + '<button class="site-info-button" type="button" aria-label="' + name + ' · Wertung und Regel">Ort-Info</button>' +
       '<div class="card-field" aria-label="Ausgespielte Figuren"></div><div class="place-votes" aria-label="Stimmen"><small class="vote-label">Stimmen</small>' +
       votes(s,i).map((points,team) => '<span class="team-vote">'+sideName(team)+': <b>'+points+'</b></span>').join('')+'</div></article>';
   }).join('');
@@ -1134,7 +1247,7 @@ function render() {
     button(panel, 'Gerät weitergeben · ' + seatName(s.p) + ': Hand zeigen', () => {
       covered = false;
       render();
-      panel.querySelector('.choose-card, .hand-actions button')?.focus({preventScroll: true});
+      panel.querySelector('.choose-card:not(:disabled), .hand-actions button')?.focus({preventScroll: true});
     }).className = 'handoff';
     return;
   }
@@ -1152,22 +1265,25 @@ function render() {
     entry.className = 'hand-card';
     entry.style.setProperty('--fan', offset * 4 + 'deg');
     entry.style.setProperty('--lift', Math.abs(offset) * 3 - 8 + 'px');
-    const front = face(byId.get(card));
-    front.querySelector('.picture').onclick = () => chooseGroup(card);
+    const view = duelCard(byId.get(card));
+    const tooLate = s.dragonRewardUsed && card === 'smok-wawelski' && s.step >= s.n;
+    const front = face(view);
+    if (!tooLate) front.querySelector('.picture').onclick = () => chooseGroup(card);
     if (mobileBoard.matches) {
       const info = front.querySelector('.inspect');
       info.removeAttribute('aria-expanded');
       info.removeAttribute('aria-controls');
       info.setAttribute('aria-haspopup','dialog');
-      info.onclick = () => showHandInfo(byId.get(card));
+      info.onclick = () => showHandInfo(view);
     }
     entry.append(front);
     shelf.append(entry);
     const count = s.hands[s.p].filter(id => id === card).length;
-    const select = button(entry, 'Auswählen' + (count > 1 ? ' ×' + count : ''), () => chooseGroup(card), group === card);
+    const select = button(entry, tooLate ? 'Nur erste Aktion' : 'Auswählen' + (count > 1 ? ' ×' + count : ''), () => chooseGroup(card), group === card);
+    select.disabled = Boolean(tooLate);
     select.className = 'choose-card';
     select.dataset.choice = card;
-    select.setAttribute('aria-label', cardName(card) + ' auswählen');
+    select.setAttribute('aria-label', cardName(card) + (tooLate ? ' · nur erste Aktion' : ' auswählen'));
   }
   const actions = document.createElement('div');
   actions.className = 'hand-actions';
@@ -1179,8 +1295,17 @@ function render() {
   drawTargets(all.filter(move => move.c === group));
 }
 showcase();for(const card of orderedCards)el('printCards').append(face(card));el('duel-table').addEventListener('keydown', handleTableKeys);
+function updateDragonChoice() {
+  el('dragon-opt-in').disabled = Number(el('mode').value) > 2;
+}
 el('mode').addEventListener('change', gameDeckOptions);
+el('mode').addEventListener('change', updateDragonChoice);
 initDeckEditor();
+if (new URLSearchParams(location.search).get('drachenhort') === '1') {
+  el('dragon-opt-in').checked = true;
+  el('deck-seat-0').value = 'stadttor';
+}
+updateDragonChoice();
 el('new').onclick=() => {
   if (mobileBoard.matches) el('match-setup').open = false;
   newGame();

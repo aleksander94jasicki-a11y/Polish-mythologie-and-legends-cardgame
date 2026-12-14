@@ -1,6 +1,6 @@
 # Duellvergleich und Drachenprototyp
 
-Getestete Spielfassung: [`acdb21b`](../index.html), Podania 0.6 mit Mobilbrett. Die Experimente laufen im Node-Testwerkzeug. Die Browserfassung verwendet die Live-Regeln.
+Getestete Spielfassung: [`acdb21b`](../index.html), Podania 0.6 mit Mobilbrett. Die Experimente laufen im Node-Testwerkzeug. Die Ergebnisse in den ersten Abschnitten stammen aus dem damaligen Vergleich. Die spätere anwählbare Testregel steht im letzten Abschnitt.
 
 ## Ergebnis
 
@@ -92,3 +92,38 @@ done
 Das JSON enthält Rohzahlen pro Paarung und Variante. Pro Seed werden Starthände, Nachziehreihenfolge und Orte fixiert. Jedes Deck eröffnet einmal. Beide Partien werden zusätzlich mit vertauschten Sitznummern wiederholt. Unterschiede beim Sitztausch brechen den Lauf ab. Die Seed-Blöcke wurden für alle Varianten identisch verwendet.
 
 Der bestehende Bot bewertet jeweils den unmittelbar folgenden Brettzustand mit einem kleinen reproduzierbaren Zufallsanteil. Für die Chronik berücksichtigt er auch den erwarteten Ruhmbonus der schon beanspruchten Orte. Die Studie deckt acht Decks ab, inklusive beider Starter und Mischdecks. Langfristige Planung, menschlicher Spielspaß und die Balance in Drei- oder Viererpartien sind damit nicht gemessen.
+
+## Anwählbarer Drachenhort mit Nachziehbonus
+
+Auf [Podania mit Drachenhort](https://aleksander94jasicki-a11y.github.io/Polish-mythologie-and-legends-cardgame/?drachenhort=1) beginnt ein Botduell mit der Testregel und dem Rezept **Torwache und Gegenstoß**. In **Partie und Decks** lässt sich die Regel für das Botduell oder zwei am selben Gerät umschalten. **Neue Partie** übernimmt die Auswahl. Der normale Einstieg, der Druckbogen sowie der Modus zu dritt und zu viert verwenden die Standardregeln.
+
+Die optionale Regel übernimmt den langen Drachenhort oben. Neu ist **einmal je Spieler und Partie eine zusätzliche Karte** zu Beginn der Folgerunde, wenn der eigene Drache einen aktiven Hort bis zur Wertung in Runde 1 oder 2 hält. Die Zusatzkarte kommt nach dem regulären Nachziehen und der Ortswette. Ist der Stapel dann leer, wird kein Bonus verbraucht. Die Stimme des Drachen, die Ortswertung und die zwei Aktionen je Runde verwenden ihre bisherigen Regeln.
+
+| Regel | Remis | Auftaktseite gewinnt | Drache ausgespielt | Aktionsfenster mit Hort | Schafattrappen | Allgemeine Konter | Bonuskarten |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Standard | 45,49 % | 26,57 % | 7.960 | 0 | 0 | 0 | 0 |
+| Ursprünglicher Hort | 44,75 % | 27,17 % | 3.716 | 8.330 | 270 | 104 | 0 |
+| Hort mit Nachziehbonus | 45,37 % | 26,61 % | 6.122 | 14.294 | 486 | 566 | 3.732 |
+
+**Aktionsfenster** zählt jeden aktiven Hort vor jeder Aktion. Ein Hort, der zwei Aktionen übersteht, zählt zweimal. Die Zähler enthalten die Sitzspiegel. Die zusätzliche Karte erhöhte die Drachen-Nutzung und machte den Hort häufiger angreifbar. Je nach Paarung verändert sich das Kräfteverhältnis. Die Bots gewinnen mit Torwache gegen Schutz häufiger als mit den Standardregeln. Gegen das Rezept Offene Ortswette bleibt Torwache im Nachteil.
+
+| Deck A / Deck B | Standard | Ursprünglicher Hort | Hort mit Nachziehbonus |
+|---|---:|---:|---:|
+| krakow / stadttor | 34 / 294 / 312 | 84 / 254 / 302 | 36 / 320 / 284 |
+| warszawa / stadttor | 56 / 318 / 266 | 110 / 302 / 228 | 38 / 398 / 204 |
+| mobil / stadttor | 280 / 88 / 272 | 312 / 76 / 252 | 174 / 156 / 310 |
+| schutz / stadttor | 110 / 174 / 356 | 160 / 160 / 320 | 74 / 300 / 266 |
+| pakt / stadttor | 204 / 140 / 296 | 206 / 140 / 294 | 84 / 256 / 300 |
+| stadttor / patt | 44 / 342 / 254 | 56 / 386 / 198 | 132 / 254 / 254 |
+| stadttor / wette | 64 / 366 / 210 | 70 / 320 / 250 | 134 / 212 / 294 |
+
+Je Zelle stehen Siege für A, Siege für B und Remis in dieser Reihenfolge. Pro Paarung liefen 640 Spiele und pro Regelvariante 23.040 Spiele. Die Parameter sind dieselben wie oben. Im Testmodus bewertet der Bot eine mögliche eigene Bonuskarte mit einem kleinen Zusatzwert und gewichtet gegnerische Bonuskarten entsprechend als Nachteil, solange jeweils noch genug Karten für das Nachziehen im Stapel sind. Die Zahlen beschreiben Entscheidungen dieses Bots.
+
+```sh
+for variant in basis drache drache-plus; do
+  node browser/duellvergleich.cjs "$variant" 80 1
+  node browser/duellvergleich.cjs "$variant" 80 50001
+done
+```
+
+Geprüft sind die bestehenden Regeltests und der einmalige Nachziehbonus inklusive vertreiben, leerem Stapel und Schlussrunde. Auf dem Spielbrett wurden Opt-in, Standard, Skubas Schafattrappe, der allgemeine Konter, die Erstaktionsgrenze, die geschützte Handübergabe und der sichtbare Nachziehstatus bei 390 und 1280 Pixeln geprüft. Ein Test auf einem physischen iPhone oder mit Safari steht aus.
