@@ -5,7 +5,7 @@ const languageKeyOnline = 'podania.language.v1';
 const sessionKey = 'podania.online.session.v1';
 const relayOrigin = location.origin === "https://aleksander94jasicki-a11y.github.io" ? "https://podania-private-duel-relay.aleksander94-jasicki.chatgpt.site" : '';
 const cardMap = new Map(podaniaCards.map(card=>[card.id,card]));
-const actionsText = {pass:'Passen',reposition:'Reisen',retell:'Sage erzählen','confirm-round':'Runde bestätigen'};
+const actionsText = {pass:'Passen',reposition:'Reisen',retell:'Sage erzählen','confirm-round':'Runde bestätigen','choose-fern':'Farnblüte wählen','cellar-boon':'Schatzentscheidung'};
 const opaque = /^[A-Za-z0-9_-]{32}$/;
 const saved = key => {
   try {return localStorage.getItem(key);} catch {return null;}
@@ -59,6 +59,7 @@ function control(parent,text,fn) {
 function showCard(id) {
   const card = cardMap.get(id);
   let [effect,lore] = lang === 'en' ? englishCards[id] : [card.effect,card.lore];
+  if (view?.rulesVersion>=4 && card.nextEffect) effect=tx(card.nextEffect,englishNewEffects[id]);
   if (id === 'szewczyk-skuba' && (view?.rulesVersion ?? 1) < 2) {
     effect = tx("In diesem Raum kann Skuba beim Ausspielen nur einen sichtbaren, ungesicherten gegnerischen Basilisken von seinem Ort weglocken. Der Ausgang und der Zuzug am Ziel müssen frei sein.", "In this room, Skuba can only lure a visible, unanchored enemy Basilisk away from his location when played. The exit and the destination’s entry must be open.");
   }
@@ -89,7 +90,7 @@ function repaint() {
   $('language').value = lang;
   $('language-label').textContent = tx('Sprache','Language')+' ';
   $('heading').textContent = tx('Privates 1v1','Private duel');
-  $('deck-label').textContent = tx('Dein Starterdeck','Your starter deck')+' ';
+  $('deck-label').textContent = tx('Dein Deck','Your deck')+' ';
   $('enter').textContent = invitation ? tx('Einladung annehmen','Join invitation') : tx('Raum erstellen','Create room');
   $('enter').disabled = busy;
   $('close-info').textContent = tx('Schließen','Close');
@@ -119,6 +120,7 @@ function repaint() {
   if (!view || view.waiting) return;
   $('action-hint').textContent = view.finished ? '' : view.pendingRound ? (view.active === view.player ? tx('Bestätige die Wertung.','Confirm the round results.') : tx('Warte auf die Rundenbestätigung.','Waiting for round confirmation.')) : view.active !== view.player ? tx('Warte auf den gegnerischen Zug.','Waiting for your opponent.') :
     choice ? tx('Wähle einen markierten Ort oder eine Option.','Choose a highlighted location or an option.') : tx('Wähle eine Karte oder Aktion.','Choose a card or action.');
+  if (view.suppressed) $('action-hint').textContent += ' · ' + tx('Karteneffekte und Sagenseiten ruhen','Card and legend effects suspended');
   $('score').textContent = tx('Ruhm','Renown') + ' · ' + view.scores.map((points,seat)=>us(seat)+' '+points).join(' · ');
   $('turn').textContent = view.finished ?
     (view.winner < 0 ? tx('Partieende · geteilter Sieg','Match over · draw') :
@@ -185,12 +187,21 @@ function repaint() {
       card.append(img);
     }
     place(card,'strong',nameOf(id));
+    if (view.handMarks?.[id]>0) place(card,'small',tx('Schatzkarte','Treasure card')+' · '+view.handMarks[id]);
     control(card,tx('Info','Info'),()=>showCard(id));
     const select=control(card,tx('Auswählen','Select'),()=>selectAction(id));
     select.setAttribute('aria-pressed',String(choice===id));
     select.disabled=busy || !view.actions.some(action=>action.card===id);
   }
   $('actions').replaceChildren();
+  if (view.pendingFlower) {
+    if (view.active===view.player) {
+      $('action-hint').textContent=tx('Wähle eine der obersten Karten. Die übrigen kommen unter deinen Stapel.','Keep one of the top cards. The others go to the bottom of your deck.');
+      for(const action of view.actions) control($('actions'),publicText(action.text),()=>play(action.index)).disabled=busy;
+    }
+    clearTargets();
+    return;
+  }
   if (view.pendingRound) {
     const confirmation=view.actions.find(action=>action.card==='confirm-round');
     if (confirmation) control($('actions'),view.round===3 ? tx('Partie abschließen','Finish match') : tx('Nächste Runde bestätigen','Confirm next round'),()=>play(confirmation.index)).disabled=busy;
@@ -292,7 +303,7 @@ $('lobby-form').onsubmit=async event=>{
   repaint();
   try {
     const deck=$('deck').value;
-    const reply=invitation ? await api('/'+invitation.id+'/join',{deck,invite:invitation.invite}) : await api('',{deck,rulesVersion:3});
+    const reply=invitation ? await api('/'+invitation.id+'/join',{deck,invite:invitation.invite}) : await api('',{deck,rulesVersion:4});
     session={id:reply.id,session:reply.session,invite:reply.invite};
     try {sessionStorage.setItem(sessionKey,JSON.stringify(session));} catch {}
     accept(reply.state);

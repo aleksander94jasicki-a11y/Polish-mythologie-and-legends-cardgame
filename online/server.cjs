@@ -9,8 +9,8 @@ const {runInNewContext} = require('node:vm');
 const root = join(__dirname,'..');
 const read = name => readFileSync(join(root,name),'utf8');
 const engine = read('index.html').split('<script>')[1].split('const el=id=>')[0];
-const data = ['browser/karten.js','browser/starter-v0.4.js'].map(read).join('\n');
-const rules = runInNewContext(data + engine + '\n({start, moves, turn, lead, label, votes, locationAt, figureVotes, decks:podaniaStarter.decks, cards:podaniaCards, matchRulesVersion})');
+const data = ['browser/karten.js','browser/starter-v0.4.js','browser/rezepte-v0.6.js'].map(read).join('\n');
+const rules = runInNewContext(data + engine + '\n({start, moves, turn, lead, label, votes, locationAt, figureVotes, isSilenced, decks:[...podaniaStarter.decks,...podaniaNewRecipes.filter(deck=>deck.requiredRules)], cards:podaniaCards, matchRulesVersion})');
 const deckById = new Map(rules.decks.map(deck => [deck.id,deck]));
 const token = () => randomBytes(24).toString('base64url');
 const digest = value => createHash('sha256').update(value).digest();
@@ -20,7 +20,7 @@ const roomTTL = 6 * 60 * 60 * 1000;
 const names = {seat:p=>'Spieler '+(p+1),side:p=>'Spieler '+(p+1)};
 const mime = {'html':'text/html; charset=utf-8','js':'application/javascript; charset=utf-8','css':'text/css; charset=utf-8','webp':'image/webp'};
 const files = new Set(['online/index.html','online/duel.js','online/duel.css','browser/karten.js',
-  'browser/karten-en.js','browser/sprache.js', ...rules.cards.map(card=>card.art).filter(Boolean)]);
+  'browser/karten-en.js','browser/sprache.js', ...rules.cards.flatMap(card=>[card.art,card.sagaArt]).filter(Boolean)]);
 
 function status(res, code, message) {
   return json(res,code,{error:message});
@@ -58,20 +58,20 @@ function publicState(room, player) {
   if (!s) return {...lobby,waiting:true};
   return {...lobby,waiting:false, round:s.round, active:s.p, finished:s.done,
     scores:s.score, winner:s.done ? rules.lead(s.score) : null,
-    pendingRound:Boolean(s.pendingRound),
-    hand:s.hands[player], opponentHandSize:s.hands[1-player].length,
+    pendingRound:Boolean(s.pendingRound),suppressed:Boolean(s.suppressed),pendingFlower:Boolean(s.pendingFlower),
+    hand:s.hands[player], handMarks:s.marked?.[player] ?? {}, opponentHandSize:s.hands[1-player].length,
     locations:s.siteIds.map((id,l) => {
       const where = rules.locationAt(s,l);
       return {id, legend:where.saga, exitBlocked:where.locked, entryBlocked:where.closed,
         votes:rules.votes(s,l),
         figures:s.units.filter(unit=>unit.l===l).map(unit=>({
-          id:unit.c,owner:unit.p,hidden:unit.hide,silenced:unit.mute,
+          id:unit.c,owner:unit.p,hidden:unit.hide,silenced:rules.isSilenced(s,unit),
           mirrored:unit.mirror,anchored:Boolean(unit.anchored),ward:Boolean(unit.ward),
           votes:rules.figureVotes(s,l,unit).points
         }))};
     }),
     actions:!s.done && s.p===player ? rules.moves(s).map((move,index)=>({
-      index, card:move.c, location:s.siteIds[move.l] || null, text:rules.label(s,move,names.seat)
+      index, card:move.c, location:s.siteIds[move.l] || null, text:rules.label(s,move,names.seat,true)
     })) : [],
     history:s.log
   };
@@ -88,7 +88,8 @@ function createDuelServer() {
       const pathname = new URL(req.url,'http://localhost').pathname;
       if (pathname === '/api/rooms' && req.method === 'POST') {
         const body = await bodyOf(req);
-        if (!deckById.has(body.deck)) return status(res,400,'invalid_deck');
+        const rulesVersion = Number.isInteger(body.rulesVersion) && body.rulesVersion >= 2 && body.rulesVersion <= rules.matchRulesVersion ? body.rulesVersion : 1;
+        if (!deckById.has(body.deck) || (deckById.get(body.deck).requiredRules ?? 1)>rulesVersion) return status(res,400,'invalid_deck');
         const now = Date.now();
         for (const [id,room] of rooms) if (room.expires <= now) rooms.delete(id);
         for (const [ip,window] of lastCreate) if (window.until <= now) lastCreate.delete(ip);
@@ -98,7 +99,6 @@ function createDuelServer() {
         window.count++;
         lastCreate.set(ip,window);
         const id = token(), invite = token(), session = token();
-        const rulesVersion = Number.isInteger(body.rulesVersion) && body.rulesVersion >= 2 && body.rulesVersion <= rules.matchRulesVersion ? body.rulesVersion : 1;
         const room = {seq:0,rulesVersion,expires:now+roomTTL,invite:digest(invite),sessions:[digest(session)],decks:[body.deck],match:null};
         rooms.set(id,room);
         return json(res,201,{id,invite,session,state:publicState(room,0)});
@@ -111,7 +111,7 @@ function createDuelServer() {
         if (operation === 'join' && req.method === 'POST') {
           const body = await bodyOf(req);
           if (!matches(body.invite,room.invite)) return status(res,404,'room_unavailable');
-          if (!deckById.has(body.deck)) return status(res,400,'invalid_deck');
+          if (!deckById.has(body.deck) || (deckById.get(body.deck).requiredRules ?? 1)>room.rulesVersion) return status(res,400,'invalid_deck');
           const session = token();
           room.invite = null;
           room.sessions.push(digest(session));

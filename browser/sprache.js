@@ -1,4 +1,28 @@
 const englishText = {
+  "Mond und Drachenfeuer":"Moon and Dragonfire",
+  "Luteks Weg":"Lutek’s Road",
+  "Kartenbuch": "Card book",
+  "Lied": "Song",
+  "Lied spielen": "Play the song",
+  "Schatzentscheidung": "Treasure choice",
+  "Zwei Schatzkarten nehmen": "Take two treasure cards",
+  "Mit allen teilen": "Share with everyone",
+  "Ohne Teilen ausspielen": "Play without sharing",
+  "Farnblüte wählen": "Choose a fern flower card",
+  "Wähle eine der obersten Karten. Die übrigen kommen unter deinen Stapel.": "Keep one of the top cards. The others go to the bottom of your deck.",
+  "Schatzkarte": "Treasure card",
+  "Archiv": "Archive",
+  "in alten Decks spielbar": "playable in legacy decks",
+  "Mitternachtspakt": "Midnight Pact",
+  "Freier Ausgang und freier Zuzug": "Open exit and open entry",
+  "„Freier Ausgang“ prüft, ob eine Figur ihren bisherigen Ort verlassen darf. Das Ziel muss getrennt davon Zuzug erlauben. Nur ein ausdrücklich genannter Karteneffekt darf eine dieser Bedingungen umgehen.": "An open exit lets the figure leave its current location. The destination must separately allow entry. Only a card that explicitly says so can bypass either condition.",
+  "Drachen hier ausspielen":"Play the dragon here",
+  "Figuren fliehen":"Figures flee",
+  "Neue Figuren führen zuerst ihren Eintrittseffekt aus. Danach fliehen sichtbare Figuren vor einem hörbaren Drachen. Skuba kann ihn mit der Schafattrappe weglocken.":"New figures resolve their entry effect first. Visible figures then flee from an audible dragon. Skuba can lure it away with his decoy sheep.",
+  "Bis zur Wertung ruhen Karten- und Sageneffekte an allen Orten":"Card and legend effects at every location are suspended through scoring",
+  "Karteneffekte und Sagenseiten ruhen":"Card and legend effects suspended",
+  "Effekte ruhen":"Effects suspended",
+  "Vom Weichselnebel verstummt":"Silenced by the Vistula mist",
   "Runde bestätigen": "Confirm round",
   "Wertung abgeschlossen": "Round scored",
   "Nächste Runde bestätigen": "Confirm next round",
@@ -252,23 +276,23 @@ const englishGuides = {
   ],
   "schutz": [
     "Hide a figure with Sawa of the Vistula. Queen Jadwiga restores a silenced figure’s voice.",
-    "The Krzywe Koło Watchman reveals hidden figures at his location. Opponents can score at other locations."
+    "Basilisk gazes miss hidden figures. Opponents can score somewhere else."
   ],
   "druck": [
     "Play Lajkonik the Hobbyhorse where your side has no other figure and start him with two votes.",
     "Spreading your figures makes a contested location harder to reinforce."
   ],
   "stoerung": [
-    "Use the Basilisk to silence a visible figure or the Trumpeter of St Mary’s to block departures.",
+    "Use the Basilisk to silence a visible figure or the Trumpeter to suppress new effects.",
     "A mirror reflects the gaze. Hidden figures cannot be targeted."
   ],
   "wette": [
-    "Combine a pact and location pressure. The apprentice can stake a location in round 1 or 2.",
-    "A tie or loss leaves you with one fewer card next round."
+    "Combine the Inn Devil’s pact and Twardowski on the Moon’s targeted silence.",
+    "Both effects lose pressure against hidden figures or while the trumpeter suppresses card effects."
   ],
   "patt": [
     "Draw with the Market Square Peddler when tied for the lead and threaten to move to another location.",
-    "If you remain behind after playing him, the Peddler draws no card."
+    "Sharing gives opponents a card too; blocked exits can strand your ally."
   ],
   "stadttor": [
     "Combine protection with targeted displacement. The Wawel Dragon can drive a visible opponent to an empty location.",
@@ -293,6 +317,8 @@ function englishSeat(label) {
 }
 
 const languagePatterns = [
+  [/^(.+) behalten$/, 'Keep $1'], [/^An (.+) ausrüsten$/, 'Equip $1'],
+  [/^(.+) verstummen lassen$/, 'Silence $1'], [/^Weiter nach (.+)$/, 'Then travel to $1'],
   [/^(\d+) Motive$/, (_m,n) => n + (+n===1 ? ' card' : ' cards')],
   [/^Runde (\d+) von (\d+)$/, 'Round $1 of $2'], [/^Runde (\d+)$/, 'Round $1'],
   [/^Am Zug: (.+)$/, (_m,seat) => seat === 'Ich' ? 'Your turn' : seat === 'Gegner' ? 'Opponent’s turn' : 'Turn: ' + englishSeat(seat)], [/^Noch (\d+) Aktion(?:en)?$/, (_m,n) => n + (+n===1 ? ' action left' : ' actions left')],
@@ -332,7 +358,7 @@ const languagePatterns = [
 ];
 
 const englishGameNames = new Map(podaniaCards.map(card => [card.name,englishCardNames[card.id]]));
-for (const title of ['Kraków i okolice','Warszawa i Urzecze']) englishGameNames.set(title,englishText[title]);
+for (const title of ['Kraków i okolice','Warszawa i Urzecze','Legendy Polski']) englishGameNames.set(title,englishText[title]);
 const gameNamesPattern = new RegExp('(?<![\\p{L}\\p{N}])(?:' +
   [...englishGameNames.keys()].sort((a,b)=>b.length-a.length)
     .map(name=>name.replace(/[.*+?^\${}()|[\]\\]/g,'\\function englishPart(text)')).join('|') +
@@ -352,7 +378,7 @@ function englishPart(text) {
 
 const englishDeckTitles = Object.fromEntries([
   'Riskanter Pakt','Bewegliche Front','Versteck und Schutz','Ortsdruck','Gezielte Störung',
-  'Offene Ortswette','Gleichstand und Aufbruch','Torwache und Gegenstoß'
+  'Offene Ortswette','Mond und Drachenfeuer','Luteks Weg','Mitternachtspakt','Gleichstand und Aufbruch','Torwache und Gegenstoß'
 ].map(title=>[title,englishText[title]]));
 
 function translateGameText(value) {
@@ -384,6 +410,8 @@ function initLanguage() {
     const [effect,lore] = englishCards[card.id];
     englishText[card.effect] = effect;
     englishText[card.lore] = lore;
+    if (card.nextEffect) englishText[card.nextEffect] = englishNewEffects[card.id];
+    if (card.id==='smok-wawelski' && card.nextEffect) englishText[card.nextEffect+' Nur als erste Aktion. Hält der Drache den Hort bis zur Wertung in Runde 1 oder 2, ziehst du zu Beginn der Folgerunde eine Karte mehr, einmal pro Partie.']=englishNewEffects[card.id]+' First action only. If the dragon holds the lair through scoring in round 1 or 2, draw one extra card next round, once per match.';
     if (card.artAlt) englishText[card.artAlt] = englishCardArt[card.id];
     if (card.sagaAlt) englishText[card.sagaAlt] = englishSagaArt[card.id];
   }

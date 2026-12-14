@@ -43,3 +43,34 @@ Skuba kann beim Ausspielen eine sichtbare, ungesicherte gegnerische Figur von se
 Neue Partien geben jedem Sitz drei Aktionen pro Runde. Wer passt, verbraucht eine Aktion. Zu Beginn der Folgerunde zieht jeder Sitz bis zu drei Karten aus dem vorhandenen Stapel, plus oder minus die bisherigen Karteneffekte. Startdecks und Deckcodes behalten ihre Größe. Die Wertung erfolgt nach der letzten Aktion. Brett und Ergebnis bleiben bis zur Bestätigung sichtbar. Im Botduell bestätigt die menschliche Person. Im Online-Duell bestätigt der letzte aktive Sitz. Laufende ältere Räume behalten ihre zwei Aktionen und ihren bisherigen Rundenübergang.
 
 Das Kartenbuch bietet Typ-, Sammlungs- und Merkmalsfilter. Beispiel für eine Verwandlung: Die Goldene Ente zählt als Sagenwesen gemäß der gezeigten Gestalt. Lajkonik zählt als Mensch, weil der Brauch eine verkleidete Person zeigt. Twardowski bleibt als Sagengestalt ein Mensch.
+
+## Regelversion 4 im Teststand
+
+- Hejnalista setzt neue Karteneffekte und die Wirkung der Sagenseiten an allen Orten bis einschließlich Wertung aus. Ausgeführte Aktionen und bereits gesetzte Zustände bleiben stehen. Figuren können sich mit regulären Aktionen weiter bewegen.
+- Der Handspiegel erlaubt optional Reise auf einen benachbarten Platz mit freiem Ausgang und Zuzug. Er löst Blick-Verstummen. Wird die sichtbare, hörbare Quelle noch von der Gegenseite kontrolliert, verstummt sie. Der Nebel am Weichselufer wirkt nur am Ort. Der Turm behält bei Aktivierung die zuletzt angekommene Figur.
+- Beim Drachen greift der Eintrittseffekt des Neuankömmlings vor der Flucht. Schon versteckte Neuankömmlinge bleiben. Bei einer aktiven Räumung können auch eigene und verborgene Figuren fliehen. Die Zufallswahl ist durch den Partie-Seed reproduzierbar. Bei gesperrtem Ausgang oder ohne freies Ziel kehrt die Figur zur Hand ihres Besitzers zurück. Erzwungene Bewegung löst keine Endlosschleife aus.
+- Der Schatz in den Ostrogski-Gewölben ist eine Aktion je Sitz und Partie. Markierte Schatzkarten werden vorrangig ausgegeben, wenn dieselbe Karten-ID unmarkiert ebenfalls auf der Hand liegt. Beim Rundenabschluss verfallen ungespielte markierte Exemplare. Die unmarkierte Alternative lässt jeden Sitz eine Karte ziehen.
+- Die Farnblüte reserviert genau eine Aktion. Erst nach dem bindenden Ausspielen erhält der aktive Sitz die private Auswahl. Anschließend wird dieselbe Aktion abgeschlossen. Skuba, Twardowski und Lutek sind Menschen. Die Goldene Ente gilt in der gezeigten Gestalt als Sagenwesen. Lutek teilt im Mehrspielermodus mit allen Sitzen.
+- Kramarz z Rynku, Strażnik z Krzywego Koła und Uczeń Twardowskiego stehen im Kartenarchiv. Alte Deckcodes, gespeicherte Decks und Karten-IDs bleiben gültig. Rezepte verwenden aktive Alternativen. Kraków und Warszawa behalten ihre Starter.
+- Zwei optionale Rezepte enthalten die vier neuen Motive. Twardowski na Księżycu hat einen typografischen Platzhalter. Die drei anderen neuen Motive nutzen die freigegebenen Illustrationen. Das Lied nutzt die Fassung mit dem entschlossenen Reiter.
+
+### Quellen für die Textfassungen
+
+- Lutek und die verwandelte Prinzessin. [Muzeum Warszawy](https://muzeumwarszawy.pl/wp-content/uploads/2020/04/Zlota-Kaczka-legenda.pdf)
+- Warschauer Basiliskenüberlieferung. [Muzeum Warszawy](https://muzeumwarszawy.pl/edukacja-online/legendy/)
+- Twardowski auf dem Mond und der Pakt im Gasthaus. [Hejże Kraków](https://www.hejze.krakow.pl/historia.html?id=twardowski), [Mickiewicz bei Wolne Lektury](https://wolnelektury.pl/katalog/lektura/ballady-i-romanse-pani-twardowska/)
+- Die Farnblüte als Johannisnachtmärchen. [Kraszewski bei Wolne Lektury](https://wolnelektury.pl/katalog/lektura/kwiat-paproci.html)
+- Die Krakauer Turmüberlieferung und das Netz von Ojców. [Stadt Kraków](https://www.krakow.pl/instcbi/72182/inst/16423/1803/Hejnal.html), [Visit Małopolska](https://visitmalopolska.pl/pl/obiekt/-/poi/jaskinia-lokietka-ojcowski-park-narodowy-)
+- Das polnisch-ukrainische Lied. [Balandina und Bolotnikova](https://czasopisma.uwm.edu.pl/index.php/pw/article/view/5983)
+
+### Bot-Vergleich
+
+Reproduzierbar mit `node browser/sagen.test.cjs --compare`. Pro Paarung wurden 24 Seeds mit beiden Startreihenfolgen und gespiegelten Sitzplätzen gespielt, insgesamt 96 Partien. Die Reihenfolge lautet Siege Deck 1, Siege Deck 2, Remis.
+
+| Paarung | Erster Entwurf | Überarbeitete Testdecks |
+| --- | --- | --- |
+| Mond und Drachenfeuer gegen Luteks Weg | 87 / 0 / 9 | 36 / 29 / 31 |
+| Mond und Drachenfeuer gegen Starter Warszawa | 70 / 7 / 19 | 39 / 18 / 39 |
+| Luteks Weg gegen Starter Kraków | 4 / 69 / 23 | 29 / 35 / 32 |
+
+In einem getrennten Vergleich von Schutz gegen Aufbruch stiegen die Rękawka-Ausspiele von 67 auf 70. Das Floßruder wurde 18 statt 19 Mal gespielt. Beide Varianten hatten 34 Remis. Die Zahlen beschreiben die Entscheidungen dieser Bots; Spielspaß und die Stärke am menschlichen Tisch sind offene Testfragen.

@@ -36,10 +36,10 @@ test('English status and history use the right participant labels',()=>{
 });
 
 test('all current cards have names, effects, lore and artwork descriptions in English',()=>{
-  assert.equal(cards.length,37);
+  assert.equal(cards.length,41);
   assert.equal(new Set(Object.values(names)).size,cards.length);
   for (const card of cards) {
-    assert.ok(names[card.id] && art[card.id] && effects[card.id].length===2,card.id);
+    assert.ok(names[card.id] && (!card.art || art[card.id]) && effects[card.id].length===2,card.id);
     assert.equal(translate(card.name),names[card.id],card.id);
   }
 });

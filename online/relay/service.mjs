@@ -1,4 +1,4 @@
-const rules={start,moves,turn,lead,label,votes,locationAt,figureVotes,cards:podaniaCards,decks:podaniaStarter.decks,matchRulesVersion};
+const rules={start,moves,turn,lead,label,votes,locationAt,figureVotes,isSilenced,cards:podaniaCards,decks:[...podaniaStarter.decks,...podaniaNewRecipes.filter(deck=>deck.requiredRules)],matchRulesVersion};
 const deckById = new Map(rules.decks.map(deck=>[deck.id,deck]));
 const allowedOrigin = 'https://aleksander94jasicki-a11y.github.io';
 const opaque = /^[A-Za-z0-9_-]{32}$/;
@@ -69,7 +69,8 @@ async function service(request,env) {
     if (path==='/api/rooms' && request.method==='POST') {
       if (origin!==allowedOrigin) return error(403,'invalid_origin');
       const data=await bodyOf(request);
-      if (!deckById.has(data.deck)) return error(400,'invalid_deck');
+      const rulesVersion= Number.isInteger(data.rulesVersion) && data.rulesVersion >= 2 && data.rulesVersion <= rules.matchRulesVersion ? data.rulesVersion : 1;
+      if (!deckById.has(data.deck) || (deckById.get(data.deck).requiredRules ?? 1)>rulesVersion) return error(400,'invalid_deck');
       const now=Date.now(),bucket=Math.floor(now/60000);
       const ip=await digest(request.headers.get('CF-Connecting-IP') || 'unknown');
       const rate=await DB.prepare('INSERT INTO room_rate (source,bucket,uses) VALUES (?,?,1) ON CONFLICT(source,bucket) DO UPDATE SET uses=uses+1 WHERE uses<8')
@@ -78,7 +79,6 @@ async function service(request,env) {
       await DB.batch([DB.prepare('DELETE FROM room_rate WHERE bucket<?').bind(bucket-1),
         DB.prepare('DELETE FROM rooms WHERE expires<=?').bind(now)]);
       const id=token(),invite=token(),session=token();
-      const rulesVersion=Number.isInteger(data.rulesVersion) && data.rulesVersion >= 2 && data.rulesVersion <= rules.matchRulesVersion ? data.rulesVersion : 1;
       const room={seq:0,rulesVersion,decks:[data.deck],invite:await digest(invite),sessions:[await digest(session)],match:null};
       const written=await DB.prepare('INSERT INTO rooms (id,seq,expires,record) SELECT ?,0,?,? WHERE (SELECT COUNT(*) FROM rooms)<256')
         .bind(id,now+ttl,JSON.stringify(room)).run();
@@ -102,7 +102,7 @@ async function service(request,env) {
     if (operation==='join' && request.method==='POST') {
       const data=await bodyOf(request);
       if (!await matches(data.invite,room.invite)) return error(404,'room_unavailable');
-      if (!deckById.has(data.deck)) return error(400,'invalid_deck');
+      if (!deckById.has(data.deck) || (deckById.get(data.deck).requiredRules ?? 1)>(room.rulesVersion ?? 1)) return error(400,'invalid_deck');
       const session=token();
       room.invite=null;
       room.sessions.push(await digest(session));

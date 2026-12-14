@@ -12,9 +12,9 @@ const podaniaRecipes = [
       "wawrzus": 1,
       "zlota-kaczka": 1,
       "pan-twardowski": 2,
-      "straznik-krzywego-kola": 2,
       "rekawka": 1,
-      "grosz-zlotej-kaczki": 1
+      "grosz-zlotej-kaczki": 1,
+      "szewczyk-lutek": 2
     }
   },
   {
@@ -62,11 +62,11 @@ const podaniaRecipes = [
     ],
     "cards": {
       "bazyliszek": 2,
-      "straznik-krzywego-kola": 2,
       "hejnalista": 2,
       "wars": 2,
       "zwierciadlo": 1,
-      "dzwon-zygmunt": 1
+      "dzwon-zygmunt": 1,
+      "twardowski-na-ksiezycu": 2
     }
   },
   {

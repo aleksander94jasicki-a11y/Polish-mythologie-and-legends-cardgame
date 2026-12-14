@@ -1,4 +1,8 @@
 const englishCards = {
+  "hej-sokoly": ["Every human already on the board gains +1 vote through scoring, including enemy figures. The song does not stack. Silenced figures still count as zero.","The Polish-Ukrainian farewell song is known in several versions. The rider depicts its theme of departure."],
+  "kwiat-paproci": ["Equip one of your figures that has travelled this round. Privately look at up to three top cards, keep one and put the rest on the bottom. The figure gains +1 vote while audible and the only figure on its side at the location.","In Kraszewski’s tale, the fern blooms on St John’s Eve. Jacuś gains riches he is forbidden to share."],
+  "szewczyk-lutek": ["When played, you may share. Everyone draws one card. Then one of your figures here may travel to an adjacent location if exit and entry are open.","The Warsaw cobbler’s apprentice receives a hundred ducats from the Golden Duck. He helps a poor man and loses the riches he hoped for."],
+  "twardowski-na-ksiezycu": ["When played, you may silence one visible, audible enemy figure here through scoring. Twardowski may then make one legal trip to an adjacent location. Travel does not repeat his entry effect.","In a Kraków telling, Twardowski escapes the Devil and ends up on the Moon. His silencing spell was invented for the game."],
   "wladyslaw-lokietek": [
     "Łokietek enters hidden. Opponents cannot target him directly.",
     "A spider’s web across the cave is said to have sent the pursuers away from the hidden king."
@@ -9,7 +13,7 @@ const englishCards = {
   ],
   "hejnalista": [
     "Breaks off the call: nobody may move out of this location until the round ends.",
-    "The trumpet melody from St Mary’s tower cuts off mid-call. The legend tells of an arrow."
+    "The hejnał is still played from the taller tower of St Mary’s. A Kraków legend explains the abrupt ending with an arrow that struck the trumpeter as he sounded the warning."
   ],
   "bazyliszek": [
     "When played, you may silence a visible, audible enemy figure here (0 votes). A mirror reflects the gaze.",
@@ -33,15 +37,15 @@ const englishCards = {
   ],
   "grota-lokietka": [
     "Flips when a figure is hidden here. On the legend side, hidden, audible figures count double.",
-    "In the legend, the limestone cave near Ojców shelters the man who would become king."
+    "The cave is in what is now Ojców National Park. Legend says Łokietek hid from the Bohemian king’s troops, and a spiderweb across the entrance fooled his pursuers."
   ],
   "karczma-rzym": [
     "Flips when a pact is made here. On the legend side, a side with exactly one figure here counts it double if it is audible.",
-    "The name over the inn’s door fulfils the clause in the contract."
+    "In Mickiewicz’s ballad, Mephistopheles meets the magician in an inn called Rome and demands payment for their pact. Twardowski insists that the Devil grant three wishes first."
   ],
   "wieza-mariacka": [
     "Flips if the call breaks off here or a basilisk’s gaze silences a figure. On the legend side, each side counts at most one vote.",
-    "The wind carries the trumpeter’s call above Kraków’s Rynek."
+    "The hejnał sounds in four directions from the taller tower of St Mary’s. Legend links the broken note to a watchman and an arrow. The one-figure limit on the legend side is a game rule."
   ],
   "szewczyk-skuba": [
     "When played, you may lure one visible, unanchored enemy figure at Skuba’s location to another location that allows entry. The exit must be open.",
@@ -57,15 +61,15 @@ const englishCards = {
   ],
   "piwnica-bazyliszka": [
     "Flips if a basilisk’s gaze silences a figure here. On the legend side, a side gains at most one extra vote if it has an audible figure with a mirror or an audible hidden figure here.",
-    "According to the legend, a creature with a deadly gaze waits in a Warsaw cellar."
+    "In the Warsaw legend, the Basilisk lurks in the Old Town. Its gaze makes an encounter dangerous. A mirror turns the creature’s own weapon into a way out."
   ],
   "lochy-palacu-ostrogskich": [
     "Flips when audible figures from at least two sides are here. On the legend side, each side with at least two audible figures here gains one vote.",
-    "The golden duck legend leads into the vaults beneath the Ostrogski Palace."
+    "In the vaults beneath the Warsaw palace, the enchanted princess appears to Lutek. He may spend her treasure only on himself. The game’s two options echo his choice between keeping and sharing."
   ],
   "brzeg-wisly": [
     "Flips when a figure moves here. On the legend side, only audible figures that have stayed here since being played count.",
-    "Warsaw’s mermaid is associated with the Vistula."
+    "The Vistula links locations in both collections. The dragon legend is also set by the river in Kraków. The mist that takes away figures’ voices is part of the game."
   ],
   "lajkonik": [
     "When played, Lajkonik gains +1 vote for this round if your side has no other figure here.",
@@ -150,6 +154,10 @@ const englishCards = {
 };
 
 const englishCardNames = {
+  "hej-sokoly": "Hey, Falcons!",
+  "kwiat-paproci": "Fern Flower",
+  "szewczyk-lutek": "Lutek the Cobbler",
+  "twardowski-na-ksiezycu": "Twardowski on the Moon",
   "wladyslaw-lokietek": "King Władysław Łokietek",
   "pan-twardowski": "Master Twardowski",
   "hejnalista": "Trumpeter of St Mary’s",
@@ -190,6 +198,9 @@ const englishCardNames = {
 };
 
 const englishCardArt = {
+  "hej-sokoly": "A determined rider beneath falcons in the sky.",
+  "kwiat-paproci": "A glowing flower among fern fronds on a dark forest floor.",
+  "szewczyk-lutek": "A young cobbler in medieval clothing with his tools and a leather shoe.",
   "wladyslaw-lokietek": "Łokietek crouches in a rocky hideout and looks outside.",
   "pan-twardowski": "Twardowski leans over the sealed contract by candlelight.",
   "hejnalista": "A trumpeter plays the Hejnał from St Mary’s Tower above Kraków.",
@@ -236,4 +247,17 @@ const englishSagaArt = {
   "brzeg-wisly": "Mist hangs over the dark waters of the Vistula.",
   "karczma-rzym": "Two figures seal a pact at a tavern table.",
   "grota-lokietka": "A silver spiderweb covers the cave entrance."
+};
+
+const englishNewEffects = {
+  "lochy-palacu-ostrogskich": "Awakens when two sides have audible figures here. On the legend side, once per match as an action, draw two marked cards and discard unplayed ones at round end, or let everyone draw one unmarked card. You need your own figure here.",
+  "smok-wawelski": "When played or moved, an audible dragon drives every other figure away from its destination, including allies. Newly played figures resolve their entry effect first. Then visible arrivals flee to a legal location or return to their owners’ hands.",
+  "hejnalista": "His broken call suspends new card effects and legend effects at every location through scoring. Existing statuses and resolved actions remain.",
+  "zwierciadlo": "Give one of your figures the mirror. It removes gaze-induced silence and silences its visible, audible source if still in play. The figure may also travel to an adjacent location if the exit and entry are open. The mirror reflects later Basilisk gazes.",
+  "switezianka": "She enters silenced. You may still summon one of your figures from a location with an open exit, provided entry here is open.",
+  "wieza-mariacka": "Awakens when a figure is silenced here. On the legend side, only the latest arrival remains. All other figures return to their owners’ hands.",
+  "brzeg-wisly": "Awakens when a figure travels here. On the legend side, every figure here is silenced while at the bank. This location effect ends when it leaves.",
+  "wars": "When played, you may move one of your figures from here to another open location. Wars gains +1 vote on his first journey each round, including movement from a card effect.",
+  "rekawka": "Your chosen figure gains +1 vote. One other audible figure on your side at the same location also gains +1. Draw a card if the chosen figure is hidden.",
+  "wioslo-flisaka": "Row one of your figures to another location with open entry, even if its exit is blocked. Draw a card if the destination was empty."
 };

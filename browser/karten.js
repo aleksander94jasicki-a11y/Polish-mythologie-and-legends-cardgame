@@ -27,10 +27,11 @@ const podaniaCards = [
     "collection": "Kraków i okolice",
     "type": "Figur",
     "effect": "Bricht den Ruf ab: Hier kann bis Rundenende niemand fortziehen.",
-    "lore": "Mitten im Ruf bricht die Melodie vom Marienturm ab. Die Sage erzählt von einem Pfeil.",
+    "lore": "Noch heute erklingt der Hejnał aus der höheren Marienkirchturmspitze. Warum die Melodie abrupt endet, erklärt die Krakauer Sage mit einem Pfeil, der den warnenden Trompeter traf.",
     "art": "browser/hejnalista.webp",
     "artAlt": "Ein Trompeter bläst den Hejnał aus dem Marienturm über Krakau.",
-    "trait": "human"
+    "trait": "human",
+    "nextEffect": "Sein abgebrochener Ruf setzt an allen Orten neue Karteneffekte und Sageneffekte bis einschließlich der Wertung aus. Bereits gesetzte Zustände und ausgeführte Aktionen bleiben bestehen."
   },
   {
     "id": "bazyliszek",
@@ -52,7 +53,8 @@ const podaniaCards = [
     "lore": "Am Ufer der Świteź prüft die Gestalt aus Mickiewiczs Ballade ein Treueversprechen.",
     "art": "browser/switezianka.webp",
     "artAlt": "Świtezianka steht im Mondlicht am Ufer der Świteź. Ihr Kleid spiegelt sich im Wasser.",
-    "trait": "mythic"
+    "trait": "mythic",
+    "nextEffect": "Sie erscheint verstummt. Beim Ausspielen darfst du dennoch eine eigene Figur von einem Ort mit freiem Ausgang hierher rufen, sofern der Zuzug hier frei ist."
   },
   {
     "id": "zwierciadlo",
@@ -62,7 +64,8 @@ const podaniaCards = [
     "effect": "An eigene Figur: heilt Verstummen, schützt vor Blicken und erlaubt sofort einen Ortswechsel.",
     "lore": "Ein Spiegel trägt den Blick durch die Dunkelheit zurück zu seinem Ursprung.",
     "art": "browser/zwierciadlo.webp",
-    "artAlt": "Im Handspiegel erscheint die Silhouette des Basilisken"
+    "artAlt": "Im Handspiegel erscheint die Silhouette des Basilisken",
+    "nextEffect": "Gib einer eigenen Figur den Spiegel. Er nimmt nur Blick-Verstummen zurück und lässt dessen sichtbare, hörbare Quelle verstummen, falls sie noch im Spiel ist. Die Figur darf optional zu einem angrenzenden Ort reisen, wenn Ausgang und Zuzug frei sind. Ein späterer Basiliskenblick wird reflektiert."
   },
   {
     "id": "pajeczyna",
@@ -90,7 +93,7 @@ const podaniaCards = [
     "collection": "Kraków i okolice",
     "type": "Ort",
     "effect": "Wendet sich, sobald hier eine Figur verborgen ist. Auf der Sagenseite zählen verborgene, hörbare Figuren doppelt.",
-    "lore": "Die Kalksteinhöhle bei Ojców gilt in der Sage als Zuflucht des späteren Königs.",
+    "lore": "Die Höhle liegt im heutigen Nationalpark Ojców. Der Sage nach verbarg sich Łokietek vor den Truppen des böhmischen Königs. Das Netz am Eingang täuschte die Verfolger.",
     "art": "browser/grota-lokietka.webp",
     "artAlt": "Ein steiniger Weg führt durch Herbstlaub zum Eingang der Höhle.",
     "sagaArt": "browser/grota-lokietka-saga.webp",
@@ -102,7 +105,7 @@ const podaniaCards = [
     "collection": "Kraków i okolice",
     "type": "Ort",
     "effect": "Wendet sich, wenn hier ein Vertrag geschlossen wird. Hat eine Seite hier genau eine Figur und ist sie hörbar, zählt diese auf der Sagenseite doppelt.",
-    "lore": "Der Name über der Wirtshaustür erfüllt die Klausel im Vertrag.",
+    "lore": "In Mickiewicz’ Ballade begegnet Mefistofeles dem Zauberer im Gasthaus namens Rzym und fordert die Schuld aus dem Pakt. Twardowski besteht darauf, dass der Teufel zuerst drei Wünsche erfüllt.",
     "art": "browser/karczma-rzym.webp",
     "artAlt": "Zwei Gestalten betreten ein belebtes Wirtshaus mit Holzbalken und warmem Laternenlicht.",
     "sagaArt": "browser/karczma-rzym-saga.webp",
@@ -114,11 +117,12 @@ const podaniaCards = [
     "collection": "Kraków i okolice",
     "type": "Ort",
     "effect": "Wendet sich, wenn hier der Ruf abbricht oder ein Basiliskenblick eine Figur verstummen lässt. Auf der Sagenseite zählt jede Seite höchstens eine Stimme.",
-    "lore": "Über dem Krakauer Rynek trägt der Wind den Ruf des Trompeters.",
+    "lore": "Vom höheren Turm der Marienkirche erklingt der Hejnał in vier Richtungen. Die Sage verbindet den abgebrochenen Ton mit dem Turmwächter und einem Pfeil. Die einzelne Figur auf der Sagenseite ist eine Spielregel.",
     "art": "browser/wieza-mariacka.webp",
     "artAlt": "Die beiden Türme der Marienkirche stehen über dem Krakauer Hauptmarkt.",
     "sagaArt": "browser/wieza-mariacka-saga.webp",
-    "sagaAlt": "Ein geisterhafter Trompeter spielt über den Dächern von Krakau."
+    "sagaAlt": "Ein geisterhafter Trompeter spielt über den Dächern von Krakau.",
+    "nextEffect": "Erwacht, sobald hier eine Figur verstummt. Auf der Sagenseite bleibt nur die zuletzt angekommene Figur. Alle übrigen kehren auf die Hand ihrer Besitzer zurück."
   },
   {
     "id": "szewczyk-skuba",
@@ -159,7 +163,7 @@ const podaniaCards = [
     "collection": "Warszawa i Urzecze",
     "type": "Ort",
     "effect": "Wendet sich, wenn hier ein Basiliskenblick eine Figur verstummen lässt. Auf der Sagenseite erhält jede Seite höchstens eine zusätzliche Stimme, wenn sie hier mindestens eine hörbare Figur mit Spiegel oder eine hörbare verborgene Figur hat.",
-    "lore": "In einem Warschauer Keller wartet laut der Sage ein Wesen mit tödlichem Blick.",
+    "lore": "In der Warschauer Sage lauert der Basilisk in der Altstadt. Sein Blick macht die Begegnung gefährlich. Ein Spiegel macht die eigene Waffe des Wesens zum Ausweg.",
     "art": "browser/piwnica-bazyliszka-alltag.webp",
     "artAlt": "Ein kühl beleuchtetes Kellergewölbe mit Treppe und Fässern.",
     "sagaArt": "browser/piwnica-bazyliszka.webp",
@@ -171,11 +175,12 @@ const podaniaCards = [
     "collection": "Warszawa i Urzecze",
     "type": "Ort",
     "effect": "Wendet sich, wenn hörbare Figuren von mindestens zwei Seiten hier stehen. Auf der Sagenseite erhält jede Seite mit mindestens zwei hörbaren Figuren hier eine zusätzliche Stimme.",
-    "lore": "Die Sage von der goldenen Ente führt in Gewölbe unter dem Ostrogski-Palast.",
+    "lore": "Unter dem Warschauer Palais erscheint die verwandelte Prinzessin im unterirdischen Gewölbe. Lutek darf ihren Schatz nur für sich selbst ausgeben. Die zwei Spieloptionen greifen seine Entscheidung zwischen Behalten und Teilen auf.",
     "art": "browser/lochy-palacu-ostrogskich.webp",
     "artAlt": "Eine goldene Ente schwimmt durch überflutete Gewölbe.",
     "sagaArt": "browser/lochy-palacu-ostrogskich-saga.webp",
-    "sagaAlt": "Eine Prinzessin erscheint über den gefluteten Gewölben."
+    "sagaAlt": "Eine Prinzessin erscheint über den gefluteten Gewölben.",
+    "nextEffect": "Erwacht, wenn hörbare Figuren zweier Seiten hier sind. Auf der Sagenseite entscheidest du einmal je Partie mit einer Aktion: Ziehe zwei markierte Karten und wirf ungespielte am Rundenende ab, oder alle ziehen eine unmarkierte Karte. Du brauchst hier eine eigene Figur."
   },
   {
     "id": "brzeg-wisly",
@@ -183,11 +188,12 @@ const podaniaCards = [
     "collection": "Warszawa i Urzecze",
     "type": "Ort",
     "effect": "Wendet sich, sobald eine Figur hierher bewegt wird. Auf der Sagenseite zählen nur hörbare Figuren, die seit ihrem Ausspielen hier stehen.",
-    "lore": "Die Warschauer Meerjungfrau ist mit der Weichsel verbunden.",
+    "lore": "Die Weichsel verbindet Schauplätze beider Sammlungen. Am Krakauer Ufer spielt auch die Drachensage. Der Nebel, der Figuren ihre Stimme nimmt, gehört zur Spielebene.",
     "art": "browser/brzeg-wisly.webp",
     "artAlt": "Ein Ruderboot am Weichselufer, mit Warszawa auf der anderen Flussseite.",
     "sagaArt": "browser/brzeg-wisly-saga.webp",
-    "sagaAlt": "Nebel hängt über dem dunklen Wasser der Weichsel."
+    "sagaAlt": "Nebel hängt über dem dunklen Wasser der Weichsel.",
+    "nextEffect": "Erwacht bei einer Ankunft durch Reise. Auf der Sagenseite verstummen alle Figuren, solange sie am Ufer stehen. Beim Verlassen endet dieser Ortseffekt."
   },
   {
     "id": "lajkonik",
@@ -230,7 +236,8 @@ const podaniaCards = [
     "effect": "Eine eigene Figur erhält +1 Stimme für diese Runde. Ist sie verborgen, ziehst du außerdem eine Karte.",
     "lore": "Das Krakauer Frühlingsfest am Kopiec Krakusa.",
     "art": "browser/rekawka.webp",
-    "artAlt": "Ein Kind greift am Wiesenhang nach einem Apfel. Dahinter feiern Menschen auf dem Hügel."
+    "artAlt": "Ein Kind greift am Wiesenhang nach einem Apfel. Dahinter feiern Menschen auf dem Hügel.",
+    "nextEffect": "Deine ausgewählte Figur erhält +1 Stimme. Eine weitere hörbare Figur deiner Seite am selben Ort erhält ebenfalls +1. Ziehe eine Karte, wenn die ausgewählte Figur verborgen ist."
   },
   {
     "id": "dzwon-zygmunt",
@@ -262,7 +269,8 @@ const podaniaCards = [
     "lore": "Wars gehört mit Sawa zu den Gründungsfiguren der Warschauer Namenssage.",
     "art": "browser/wars.webp",
     "artAlt": "Ein Fischer zieht im Kahn ein Netz aus der Weichsel.",
-    "trait": "human"
+    "trait": "human",
+    "nextEffect": "Beim Ausspielen darfst du eine eigene Figur von hier an einen anderen offenen Ort bewegen. Wars gewinnt bei seiner ersten Reise pro Runde +1 Stimme, auch durch einen Karteneffekt."
   },
   {
     "id": "sawa",
@@ -284,7 +292,9 @@ const podaniaCards = [
     "lore": "Ein Wächter an der Gasse des Basilisken. Eigene Figur aus dem Schauplatz der Sage entwickelt.",
     "art": "browser/straznik-krzywego-kola.webp",
     "artAlt": "Ein Wächter in rotem Mantel trägt eine Laterne durch eine nächtliche Warschauer Gasse.",
-    "trait": "human"
+    "trait": "human",
+    "retired": true,
+    "edition": "Archiv · in alten Decks spielbar"
   },
   {
     "id": "tarcza-syrenki",
@@ -325,7 +335,8 @@ const podaniaCards = [
     "lore": "Der Drache der Krakauer Sage haust in der Smocza Jama am Wawel.",
     "art": "browser/smok-wawelski.webp",
     "artAlt": "Ein Drache beugt sich vor seiner Höhle am Wawel zu einem ausgestopften Schaf.",
-    "trait": "mythic"
+    "trait": "mythic",
+    "nextEffect": "Beim Ausspielen und nach einer Reise vertreibt ein hörbarer Drache alle anderen Figuren am Ziel, auch Verbündete. Neu ausgespielte Figuren lösen zuerst ihren Eintrittseffekt aus. Danach fliehen sichtbare Neuankömmlinge zu einem erlaubten Ort oder zurück auf die Hand ihres Besitzers."
   },
   {
     "id": "klucz-florianski",
@@ -356,7 +367,9 @@ const podaniaCards = [
     "lore": "Ein erfundener Lehrling erprobt den Wortlaut eines Pakts aus Twardowskis Sagenkreis.",
     "art": "browser/uczen-twardowskiego.webp",
     "artAlt": "Twardowskis Lehrling legt bei Kerzenlicht eine Münze auf eine Stadtkarte.",
-    "trait": "human"
+    "trait": "human",
+    "retired": true,
+    "edition": "Archiv · in alten Decks spielbar"
   },
   {
     "id": "kamien-krzywego-kola",
@@ -376,7 +389,8 @@ const podaniaCards = [
     "effect": "Bewege eine eigene Figur auch bei gesperrtem Ausgang zu einem für Bewegung offenen Ort.",
     "lore": "Ein Ruder aus der Welt der Warschauer Weichselüberlieferungen.",
     "art": "browser/wioslo-flisaka.webp",
-    "artAlt": "Hölzernes Floßruder an der Weichsel, daneben eine Ente"
+    "artAlt": "Hölzernes Floßruder an der Weichsel, daneben eine Ente",
+    "nextEffect": "Rudere eine eigene Figur an einen anderen Ort mit freiem Zuzug, auch wenn ihr Ausgang gesperrt ist. War das Ziel leer, ziehe eine Karte."
   },
   {
     "id": "umowa-z-rybakiem",
@@ -397,6 +411,53 @@ const podaniaCards = [
     "lore": "Ein fiktiver Händler auf dem Warschauer Altstadtmarkt.",
     "art": "browser/kramarz-z-rynku.webp",
     "artAlt": "Ein Händler sitzt mit einer Balkenwaage unter seinem gestreiften Marktstand.",
-    "trait": "human"
+    "trait": "human",
+    "retired": true,
+    "edition": "Archiv · in alten Decks spielbar"
+  },
+  {
+    "id": "twardowski-na-ksiezycu",
+    "name": "Twardowski na Księżycu",
+    "type": "Figur",
+    "trait": "human",
+    "collection": "Kraków i okolice",
+    "effect": "Beim Ausspielen darfst du eine sichtbare, hörbare gegnerische Figur hier bis zur Wertung verstummen lassen. Danach darf Twardowski einmal legal zu einem Nachbarort reisen. Reisen löst den Eintrittseffekt nicht erneut aus.",
+    "lore": "In einer Krakauer Überlieferung entkommt Twardowski dem Teufel und bleibt auf dem Mond zurück. Sein Schweigezauber ist eine Spielidee.",
+    "introducedRules": 4
+  },
+  {
+    "id": "szewczyk-lutek",
+    "name": "Szewczyk Lutek",
+    "type": "Figur",
+    "trait": "human",
+    "collection": "Warszawa i Urzecze",
+    "effect": "Beim Ausspielen darfst du teilen. Alle ziehen je eine Karte. Danach darf eine eigene Figur von hier bei freiem Ausgang und Zuzug zu einem Nachbarort reisen.",
+    "lore": "Der Warschauer Schustergeselle erhält von der Goldenen Ente hundert Dukaten. Er hilft einem armen Mann und verliert dafür den ersehnten Reichtum.",
+    "art": "browser/szewczyk-lutek.webp",
+    "artAlt": "Ein junger Schuster in mittelalterlicher Kleidung mit Werkzeug und einem Lederschuh.",
+    "introducedRules": 4
+  },
+  {
+    "id": "kwiat-paproci",
+    "name": "Kwiat paproci",
+    "type": "Gegenstand",
+    "collection": "Legendy Polski",
+    "effect": "Rüste eine eigene Figur aus, die diese Runde schon gereist ist. Sieh allein bis zu drei oberste Karten, behalte eine und lege die übrigen unten ab. Sie erhält +1 Stimme, solange sie hörbar und die einzige Figur ihrer Seite am Ort ist.",
+    "lore": "In Kraszewskis Märchen blüht der Farn in der Johannisnacht. Jacuś gewinnt Reichtum, den er mit niemandem teilen darf.",
+    "art": "browser/kwiat-paproci.webp",
+    "artAlt": "Eine leuchtende Blüte zwischen Farnwedeln auf dunklem Waldboden.",
+    "introducedRules": 4
+  },
+  {
+    "id": "hej-sokoly",
+    "name": "Hej, sokoły!",
+    "type": "Fertigkeit",
+    "trait": "song",
+    "collection": "Legendy Polski",
+    "effect": "Alle Menschen, die jetzt auf dem Brett stehen, erhalten bis zur Wertung +1 Stimme, auch gegnerische Figuren. Das Lied stapelt sich nicht. Verstummte Figuren zählen weiter null Stimmen.",
+    "lore": "Das polnisch-ukrainische Abschiedslied ist in mehreren Fassungen überliefert. Der Reiter greift das Motiv des Aufbruchs auf.",
+    "art": "browser/hej-sokoly.webp",
+    "artAlt": "Ein entschlossener Reiter unter Falken am Himmel.",
+    "introducedRules": 4
   }
 ];

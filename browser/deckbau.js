@@ -4,8 +4,8 @@ const deckSize = 10;
 const maxCopies = 2;
 const minFigures = 7;
 const maxSaved = 20;
-const legacyMotifs = new Set(['switezianka']);
-const editableCard = id => byId.has(id) && byId.get(id).type !== 'Ort' && !legacyMotifs.has(id);
+const knownDeckCard = id => byId.has(id) && byId.get(id).type !== 'Ort';
+const editableCard = id => knownDeckCard(id) && !byId.get(id).retired;
 const editableSite = id => podaniaStarter.decks.some(deck => deck.sites.includes(id));
 let savedDecks = [];
 let deckDraft;
@@ -17,7 +17,7 @@ function validateDeck(deck) {
   if (!title || title.length > 32 || /[\x00-\x1f\x7f]/.test(title)) return null;
   if (!deck.cards || typeof deck.cards !== 'object' || Array.isArray(deck.cards)) return null;
   const entries = Object.entries(deck.cards);
-  if (entries.some(([id,n]) => !editableCard(id) || !Number.isInteger(n) || n<1 || n>maxCopies)) return null;
+  if (entries.some(([id,n]) => !knownDeckCard(id) || !Number.isInteger(n) || n<1 || n>maxCopies)) return null;
   if (entries.reduce((n,[,copies]) => n+copies,0) !== deckSize) return null;
   if (entries.filter(([id])=>isFigure(id)).reduce((n,[,copies]) => n+copies,0) < minFigures) return null;
   if (!Array.isArray(deck.sites) || deck.sites.length !== 3 || new Set(deck.sites).size !== 3 ||
@@ -166,7 +166,7 @@ function initDeckEditor() {
       el('deck-sites').append(label);
     }
   }
-  const showEffect=()=>{el('deck-preview').textContent=byId.get(picker.value)?.effect || '';};
+  const showEffect=()=>{el('deck-preview').textContent=byId.has(picker.value) ? standardCard(byId.get(picker.value)).effect : '';};
   picker.onchange=showEffect;
   showEffect();
   el('deck-add').onclick=()=>{
