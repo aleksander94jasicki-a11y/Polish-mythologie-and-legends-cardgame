@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS room_rate (source TEXT NOT NULL, bucket INTEGER NOT NULL, uses INTEGER NOT NULL, PRIMARY KEY (source,bucket));

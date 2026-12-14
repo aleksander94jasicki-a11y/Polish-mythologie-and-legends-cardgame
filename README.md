@@ -14,6 +14,8 @@ Nach jeder Runde zeigt die **Rundenwertung** die drei Orte und ihren Ruhm. Öffn
 
 Oben im Spiel lässt sich zwischen Deutsch und Englisch umschalten. Die Spracheinstellung bleibt in diesem Browser gespeichert. Kartennamen und Ortsnamen bleiben auf Polnisch.
 
+[Privates Online-Duell öffnen](https://aleksander94jasicki-a11y.github.io/Polish-mythologie-and-legends-cardgame/online/). Eine Person erstellt den Raum, die andere öffnet den privaten Einladungslink auf ihrem Gerät. Beide wählen ein Starterdeck und stellen die Sprache unabhängig ein. [Transport und Selbsthosting](online/README.md).
+
 Ein Kartenduell um drei Orte der polnischen Sagenwelt. Sobald jemand die Geschichte eines Ortes nachspielt, ändert sich dort die Regel für alle.
 
 ## Erste Partie am Tisch

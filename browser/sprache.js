@@ -1,4 +1,5 @@
 const englishText = {
+  "Privates Online-Duell": "Private online duel",
   "Podania · Das Sagenduell": "Podania · Duel of Legends",
   "Das Sagenduell": "Duel of Legends",
   "Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.": "Three locations, three rounds. Earn Renown by having the most votes at a location.",
