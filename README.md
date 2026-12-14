@@ -10,6 +10,8 @@ In [Podania 0.6](browser/spielstand-v0.6.md) lassen sich eigene Decks lokal spei
 
 [Testduelle öffnen](https://aleksander94jasicki-a11y.github.io/Polish-mythologie-and-legends-cardgame/?testduell=1). Pakt, Bewegung, Schutz und die vorhandenen Mischrezepte lassen sich gegen ein wählbares Bot-Deck oder zu zweit am selben Gerät spielen. Beide Seiten haben Hinweise zu Strategie, Schwäche und Schlüsselkarte. „Zum Starterduell“ startet Kraków gegen Warszawa. Gespeicherte Decks und laufende Deckentwürfe bleiben verfügbar.
 
+Nach jeder Runde zeigt die **Rundenwertung** die drei Orte und ihren Ruhm. Öffne einen Ort, um die Aktionen, ihren Einfluss auf die Stimmen und den Wechsel zur späteren Ortsführung nachzuvollziehen. Nach dem Ergebnis kannst du mit denselben Decks einen Rückkampf starten. Im Duell ist auch der Seitentausch möglich.
+
 Ein Kartenduell um drei Orte der polnischen Sagenwelt. Sobald jemand die Geschichte eines Ortes nachspielt, ändert sich dort die Regel für alle.
 
 ## Erste Partie am Tisch

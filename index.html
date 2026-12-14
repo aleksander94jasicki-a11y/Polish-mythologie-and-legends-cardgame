@@ -278,6 +278,21 @@
     .test-duels summary { font-size:.88rem; }
     .test-duel-decks { grid-template-columns:minmax(0,1fr); }
   }
+  .round-review { margin:.4rem 0; padding:.4rem; border:1px solid #a77c4d; border-radius:6px; background:#382519; }
+  .round-review summary { font-weight:bold; cursor:pointer; }
+  .review-rounds { display:flex; flex-wrap:wrap; gap:.2rem; margin:.35rem 0; }
+  .review-sites { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.25rem; }
+  .review-sites button { min-width:0; margin:0; padding:.3rem; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; overflow-wrap:anywhere; }
+  .review-sites small { font-size:.8em; }
+  .review-rollup { font-size:.84rem; margin:.3rem 0 0; }
+  .review-actions { padding-inline-start:1.55rem; }
+  .review-actions li { margin-bottom:.5rem; }
+  .review-actions .key-moment { border-inline-start:3px solid #a36a34; padding-inline-start:.45rem; }
+  .rematch-actions { display:flex; gap:.35rem; flex-wrap:wrap; }
+  @media (max-width:690px) {
+    .round-review { font-size:.8rem; }
+    .review-rounds button,.review-sites button { font-size:.74rem; padding:.25rem; }
+  }
   .place-pledge { margin:.35rem 0; font-size:.83rem; font-weight:bold; }
 }
 @media screen {
@@ -426,6 +441,12 @@
 <section id="duel-table" class="duel" aria-label="Spieltisch" aria-describedby="table-help" tabindex="0">
   <h2 id="status" aria-live="polite"></h2>
   <div class="round-strip"><div id="score"></div><span id="action-budget"></span></div>
+  <details class="round-review" id="round-review" hidden>
+    <summary id="review-heading">Rundenwertung</summary>
+    <div id="review-rounds" class="review-rounds" role="group" aria-label="Gewertete Runde"></div>
+    <div id="review-sites" class="review-sites" role="group" aria-label="Ortswertung ansehen"></div>
+    <p id="review-rollup" class="review-rollup"></p>
+  </details>
   <div id="dragon-test-status" class="dragon-test-status" hidden><strong>Testregel · Drachenhort</strong> <a href="index.html">Standardpartie öffnen</a></div>
   <div id="test-duel-session" class="test-duel-session" hidden>
     <strong id="test-duel-pairing"></strong>
@@ -459,7 +480,7 @@
   <h2 id="table-detail-title"></h2>
   <div id="table-detail-body"></div>
 </dialog>
-<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script>
+<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script src="browser/partieverlauf.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
 const locationAt = (s,l) => s.locations[s.siteIds[l]];
@@ -798,8 +819,12 @@ function label(s, move, seatName) {
     (move.sheep ? ' · Schafattrappe' : '');
 }
 function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' + (i + 1)}) {
-  s.log.push(names.seat(s.p) + ' · ' + label(s, m, names.seat));
+  const message = names.seat(s.p) + ' · ' + label(s, m, names.seat);
+  s.log.push(message);
+  const before = s.review && reviewBoard(s);
+  const historyStart = s.log.length;
   act(s,m);
+  if (before) reviewMove(s,m,message,before,s.log.slice(historyStart));
   s.step++;
   if (s.step !== 2*s.n) {
     if (!(s.n===2 && s.round===3 && s.step===2)) s.p=(s.p+1)%s.n;
@@ -811,6 +836,7 @@ function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' +
     s.log.push(siteName(s,l)+' · '+(winner>=0?'Ruhm · '+names.side(winner):'geteilt / leer'));
     return winner;
   });
+  if (s.review) reviewRound(s,winners);
   if (s.round===3) {s.done=true;return;}
   const dragonRewards = s.dragonRewardUsed && s.hands.map((_,p) => dragonReward(s,p));
   s.first=(s.first+1)%s.n;
@@ -907,7 +933,7 @@ function duelCard(card) {
   return effect ? {...card,effect,edition:'Testregel · Drachenhort'} : card;
 }
 
-let game, mode, rand, covered, group, duelSource, replayDuel;
+let game, mode, rand, covered, group, duelSource, duelSetup;
 
 function newGame() {
   const nextMode = Number(el('mode').value);
@@ -917,9 +943,10 @@ function newGame() {
 function beginDuel(nextMode, decks, dragonRule, source = 'setup') {
   mode = nextMode;
   duelSource = source;
-  replayDuel = source === 'setup' ? newGame : () => beginDuel(nextMode,decks,dragonRule,source);
+  duelSetup = {decks,dragonRule};
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
   game = start(Math.max(2, mode), seed, undefined, 0, decks, dragonRule);
+  game.review = {rounds:[],actions:[]};
   for (const id of Object.keys(dragonEffects)) {
     el('collection').querySelector('[data-card="' + id + '"]').replaceWith(face(duelCard(byId.get(id))));
   }
@@ -927,6 +954,12 @@ function beginDuel(nextMode, decks, dragonRule, source = 'setup') {
   covered = mode > 1;
   group = null;
   advance();
+}
+
+function rematch(swap) {
+  const {decks,dragonRule} = duelSetup;
+  beginDuel(mode,swap ? [...decks].reverse() : decks,dragonRule,duelSource);
+  el('duel-table').focus();
 }
 
 function sideName(index) {
@@ -1269,6 +1302,7 @@ function render() {
   el('test-duel-session').hidden = duelSource !== 'recipe';
   if (duelSource === 'recipe') el('test-duel-pairing').textContent = 'Testduell · ' + s.deckTitles.join(' gegen ');
   el('score').textContent = 'Ruhm · ' + s.score.map((points, i) => sideName(i) + ': ' + points).join(' / ');
+  renderReview(s.review);
   el('board').innerHTML = s.siteIds.map((id, i) => {
     const site = byId.get(id);
     const name = site.name;
@@ -1297,7 +1331,10 @@ function render() {
   panel.replaceChildren();
   if (s.done) {
     drawTargets([]);
-    button(panel, 'Noch einmal spielen', replayDuel).className = 'replay';
+    const actions = detailText(panel,'div','');
+    actions.className = 'rematch-actions';
+    button(actions,'Rückkampf',() => rematch(false)).className = 'replay';
+    if (s.n === 2) button(actions,'Rückkampf mit Seitentausch',() => rematch(true));
     return;
   }
   if (covered) {
