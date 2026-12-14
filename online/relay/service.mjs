@@ -78,7 +78,7 @@ async function service(request,env) {
       await DB.batch([DB.prepare('DELETE FROM room_rate WHERE bucket<?').bind(bucket-1),
         DB.prepare('DELETE FROM rooms WHERE expires<=?').bind(now)]);
       const id=token(),invite=token(),session=token();
-      const rulesVersion=data.rulesVersion===rules.matchRulesVersion ? rules.matchRulesVersion : 1;
+      const rulesVersion=Number.isInteger(data.rulesVersion) && data.rulesVersion >= 2 && data.rulesVersion <= rules.matchRulesVersion ? data.rulesVersion : 1;
       const room={seq:0,rulesVersion,decks:[data.deck],invite:await digest(invite),sessions:[await digest(session)],match:null};
       const written=await DB.prepare('INSERT INTO rooms (id,seq,expires,record) SELECT ?,0,?,? WHERE (SELECT COUNT(*) FROM rooms)<256')
         .bind(id,now+ttl,JSON.stringify(room)).run();

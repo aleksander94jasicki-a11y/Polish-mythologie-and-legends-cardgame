@@ -376,6 +376,27 @@
     #confirm-action button { font-size:.84rem; }
   }
 }
+
+.catalog-filters{display:flex;align-items:end;flex-wrap:wrap;gap:.65rem;margin:.75rem 0}
+.catalog-filters label{display:grid;gap:.15rem;font-size:.9rem}
+.catalog-filters input,.catalog-filters select{max-width:100%;font:inherit}
+#collection>[hidden]{display:none}
+#collection .corners{min-height:2.4em}
+#collection .picture{aspect-ratio:2/3}
+#collection [data-card="pan-twardowski"] .picture img{height:100%;top:0;object-fit:cover;object-position:50% 43%;transform:scale(1.15)}
+.catalog .folio .reading,#feature .reading{display:block}
+.reading [hidden]{display:none}
+.field-card[data-side="own"]{border-color:#7eae83;background:#244b36}
+.field-card[data-side="rival"]{border-color:#d18b83;background:#672e2f}
+.field-picture{position:relative}
+.field-card.veiled .field-picture::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(123deg,#dce0f574 0 3px,#37375540 3px 8px);pointer-events:none}
+.site-detail-art{width:min(100%,178px);display:block;aspect-ratio:2/3;object-fit:cover;border-radius:5px}
+.confirm-round{min-height:44px;font-weight:700}
+@media(min-width:691px){#board .card-field{grid-template-columns:repeat(auto-fit,minmax(min(100%,70px),94px))}}
+@media(max-width:690px){#board .field-card{flex-basis:46px}#board .card-field{max-height:123px}
+ #board .site-portrait{display:block;width:100%;height:clamp(42px,17vw,74px);object-fit:cover}
+}
+@media print{.reading [hidden]{display:block!important}}
 </style><main><header><h1>Podania</h1><b>Das Sagenduell</b><label class="language-switch" for="language-choice"><span>Sprache</span><select id="language-choice"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select></label></header><p>Drei Orte, drei Runden. Erringe Ruhm, indem deine Seite an einem Ort die meisten Stimmen hat.</p>
 <a class="online-link" href="online/">Privates Online-Duell</a>
 <details class="test-duels" id="test-duels">
@@ -466,6 +487,7 @@
       <dt>Stimme und Ruhm</dt><dd>Figuren geben normalerweise eine Stimme. Zusatzstimmen gelten nur für hörbare Figuren bis Rundenende; Ortsboni verdoppeln die Grundstimme. Stimmen entscheiden jeden Ort am Rundenende. Wer dort allein die meisten Stimmen hat, erhält einen Ruhm. Gesammelter Ruhm entscheidet die Partie.</dd>
       <dt>Ortswette</dt><dd>Der Einsatz steht offen am Ort. Gewinnt deine Seite ihn allein, ziehst du nächste Runde eine Karte mehr; bei Patt oder Niederlage eine weniger.</dd>
       <dt>Alltagsseite und Sagenseite</dt><dd>Orte starten auf der Alltagsseite. Der Auslöser auf der Karte oder „Sage erzählen“ wendet den Ort. Seine neue Regel gilt für alle bis zum Spielende.</dd>
+      <dt>Menschen und Sagenwesen</dt><dd>Auch legendäre Menschen wie Twardowski und Skuba bleiben Menschen. Die verwandelte Goldene Ente zählt in ihrer Gestalt auf der Karte als Sagenwesen.</dd>
     </dl>
   </details>
   <div class="table-camera">
@@ -478,18 +500,18 @@
   <section id="mobile-targets" aria-label="Ziel am Ort wählen" hidden></section>
   <div id="confirm-action"></div>
   <section id="controls" aria-label="Hand und Aktionen"></section>
-</section><details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Zu Beginn werden drei unterschiedliche Orte aus den Ortskarten eurer Starter gezogen und offen ausgelegt. Gleiche Ortskarten kommen einmal in den Pool. Jeder Spieler hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Spieler zweimal direkt hintereinander. Zu viert spielen 1 und 3 gegen 2 und 4. Jeder Sitz kann sein Deck wählen.</p></details><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
+</section><details><summary>So spielst du</summary><p>Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Zu Beginn werden drei unterschiedliche Orte aus den Ortskarten eurer Starter gezogen und offen ausgelegt. Gleiche Ortskarten kommen einmal in den Pool. Jeder Spieler hat drei Aktionen pro Runde. Passen ist erlaubt. Die Wertung bleibt sichtbar, bis die Runde bestätigt wird. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Spieler zweimal direkt hintereinander. Zu viert spielen 1 und 3 gegen 2 und 4. Jeder Sitz kann sein Deck wählen.</p></details><details><summary>Partieprotokoll</summary><ol id="history"></ol></details>
 <dialog id="table-details" aria-labelledby="table-detail-title">
   <form method="dialog"><button type="submit" autofocus>Schließen</button></form>
   <h2 id="table-detail-title"></h2>
   <div id="table-detail-body"></div>
 </dialog>
-<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script src="browser/partieverlauf.js"></script><script src="browser/karten-en.js"></script><script src="browser/sprache.js"></script><script>
+<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch · alle 37 Motive</summary><div class="catalog-filters"><label>Typ<select id="catalog-type"><option value="">Alle Typen</option><option value="Figur">Figur</option><option value="Gegenstand">Gegenstand</option><option value="Fertigkeit">Fertigkeit</option><option value="Ort">Ort</option></select></label><label>Sammlung<select id="catalog-collection"><option value="">Alle Sammlungen</option><option value="Kraków i okolice">Kraków i okolice</option><option value="Warszawa i Urzecze">Warszawa i Urzecze</option><option value="Legendy Polski">Legendy Polski</option></select></label><label>Merkmal<select id="catalog-trait"><option value="">Alle Merkmale</option><option value="human">Menschen</option><option value="mythic">Sagenwesen</option></select></label><label>Stichwort<input type="search" id="catalog-query"></label></div><p id="catalog-count" role="status"></p><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script src="browser/partieverlauf.js"></script><script src="browser/karten-en.js"></script><script src="browser/sprache.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
 const locationAt = (s,l) => s.locations[s.siteIds[l]];
 const orderedCards = [...podaniaCards];
-const actionNames = {reposition: 'Reisen', retell: 'Sage erzählen', 'drive-dragon': 'Drachen vertreiben', pass: 'Passen'};
+const actionNames = {reposition: 'Reisen', retell: 'Sage erzählen', 'drive-dragon': 'Drachen vertreiben', pass: 'Passen', 'confirm-round': 'Runde bestätigen'};
 const cardName = id => byId.get(id)?.name ?? actionNames[id];
 const isFigure = id => byId.get(id)?.type === 'Figur';
 const waterGuide = id => id === 'switezianka' || id === 'syrenka-warszawska';
@@ -509,7 +531,8 @@ function drawSites(starters, rand, selected = podaniaStarter.decks.filter(deck =
   const pool = podaniaStarter.decks.flatMap(deck => deck.sites).filter(id => activeSites.has(id));
   return shuffle(pool, rand).slice(0, podaniaStarter.boardSize);
 }
-const matchRulesVersion = 2;
+const matchRulesVersion = 3;
+const actionsPerRound = state => state.rulesVersion >= 3 ? 3 : 2;
 function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragonRule = false) {
   const rand = rng(seed), hands = [], decks = [], starters = [];
   const chosen = selected ?? Array.from({length:n}, (_,seat) => seatDeck(n, seat, firstDeck));
@@ -613,6 +636,7 @@ function dragonMoves(s, actions) {
 
 function moves(s) {
   if (s.done) return [];
+  if (s.pendingRound) return [{c:'confirm-round',l:-1,t:-1}];
   const actions = [];
   const figures = s.units.map((unit, i) => ({...unit, i}));
   const own = figures.filter(unit => unit.p === s.p);
@@ -824,6 +848,13 @@ function label(s, move, seatName) {
     (move.sheep ? ' · Schafattrappe' : c === 'szewczyk-skuba' && target ? ' · Köder' : '');
 }
 function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' + (i + 1)}) {
+  if (s.pendingRound) {
+    if (m.c !== 'confirm-round') return;
+    const winners = s.pendingRound.winners;
+    delete s.pendingRound;
+    finishRound(s,winners,names);
+    return;
+  }
   const message = names.seat(s.p) + ' · ' + label(s, m, names.seat);
   s.log.push(message);
   const before = s.review && reviewBoard(s);
@@ -831,8 +862,9 @@ function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' +
   act(s,m);
   if (before) reviewMove(s,m,message,before,s.log.slice(historyStart));
   s.step++;
-  if (s.step !== 2*s.n) {
-    if (!(s.n===2 && s.round===3 && s.step===2)) s.p=(s.p+1)%s.n;
+  const actions = actionsPerRound(s);
+  if (s.step !== actions*s.n) {
+    if (!(s.n===2 && s.round===3 && s.step===2*(actions-1))) s.p=(s.p+1)%s.n;
     return;
   }
   const winners = s.siteIds.map((id,l) => {
@@ -842,6 +874,14 @@ function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' +
     return winner;
   });
   if (s.review) reviewRound(s,winners);
+  if (s.rulesVersion >= 3) {
+    s.pendingRound = {winners};
+    return;
+  }
+  finishRound(s,winners,names);
+}
+
+function finishRound(s,winners,names) {
   if (s.round===3) {s.done=true;return;}
   const dragonRewards = s.dragonRewardUsed && s.hands.map((_,p) => dragonReward(s,p));
   s.first=(s.first+1)%s.n;
@@ -857,7 +897,7 @@ function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' +
   for(let p=0;p<s.n;p++){
     const stake = s.pledges[p];
     const extra = stake === null ? 0 : winners[s.siteIds.indexOf(stake)]===side(s,p) ? 1 : -1;
-    draw(s,p,2+extra);
+    draw(s,p,actionsPerRound(s)+extra);
     if (extra) s.log.push(names.seat(p)+' · Wette '+(extra===1?'gewonnen (+1 Karte)':'verloren (−1 Karte)'));
     if (dragonRewards?.[p] && s.decks[p].length) {
       draw(s,p,1);
@@ -896,6 +936,7 @@ function moveValue(s, move, team, topIndex = 0) {
   return value + trial.hands[s.p].length*.07 + trial.units.filter(u=>u.p===s.p&&!u.mute).length*.25;
 }
 function bot(s, rand) {
+  if (s.pendingRound) return moves(s)[0];
   const team = side(s,s.p);
   let best = -Infinity, pick;
   for (const move of moves(s)) {
@@ -913,20 +954,52 @@ function bot(s, rand) {
 const el=id=>document.getElementById(id);
 const collectionMarks={'Kraków i okolice':'♜','Warszawa i Urzecze':'≈','Legendy Polski':'✶'};
 const typeMarks={Figur:'♟',Gegenstand:'◇',Fertigkeit:'✧',Ort:'⌂'};
+const traitName = trait => ({human:'Mensch',mythic:'Sagenwesen'})[trait];
+const locationImage = (site,saga) => saga && site.sagaArt ? [site.sagaArt,site.sagaAlt] : [site.art,site.artAlt];
 
 function face(card){
- const {id,name,collection,type,lore,effect,art,artAlt,edition}=card,node=document.createElement('div');node.dataset.card=id;
+ const {id,name,collection,type,trait,lore,effect,art,artAlt,edition}=card,node=document.createElement('div');node.dataset.card=id;
  node.className='folio'+(art?' painted':'');
- node.innerHTML='<div class="corners"><span>'+collectionMarks[collection]+' '+collection+'</span><span>'+typeMarks[type]+' '+type+'</span></div><div class="picture">'+(art?'<img src="'+art+'" alt="'+artAlt+'" decoding="async">':'<span aria-hidden="true">'+name.split(' ').map(x=>x[0]).slice(0,2).join('')+'</span>')+'</div><strong>'+name+'</strong><button type="button" class="inspect" aria-label="Karteninfo: '+name+'" aria-expanded="false">ⓘ Info</button><div class="reading"><b>Effekt</b><p>'+effect+'</p><b>Lore</b><p>'+lore+'</p></div>';
+ node.innerHTML='<div class="corners"><span>'+collectionMarks[collection]+' '+collection+'</span><span>'+typeMarks[type]+' '+type+(trait ? ' · '+traitName(trait) : '')+'</span></div><div class="picture">'+(art?'<img src="'+art+'" alt="'+artAlt+'" decoding="async">':'<span aria-hidden="true">'+name.split(' ').map(x=>x[0]).slice(0,2).join('')+'</span>')+'</div><strong>'+name+'</strong><button type="button" class="inspect" aria-pressed="false">Lore zeigen</button><div class="reading"><div class="effect-entry"><b>Effekt</b><p>'+effect+'</p></div><div class="lore-entry" hidden><b>Lore</b><p>'+lore+'</p></div></div>';
  if(art){const full=document.createElement('a');full.href=art;full.target='_blank';full.rel='noopener';full.textContent='Ganze Illustration ansehen';node.querySelector('.reading').append(full)}
  if(edition){const tag=document.createElement('small');tag.textContent=edition;tag.className='edition';node.querySelector('.corners').after(tag)}
  const info=node.querySelector('.inspect'),reading=node.querySelector('.reading');reading.id='detail-'+(++detailId);info.setAttribute('aria-controls',reading.id);
- info.onclick=()=>{const open=node.classList.toggle('pinned');info.setAttribute('aria-expanded',String(open))};
- node.onkeydown=e=>{if(e.key==='Escape'){node.classList.remove('pinned');info.setAttribute('aria-expanded','false');info.blur()}};
+ const toggle = bindLore(info,reading.querySelector('.effect-entry'),reading.querySelector('.lore-entry'));
+ node.onkeydown=e=>{if(e.key==='Escape'){toggle(false);info.blur()}};
  return node;
 }
 let detailId=0;
-function showcase(){const gallery=el('collection');for(const card of orderedCards)gallery.append(face(card));el('feature').append(face(byId.get('pan-twardowski')))}
+function bindLore(toggle,effect,lore) {
+  function display(showLore) {
+    toggle.setAttribute('aria-pressed',String(showLore));
+    toggle.textContent = showLore ? 'Effekt zeigen' : 'Lore zeigen';
+    toggle.closest('.folio')?.classList.toggle('pinned',showLore);
+    effect.hidden=showLore;
+    lore.hidden=!showLore;
+  }
+  toggle.onclick=()=>display(lore.hidden);
+  return display;
+}
+function filtersChanged() {
+  const type=el('catalog-type').value, collection=el('catalog-collection').value;
+  const trait=el('catalog-trait').value, term=el('catalog-query').value.trim().toLocaleLowerCase();
+  let shown=0;
+  for (const node of el('collection').children) {
+    const card=byId.get(node.dataset.card);
+    const keywords=[card.name,englishCardNames[card.id],card.effect,card.lore,...englishCards[card.id]].join(' ').toLocaleLowerCase();
+    node.hidden=Boolean((type && card.type!==type) || (collection && card.collection!==collection) ||
+      (trait && card.trait!==trait) || (term && !keywords.includes(term)));
+    if (!node.hidden) shown++;
+  }
+  el('catalog-count').textContent=shown+' Motive';
+}
+function showcase() {
+  const gallery=el('collection');
+  for (const card of orderedCards) gallery.append(face(card));
+  el('feature').append(face(byId.get('pan-twardowski')));
+  for (const id of ['catalog-type','catalog-collection','catalog-trait','catalog-query']) el(id).addEventListener('input',filtersChanged);
+  filtersChanged();
+}
 
 
 const dragonEffects = {
@@ -955,6 +1028,7 @@ function beginDuel(nextMode, decks, dragonRule, source = 'setup') {
   for (const id of Object.keys(dragonEffects)) {
     el('collection').querySelector('[data-card="' + id + '"]').replaceWith(face(duelCard(byId.get(id))));
   }
+  filtersChanged();
   rand = rng(seed ^ 7291);
   covered = mode > 1;
   group = null;
@@ -979,7 +1053,7 @@ function seatName(index) {
 const displayNames = {seat: seatName, side: sideName};
 
 function advance() {
-  while (!game.done && mode === 1 && game.p === 1) turn(game, bot(game, rand), displayNames);
+  while (!game.done && !game.pendingRound && mode === 1 && game.p === 1) turn(game, bot(game, rand), displayNames);
   render();
 }
 
@@ -1031,7 +1105,7 @@ function playMove(move) {
   group = null;
   covered = mode > 1;
   advance();
-  const next = el('controls').querySelector('.handoff, .replay, .choose-card:not(:disabled), .hand-actions button');
+  const next = el('controls').querySelector('.confirm-round, .handoff, .replay, .choose-card:not(:disabled), .hand-actions button');
   next?.focus({preventScroll: true});
 }
 
@@ -1096,13 +1170,19 @@ function detailText(parent, tag, text) {
   parent.append(node);
   return node;
 }
+function cardReading(body,card,label) {
+  const toggle=button(body,'Lore zeigen',()=>{},false);
+  const effect=detailText(body,'section',''), lore=detailText(body,'section','');
+  detailText(effect,'h3',label);
+  detailText(effect,'p',card.effect);
+  detailText(lore,'h3','Lore');
+  detailText(lore,'p',card.lore);
+  bindLore(toggle,effect,lore)(false);
+}
 function showHandInfo(card) {
   openTableDetails(card.name, body => {
     detailText(body,'p',card.collection+' · '+card.type+' · Ausspielen kostet 1 Aktion');
-    detailText(body,'h3','Effekt');
-    detailText(body,'p',card.effect);
-    detailText(body,'h3','Lore');
-    detailText(body,'p',card.lore);
+    cardReading(body,card,'Effekt');
   });
 }
 function unitStates(unit) {
@@ -1114,6 +1194,10 @@ function showPlaceInfo(place) {
   const site = byId.get(game.siteIds[place]);
   openTableDetails(site.name, body => {
     const {saga,locked,closed,fear} = locationAt(game,place);
+    const img=document.createElement('img');
+    [img.src,img.alt]=locationImage(site,saga);
+    img.className='site-detail-art';
+    body.append(img);
     const bettors = game.pledges.flatMap((id,player) => id === site.id ? [seatName(player)] : []);
     detailText(body,'p',[saga?'Sagenseite':'Alltagsseite',locked&&'Ausgang gesperrt',closed&&'Zuzug gesperrt',bettors.length&&'Ortswette '+bettors.join(' / ')].filter(Boolean).join(' · '));
     if (fear) {
@@ -1139,10 +1223,7 @@ function showPlaceInfo(place) {
       }
       if (tally.modifier) detailText(list,'li',(tally.modifier>0?'+':'')+tally.modifier+' Ortsregel · '+tally.reason);
     }
-    detailText(body,'h3','Ortsregel');
-    detailText(body,'p',site.effect);
-    detailText(body,'h3','Lore');
-    detailText(body,'p',site.lore);
+    cardReading(body,site,'Ortsregel');
   });
 }
 
@@ -1204,7 +1285,9 @@ function drawTargets(available) {
 function drawFieldCard(unit) {
   const card = byId.get(unit.c);
   const figure = document.createElement('figure');
-  figure.className = 'field-card';
+  const own=side(game,unit.p)===side(game,mode===1?0:game.p);
+  figure.className = 'field-card'+(unit.hide?' veiled':'');
+  figure.dataset.side=own?'own':'rival';
   const picture = document.createElement('div');
   picture.className = 'field-picture';
   picture.setAttribute('aria-hidden', 'true');
@@ -1226,7 +1309,7 @@ function drawFieldCard(unit) {
   chip.setAttribute('aria-hidden','true');
   const team = side(game,unit.p);
   const hasSideRule = tallyPlace(game,unit.l)[team].modifier !== 0;
-  chip.textContent = (mode === 1 ? (team === 0 ? 'I' : 'G') : unit.p + 1) + ' · ' + vote.points + (hasSideRule ? '*' : '');
+  chip.textContent = (own?'◆ ':'◇ ') + (mode === 1 ? (team === 0 ? 'I' : 'G') : unit.p + 1) + ' · ' + vote.points + (hasSideRule ? '*' : '');
   caption.append(details);
   figure.append(picture, caption, chip);
   return figure;
@@ -1303,9 +1386,9 @@ function render() {
     ? (leader < 0 ? 'Partieende · geteilter Sieg' : mode === 1
       ? (leader === 0 ? 'Ich habe gewonnen' : 'Der Gegner hat gewonnen')
       : sideName(leader) + ' gewinnt')
-    : 'Runde ' + s.round + ' von 3 · Am Zug: ' + seatName(s.p);
-  const left = 2-Math.floor(s.step/s.n);
-  el('action-budget').textContent = s.done ? '' : 'Noch '+left+(left===1?' Aktion':' Aktionen');
+    : 'Runde ' + s.round + ' von 3 · ' + (s.pendingRound ? 'Wertung abgeschlossen' : 'Am Zug: ' + seatName(s.p));
+  const left = actionsPerRound(s)-Math.floor(s.step/s.n);
+  el('action-budget').textContent = s.done || s.pendingRound ? '' : 'Noch '+left+(left===1?' Aktion':' Aktionen');
   el('dragon-test-status').hidden = !s.dragonRewardUsed;
   el('test-duel-session').hidden = duelSource !== 'recipe';
   if (duelSource === 'recipe') el('test-duel-pairing').textContent = 'Testduell · ' + s.deckTitles.join(' gegen ');
@@ -1315,12 +1398,13 @@ function render() {
     const site = byId.get(id);
     const name = site.name;
     const {saga,locked,closed,fear} = locationAt(s,i);
+    const [art,artAlt]=locationImage(site,saga);
     const dragonBadge = fear ? '<small class="dragon-badge">Drachenhort · gesperrt' +
       (dragonReward(s,s.units[fear.dragon].p) ? '<br>Halten: +1 Karte' : '') + '</small>' : '';
     const bettors = s.pledges.flatMap((place,player) => place === id ? [seatName(player)] : []);
     const sideText = (saga ? 'Sagenseite' : 'Alltagsseite') + (locked ? ' · Ausgang gesperrt' : '') + (closed ? ' · Zuzug gesperrt' : '');
     return '<article tabindex="0" data-site="' + id + '" aria-label="' + name + '" class="' + (saga ? 'saga' : '') + '">' +
-      '<div class="site-heading">' + (site.art ? '<img class="site-portrait" src="' + site.art + '" alt="' + site.artAlt + '">' : '') +
+      '<div class="site-heading">' + (art ? '<img class="site-portrait" src="' + art + '" alt="' + artAlt + '">' : '') +
       '<div><div class="placebadge">' + collectionMarks[site.collection] + ' ' + site.collection + ' · ' + typeMarks[site.type] + ' ' + site.type + '</div>' +
       '<small>' + sideText + '</small><h3>' + name + '</h3></div></div><small class="site-rule">' + site.effect + '</small>' +
       (bettors.length ? '<p class="place-pledge">Ortswette · ' + bettors.join(' / ') + '</p>' : '') +
@@ -1343,6 +1427,13 @@ function render() {
     actions.className = 'rematch-actions';
     button(actions,'Rückkampf',() => rematch(false)).className = 'replay';
     if (s.n === 2) button(actions,'Rückkampf mit Seitentausch',() => rematch(true));
+    return;
+  }
+  if (s.pendingRound) {
+    drawTargets([]);
+    el('target-hint').textContent = '';
+    const resume = button(panel, s.round === 3 ? 'Partie abschließen' : 'Nächste Runde bestätigen', () => playMove(moves(s)[0]));
+    resume.className = 'confirm-round';
     return;
   }
   if (covered) {
@@ -1374,6 +1465,8 @@ function render() {
     if (!tooLate) front.querySelector('.picture').onclick = () => chooseGroup(card);
     if (mobileBoard.matches) {
       const info = front.querySelector('.inspect');
+      info.textContent='Info';
+      info.removeAttribute('aria-pressed');
       info.removeAttribute('aria-expanded');
       info.removeAttribute('aria-controls');
       info.setAttribute('aria-haspopup','dialog');

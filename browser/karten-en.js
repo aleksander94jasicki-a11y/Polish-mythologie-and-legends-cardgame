@@ -204,7 +204,7 @@ const englishCardArt = {
   "szewczyk-skuba": "Skuba sews the bait for the dragon by lamplight.",
   "syrenka-warszawska": "The Warsaw Mermaid with a sword and shield.",
   "zlota-kaczka": "A golden duck in a dark vault.",
-  "piwnica-bazyliszka": "A basilisk lurks behind a candle in a brick cellar.",
+  "piwnica-bazyliszka": "A cool-lit cellar with stairs and barrels.",
   "lochy-palacu-ostrogskich": "A golden duck swims through flooded vaults.",
   "brzeg-wisly": "A rowing boat on the Vistula bank, with Warsaw across the river.",
   "lajkonik": "Lajkonik dances in a decorated hobbyhorse costume in Kraków’s market square.",
@@ -227,4 +227,13 @@ const englishCardArt = {
   "wioslo-flisaka": "A wooden raft oar by the Vistula, with a duck beside it.",
   "umowa-z-rybakiem": "Two men lean over an agreement on a barrel by the Vistula at night.",
   "kramarz-z-rynku": "A vendor sits beside a set of balance scales under a striped market stall."
+};
+
+const englishSagaArt = {
+  "piwnica-bazyliszka": "Warm candlelight falls across the mirror in the Basilisk’s cellar.",
+  "lochy-palacu-ostrogskich": "A princess appears above the flooded vaults.",
+  "wieza-mariacka": "A ghostly trumpeter plays over the rooftops of Kraków.",
+  "brzeg-wisly": "Mist hangs over the dark waters of the Vistula.",
+  "karczma-rzym": "Two figures seal a pact at a tavern table.",
+  "grota-lokietka": "A silver spiderweb covers the cave entrance."
 };

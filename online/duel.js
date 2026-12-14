@@ -5,7 +5,7 @@ const languageKeyOnline = 'podania.language.v1';
 const sessionKey = 'podania.online.session.v1';
 const relayOrigin = location.origin === "https://aleksander94jasicki-a11y.github.io" ? "https://podania-private-duel-relay.aleksander94-jasicki.chatgpt.site" : '';
 const cardMap = new Map(podaniaCards.map(card=>[card.id,card]));
-const actionsText = {pass:'Passen',reposition:'Reisen',retell:'Sage erzählen'};
+const actionsText = {pass:'Passen',reposition:'Reisen',retell:'Sage erzählen','confirm-round':'Runde bestätigen'};
 const opaque = /^[A-Za-z0-9_-]{32}$/;
 const saved = key => {
   try {return localStorage.getItem(key);} catch {return null;}
@@ -65,8 +65,19 @@ function showCard(id) {
   $('info-title').textContent = nameOf(id);
   $('info-effect').textContent = effect;
   $('info-lore').textContent = lore;
+  $('info-lore').hidden = true;
+  $('info-effect').hidden = false;
+  $('info-toggle').textContent = tx('Lore zeigen','Show lore');
+  $('info-toggle').setAttribute('aria-pressed','false');
   $('info').showModal();
 }
+$('info-toggle').onclick=()=>{
+  const showLore=$('info-lore').hidden;
+  $('info-lore').hidden=!showLore;
+  $('info-effect').hidden=showLore;
+  $('info-toggle').setAttribute('aria-pressed',String(showLore));
+  $('info-toggle').textContent=showLore ? tx('Effekt zeigen','Show effect') : tx('Lore zeigen','Show lore');
+};
 function message() {
   if (errorKey) return tx(...(errors[errorKey] || errors.server_error));
   if (view?.waiting) return tx('Warte auf die zweite Person.','Waiting for the second player.');
@@ -87,8 +98,8 @@ function repaint() {
   for (const option of $('deck').options) option.textContent = publicText(option.dataset.title);
   $('glossary-title').textContent = tx('So spielst du und Spielbegriffe','How to play and glossary');
   $('glossary-rules').textContent = tx(
-    'Zwei Aktionen je Spieler und Runde. Wähle eine Karte oder Aktion, dann den Ort und die gewünschte Option. Die meisten Stimmen an einem Ort bringen 1 Ruhm. Bei Gleichstand gibt es keinen Punkt.',
-    'Each player gets two actions per round. Choose a card or action, then a location and an option. The sole leader at each location earns 1 Renown. A tie earns no point.');
+    (view?.rulesVersion >= 3 ? 'Drei Aktionen je Spieler und Runde. Nach der Wertung bestätigt die letzte aktive Person die Runde. ' : 'Zwei Aktionen je Spieler und Runde. ') + ' Wähle eine Karte oder Aktion, dann den Ort und die gewünschte Option. Die meisten Stimmen an einem Ort bringen 1 Ruhm. Bei Gleichstand gibt es keinen Punkt.',
+    (view?.rulesVersion >= 3 ? 'Three actions per player per round. After scoring, the last player confirms the round. ' : 'Each player gets two actions per round. ') + ' Choose a card or action, then a location and an option. The sole leader at each location earns 1 Renown. A tie earns no point.');
   $('glossary-states').textContent = tx(
     'Verstummt: 0 Stimmen. Verborgen: nicht direkt gegnerisch anvisierbar. Gesichert: Gegner können die Figur nicht versetzen. Die Ortsregel kann sich ändern, wenn der Ort auf die Sagenseite wechselt.',
     'Silenced: 0 votes. Hidden: opponents cannot target the figure directly. Anchored: opponents cannot move the figure. The location’s rule can change when it flips to its legend side.');
@@ -106,13 +117,13 @@ function repaint() {
     $('copy').textContent = tx('Link kopieren','Copy link');
   }
   if (!view || view.waiting) return;
-  $('action-hint').textContent = view.finished ? '' : view.active !== view.player ? tx('Warte auf den gegnerischen Zug.','Waiting for your opponent.') :
+  $('action-hint').textContent = view.finished ? '' : view.pendingRound ? (view.active === view.player ? tx('Bestätige die Wertung.','Confirm the round results.') : tx('Warte auf die Rundenbestätigung.','Waiting for round confirmation.')) : view.active !== view.player ? tx('Warte auf den gegnerischen Zug.','Waiting for your opponent.') :
     choice ? tx('Wähle einen markierten Ort oder eine Option.','Choose a highlighted location or an option.') : tx('Wähle eine Karte oder Aktion.','Choose a card or action.');
   $('score').textContent = tx('Ruhm','Renown') + ' · ' + view.scores.map((points,seat)=>us(seat)+' '+points).join(' · ');
   $('turn').textContent = view.finished ?
     (view.winner < 0 ? tx('Partieende · geteilter Sieg','Match over · draw') :
       (view.winner === view.player ? tx('Ich habe gewonnen','I won') : tx('Der Gegner hat gewonnen','The opponent won'))) :
-      tx('Runde ','Round ') + view.round + ' / 3 · ' + (view.active === view.player ? tx('Du bist am Zug','Your turn') : tx('Gegner ist am Zug','Opponent’s turn'));
+      tx('Runde ','Round ') + view.round + ' / 3 · ' + (view.pendingRound ? tx('Wertung abgeschlossen','Round scored') : view.active === view.player ? tx('Du bist am Zug','Your turn') : tx('Gegner ist am Zug','Opponent’s turn'));
   $('hand-label').textContent = tx('Meine Hand','My hand') + ' · ' + publicText(view.decks[view.player]) +
     ' · ' + tx('Verdeckte Gegnerkarten: ','Hidden opponent cards: ') + view.opponentHandSize;
   $('log-label').textContent = tx('Partieprotokoll','Match log');
@@ -124,17 +135,35 @@ function repaint() {
   for (const where of view.locations) {
     const location = place(board,'article','');
     if (where.legend) location.classList.add('legend');
+    const site=cardMap.get(where.id), art=where.legend && site.sagaArt ? site.sagaArt : site.art;
+    if (art) {
+      const img=place(location,'img','');
+      img.className='site-portrait';
+      img.src='../'+art;
+      img.alt=where.legend && site.sagaArt ? (lang==='en'?englishSagaArt[site.id]:site.sagaAlt) : (lang==='en'?englishCardArt[site.id]:site.artAlt);
+    }
     place(location,'h4',nameOf(where.id));
     const conditions = [where.legend ? tx('Sagenseite','Legend side') : tx('Alltagsseite','Everyday side'),
       where.exitBlocked && tx('Ausgang gesperrt','exit blocked'), where.entryBlocked && tx('Zuzug gesperrt','entry blocked')].filter(Boolean);
     place(location,'small',conditions.join(' · '));
     place(location,'div',tx('Stimmen','Votes')+' · '+where.votes.map((points,seat)=>us(seat)+' '+points).join(' · '));
     const figures = place(location,'ul','');
+    figures.className='field-cards';
     for (const figure of where.figures) {
       const states = [figure.hidden && tx('verborgen','hidden'),figure.silenced && tx('verstummt','silenced'),
         figure.anchored && tx('gesichert','anchored'),figure.mirrored && tx('Spiegel','mirror'),
         figure.ward && tx('Blickschutz','gaze protection')].filter(Boolean);
-      place(figures,'li',nameOf(figure.id)+' ('+us(figure.owner)+') · '+figure.votes+(states.length ? ' · '+states.join(', ') : ''));
+      const current=cardMap.get(figure.id), piece=place(figures,'li','');
+      piece.className=figure.owner===view.player?'owned':'rival';
+      const art=place(piece,'div','');
+      art.className=figure.hidden?'figure-art veiled':'figure-art';
+      if (current.art) {
+        const img=place(art,'img','');
+        img.src='../'+current.art;
+        img.alt='';
+      }
+      place(piece,'strong',nameOf(figure.id));
+      place(piece,'small',(figure.owner===view.player?'◆ ':'◇ ')+us(figure.owner)+' · '+figure.votes+(states.length ? ' · '+states.join(', ') : ''));
     }
     control(location,tx('Ort-Info','Location info'),()=>showCard(where.id));
     const here = view.actions.filter(action=>action.card===choice && action.location===where.id);
@@ -162,6 +191,12 @@ function repaint() {
     select.disabled=busy || !view.actions.some(action=>action.card===id);
   }
   $('actions').replaceChildren();
+  if (view.pendingRound) {
+    const confirmation=view.actions.find(action=>action.card==='confirm-round');
+    if (confirmation) control($('actions'),view.round===3 ? tx('Partie abschließen','Finish match') : tx('Nächste Runde bestätigen','Confirm next round'),()=>play(confirmation.index)).disabled=busy;
+    clearTargets();
+    return;
+  }
   for (const id of new Set(view.actions.map(action=>action.card).filter(id=>!cardMap.has(id)))) {
     const b=control($('actions'),nameOf(id),()=>selectAction(id));
     b.setAttribute('aria-pressed',String(choice===id));
@@ -257,7 +292,7 @@ $('lobby-form').onsubmit=async event=>{
   repaint();
   try {
     const deck=$('deck').value;
-    const reply=invitation ? await api('/'+invitation.id+'/join',{deck,invite:invitation.invite}) : await api('',{deck,rulesVersion:2});
+    const reply=invitation ? await api('/'+invitation.id+'/join',{deck,invite:invitation.invite}) : await api('',{deck,rulesVersion:3});
     session={id:reply.id,session:reply.session,invite:reply.invite};
     try {sessionStorage.setItem(sessionKey,JSON.stringify(session));} catch {}
     accept(reply.state);

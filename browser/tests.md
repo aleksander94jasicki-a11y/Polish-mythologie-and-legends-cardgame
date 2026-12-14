@@ -37,3 +37,9 @@ Sagenvorlagen: [Höhle bei Ojców](https://visitmalopolska.pl/pl/obiekt/-/poi/ja
 ## Skubas Köder und englische Anzeige
 
 Skuba kann beim Ausspielen eine sichtbare, ungesicherte gegnerische Figur von seinem Ort weglocken. Ausgang und Zuzug am gewählten Ziel müssen frei sein. Das Ausspielen mit Köder kostet wie die Variante ohne Köder eine Aktion. Die Schafattrappe bleibt in der optionalen Drachenhort-Regel verfügbar. Laufende Online-Räume behalten die bei ihrer Erstellung festgelegte Regelversion. Die englische Anzeige lokalisiert Namen und Kartentexte. Deckcodes verwenden weiterhin die stabilen Karten-IDs.
+
+## Drei Aktionen und bestätigte Runden
+
+Neue Partien geben jedem Sitz drei Aktionen pro Runde. Wer passt, verbraucht eine Aktion. Zu Beginn der Folgerunde zieht jeder Sitz bis zu drei Karten aus dem vorhandenen Stapel, plus oder minus die bisherigen Karteneffekte. Startdecks und Deckcodes behalten ihre Größe. Die Wertung erfolgt nach der letzten Aktion. Brett und Ergebnis bleiben bis zur Bestätigung sichtbar. Im Botduell bestätigt die menschliche Person. Im Online-Duell bestätigt der letzte aktive Sitz. Laufende ältere Räume behalten ihre zwei Aktionen und ihren bisherigen Rundenübergang.
+
+Das Kartenbuch bietet Typ-, Sammlungs- und Merkmalsfilter. Beispiel für eine Verwandlung: Die Goldene Ente zählt als Sagenwesen gemäß der gezeigten Gestalt. Lajkonik zählt als Mensch, weil der Brauch eine verkleidete Person zeigt. Twardowski bleibt als Sagengestalt ein Mensch.

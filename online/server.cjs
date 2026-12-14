@@ -58,6 +58,7 @@ function publicState(room, player) {
   if (!s) return {...lobby,waiting:true};
   return {...lobby,waiting:false, round:s.round, active:s.p, finished:s.done,
     scores:s.score, winner:s.done ? rules.lead(s.score) : null,
+    pendingRound:Boolean(s.pendingRound),
     hand:s.hands[player], opponentHandSize:s.hands[1-player].length,
     locations:s.siteIds.map((id,l) => {
       const where = rules.locationAt(s,l);
@@ -97,7 +98,7 @@ function createDuelServer() {
         window.count++;
         lastCreate.set(ip,window);
         const id = token(), invite = token(), session = token();
-        const rulesVersion = body.rulesVersion === rules.matchRulesVersion ? rules.matchRulesVersion : 1;
+        const rulesVersion = Number.isInteger(body.rulesVersion) && body.rulesVersion >= 2 && body.rulesVersion <= rules.matchRulesVersion ? body.rulesVersion : 1;
         const room = {seq:0,rulesVersion,expires:now+roomTTL,invite:digest(invite),sessions:[digest(session)],decks:[body.deck],match:null};
         rooms.set(id,room);
         return json(res,201,{id,invite,session,state:publicState(room,0)});

@@ -1,4 +1,25 @@
 const englishText = {
+  "Runde bestätigen": "Confirm round",
+  "Wertung abgeschlossen": "Round scored",
+  "Nächste Runde bestätigen": "Confirm next round",
+  "Partie abschließen": "Finish match",
+  "Typ": "Type",
+  "Alle Typen": "All types",
+  "Sammlung": "Collection",
+  "Alle Sammlungen": "All collections",
+  "Merkmal": "Trait",
+  "Alle Merkmale": "All traits",
+  "Menschen": "Humans",
+  "Mensch": "Human",
+  "Sagenwesen": "Mythic being",
+  "Menschen und Sagenwesen": "Humans and mythic beings",
+  "Auch legendäre Menschen wie Twardowski und Skuba bleiben Menschen. Die verwandelte Goldene Ente zählt in ihrer Gestalt auf der Karte als Sagenwesen.": "Legendary humans like Twardowski and Skuba still count as humans. The transformed Golden Duck counts as a mythic being in the form shown on the card.",
+  "Stichwort": "Keyword",
+  "Legendy Polski": "Legends of Poland",
+  "Lore zeigen": "Show lore",
+  "Effekt zeigen": "Show effect",
+  "◆ I": "◆ Me",
+  "◇ G": "◇ Opponent",
   "Kraków i okolice": "Kraków and Its Surroundings",
   "Warszawa i Urzecze": "Warsaw and the Riverlands",
   "G": "O",
@@ -64,7 +85,7 @@ const englishText = {
   "Orte starten auf der Alltagsseite. Der Auslöser auf der Karte oder „Sage erzählen“ wendet den Ort. Seine neue Regel gilt für alle bis zum Spielende.": "Locations start on their everyday side. The card’s trigger or the Tell legend action flips a location. Its new rule applies to everyone until the match ends.",
   "Abbrechen": "Cancel",
   "So spielst du": "How to play",
-  "Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Zu Beginn werden drei unterschiedliche Orte aus den Ortskarten eurer Starter gezogen und offen ausgelegt. Gleiche Ortskarten kommen einmal in den Pool. Jeder Spieler hat zwei Aktionen pro Runde. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Spieler zweimal direkt hintereinander. Zu viert spielen 1 und 3 gegen 2 und 4. Jeder Sitz kann sein Deck wählen.": "Choose a card or action, then a location or figure. At the start, draw three different locations from the selected decks’ location cards. Duplicate locations enter the pool once. Each player gets two actions per round. Figures usually give one vote. A tied lead earns no Renown. After scoring, remove figures and equipment; legend sides stay. Players can tell the legend of an occupied location they have a figure at to flip it. In the final round of a duel, the second player acts twice in a row. With four players, 1 and 3 face 2 and 4. Each seat chooses its own deck.",
+  "Wähle eine Handkarte oder eine Aktion und danach einen Ort oder eine Figur. Zu Beginn werden drei unterschiedliche Orte aus den Ortskarten eurer Starter gezogen und offen ausgelegt. Gleiche Ortskarten kommen einmal in den Pool. Jeder Spieler hat drei Aktionen pro Runde. Passen ist erlaubt. Die Wertung bleibt sichtbar, bis die Runde bestätigt wird. Figuren zählen je eine Stimme. Bei geteilter Führung erhält niemand Ruhm. Nach der Wertung verschwinden Figuren und Ausrüstung, die Sagenseiten bleiben. Jeder kann an einem eigenen besetzten Ort eine Sage erzählen und ihn so wenden. Im Duell zieht in der Schlussrunde der zweite Spieler zweimal direkt hintereinander. Zu viert spielen 1 und 3 gegen 2 und 4. Jeder Sitz kann sein Deck wählen.": "Choose a card or action, then a location or figure. At the start, draw three different locations from the selected decks’ location cards. Duplicate locations enter the pool once. Each player gets three actions per round. You may pass. Scoring stays visible until the round is confirmed. Figures usually give one vote. A tied lead earns no Renown. After scoring, remove figures and equipment; legend sides stay. Players can tell the legend of an occupied location they have a figure at to flip it. In the final round of a duel, the second player acts twice in a row. With four players, 1 and 3 face 2 and 4. Each seat chooses its own deck.",
   "Partieprotokoll": "Match log",
   "Schließen": "Close",
   "Kartenbuch · alle 37 Motive": "Card book · all 37 cards",
@@ -272,6 +293,7 @@ function englishSeat(label) {
 }
 
 const languagePatterns = [
+  [/^(\d+) Motive$/, (_m,n) => n + (+n===1 ? ' card' : ' cards')],
   [/^Runde (\d+) von (\d+)$/, 'Round $1 of $2'], [/^Runde (\d+)$/, 'Round $1'],
   [/^Am Zug: (.+)$/, (_m,seat) => seat === 'Ich' ? 'Your turn' : seat === 'Gegner' ? 'Opponent’s turn' : 'Turn: ' + englishSeat(seat)], [/^Noch (\d+) Aktion(?:en)?$/, (_m,n) => n + (+n===1 ? ' action left' : ' actions left')],
   [/^Deine Hand$/, 'Your hand'], [/^Gerät weitergeben$/, 'Pass the device'],
@@ -363,6 +385,7 @@ function initLanguage() {
     englishText[card.effect] = effect;
     englishText[card.lore] = lore;
     if (card.artAlt) englishText[card.artAlt] = englishCardArt[card.id];
+    if (card.sagaAlt) englishText[card.sagaAlt] = englishSagaArt[card.id];
   }
   for (const [id,translations] of Object.entries(englishGuides)) {
     for (let i=0;i<translations.length;i++) englishText[testDuelGuides[id][i]] = translations[i];
