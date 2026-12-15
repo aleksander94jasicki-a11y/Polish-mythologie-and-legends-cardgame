@@ -57,7 +57,7 @@ Spiel-Referenz: `517abd0`. Die verlinkten Werkstattentwürfe sind nicht live. �
 | P-039 | Święta Kinga | Figur | [Werkstatt 06](../karten-06/) |
 | P-040 | Pierścień św. Kingi | Gegenstand | [Werkstatt 02](../karten-02/) |
 | P-041 | Komora Janowice | Ort | Prüfen |
-| P-042 | Skarbnik | Figur | Vorrang |
+| P-042 | Skarbnik | Figur | [Werkstatt 09](../karten-09/) |
 | P-043 | Kopalnia Soli Bochnia | Ort | Prüfen |
 | P-130 | Władysław Łokietek i pajęczyna | Figur / Gegenstand | Motiv live |
 | P-131 | Grota Łokietka | Ort | Motiv live |
@@ -76,7 +76,7 @@ Spiel-Referenz: `517abd0`. Die verlinkten Werkstattentwürfe sind nicht live. �
 | P-149 | Konkurs szopek krakowskich | Brauch | [Werkstatt 03](../karten-03/) |
 | P-150 | Emaus na Zwierzyńcu | Brauch | Vorrang |
 | P-151 | Pucheroki | Brauch | [Werkstatt 04](../karten-04/) |
-| P-152 | Siuda Baba | Brauch | Offen |
+| P-152 | Siuda Baba | Brauch | [Werkstatt 09](../karten-09/) |
 | P-153 | Intronizacja Króla Kurkowego | Brauch | [Werkstatt 04](../karten-04/) |
 | P-154 | Pochód Lajkonika | Brauch | [Werkstatt 04](../karten-04/) |
 | P-155 | Szopkarz spod Sukiennic | Figur | Prüfen |
