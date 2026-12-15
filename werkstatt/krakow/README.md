@@ -29,7 +29,7 @@ Spiel-Referenz: `517abd0`. Die verlinkten Werkstattentwürfe sind nicht live. �
 | P-011 | Czakram wawelski | Fertigkeit | Prüfen |
 | P-012 | Dwaj bracia, budowniczowie wież mariackich | Figur | [Werkstatt 05](../karten-05/) |
 | P-013 | Wieże mariackie | Ort | Motiv live |
-| P-014 | Nóż w Sukiennicach | Gegenstand | Offen |
+| P-014 | Nóż w Sukiennicach | Gegenstand | [Werkstatt 08](../karten-08/) |
 | P-015 | Hejnalista mariacki | Figur | Motiv live |
 | P-016 | Hejnał mariacki | Fertigkeit | Prüfen |
 | P-017 | Gołębie krakowskie | Figur | [Werkstatt 01](../karten-01/) |
@@ -47,7 +47,7 @@ Spiel-Referenz: `517abd0`. Die verlinkten Werkstattentwürfe sind nicht live. �
 | P-029 | Pan Twardowski | Figur | Motiv live |
 | P-030 | Cyrograf Twardowskiego | Fertigkeit | Motiv live |
 | P-031 | Karczma „Rzym” | Ort | Motiv live |
-| P-032 | Pani Twardowska | Figur | Offen |
+| P-032 | Pani Twardowska | Figur | [Werkstatt 08](../karten-08/) |
 | P-033 | Mefistofeles | Figur | Prüfen |
 | P-034 | Skałki Twardowskiego | Ort | Offen |
 | P-035 | Zakrzówek | Ort | Offen |
@@ -62,7 +62,7 @@ Spiel-Referenz: `517abd0`. Die verlinkten Werkstattentwürfe sind nicht live. �
 | P-130 | Władysław Łokietek i pajęczyna | Figur / Gegenstand | Motiv live |
 | P-131 | Grota Łokietka | Ort | Motiv live |
 | P-132 | Kazimierz Wielki i Esterka | Figur | Offen |
-| P-133 | Po mądrość do Adasia | Fertigkeit | Vorrang |
+| P-133 | Po mądrość do Adasia | Fertigkeit | [Werkstatt 08](../karten-08/) |
 | P-139 | Drzewko emausowe | Gegenstand | [Werkstatt 03](../karten-03/) |
 | P-140 | Gliniany gwizdek z Emausu | Gegenstand | Prüfen |
 | P-141 | Buława Lajkonika | Gegenstand | Vorrang |
