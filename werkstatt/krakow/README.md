@@ -12,7 +12,7 @@ Ziel fürs Spiel: aus Kraków allein ein legales Deck mit 15 **verschiedenen** K
 
 ## Fundusstatus
 
-Spiel-Referenz: `517abd0`. Die verlinkten Werkstattentwürfe sind nicht live. Bei den beiden Hügeln fehlen noch die Sagenseiten. „Prüfen“ heißt Überschneidung, schwache Eigenständigkeit oder unpassende Behandlung einer realen Tradition vermeiden. „Offen“ ist keine automatische Einbauzusage.
+Spiel-Referenz: `517abd0`. Die verlinkten Werkstattentwürfe sind nicht live. „Prüfen“ heißt Überschneidung, schwache Eigenständigkeit oder unpassende Behandlung einer realen Tradition vermeiden. „Offen“ ist keine automatische Einbauzusage.
 
 | ID | Motiv | Typ laut Fundus | Status |
 | --- | --- | --- | --- |

@@ -28,6 +28,6 @@ Zwei **Orte** der Sammlung **Kraków i okolice**. Noch nicht implementierte Test
 - **Zusammenspiel:** Beide Effekte sind sammlungsunabhängig. Jede Seite bekommt ihr eigenes Rundensignal; Neutralisierung schaltet den jeweiligen Ortseffekt aus. Testen, ob der schnelle Seitenwechsel und die Möglichkeit, Stille auszuweichen, den Verlust der Stellung angemessen ausgleichen.
 
 ## Bilder
-- [Krakushügel, Alltag](P-005-kopiec-krakusa-alltag.webp)
-- [Wandahügel, Alltag](P-007-kopiec-wandy-alltag.webp)
-- Aktivierte Sagenseiten stehen noch aus.
+- Krakushügel: [Alltag](P-005-kopiec-krakusa-alltag.webp) · [Sage](P-005-kopiec-krakusa-sage.webp)
+- Wandahügel: [Alltag](P-007-kopiec-wandy-alltag.webp) · [Sage](P-007-kopiec-wandy-sage.webp)
+
