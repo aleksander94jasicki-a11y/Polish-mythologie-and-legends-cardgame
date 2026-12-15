@@ -423,6 +423,8 @@ const podaniaCards = [
     "collection": "Kraków i okolice",
     "effect": "Beim Ausspielen darfst du eine sichtbare, hörbare gegnerische Figur hier bis zur Wertung verstummen lassen. Danach darf Twardowski einmal legal zu einem Nachbarort reisen. Reisen löst den Eintrittseffekt nicht erneut aus.",
     "lore": "In einer Krakauer Überlieferung entkommt Twardowski dem Teufel und bleibt auf dem Mond zurück. Sein Schweigezauber ist eine Spielidee.",
+    "art": "browser/twardowski-na-ksiezycu.webp",
+    "artAlt": "Twardowski betet in der Luft. Der Teufel lässt ihn los, unter ihm leuchtet die schräge Mondsichel.",
     "introducedRules": 4
   },
   {

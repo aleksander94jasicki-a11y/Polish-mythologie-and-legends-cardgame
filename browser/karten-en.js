@@ -199,6 +199,7 @@ const englishCardNames = {
 
 const englishCardArt = {
   "hej-sokoly": "A determined rider beneath falcons in the sky.",
+  "twardowski-na-ksiezycu": "Twardowski prays in midair as the devil lets go above a tilted crescent moon.",
   "kwiat-paproci": "A glowing flower among fern fronds on a dark forest floor.",
   "szewczyk-lutek": "A young cobbler in medieval clothing with his tools and a leather shoe.",
   "wladyslaw-lokietek": "Łokietek crouches in a rocky hideout and looks outside.",
