@@ -35,6 +35,7 @@ const nameOf = id => publicText(cardMap.get(id)?.name || actionsText[id] || id);
 const publicText = message => lang === 'en' ? translateGameText(message) : message;
 const us = seat => seat === view.player ? tx('Ich','Me') : tx('Gegner','Opponent');
 const errors = {
+  rules_version_unavailable:['Das 15-Karten-Format ist auf diesem Relay noch nicht verfügbar.','The 15-card format is not available on this relay yet.'],
   invalid_deck:['Deck ungültig.','Invalid deck.'],
   room_unavailable:['Raum oder Sitzung nicht verfügbar.','Room or session unavailable.'],
   try_later:['Zu viele neue Räume. Versuche es etwas später erneut.','Too many new rooms. Try again shortly.'],
@@ -99,8 +100,8 @@ function repaint() {
   for (const option of $('deck').options) option.textContent = publicText(option.dataset.title);
   $('glossary-title').textContent = tx('So spielst du und Spielbegriffe','How to play and glossary');
   $('glossary-rules').textContent = tx(
-    (view?.rulesVersion >= 3 ? 'Drei Aktionen je Spieler und Runde. Nach der Wertung bestätigt die letzte aktive Person die Runde. ' : 'Zwei Aktionen je Spieler und Runde. ') + ' Wähle eine Karte oder Aktion, dann den Ort und die gewünschte Option. Die meisten Stimmen an einem Ort bringen 1 Ruhm. Bei Gleichstand gibt es keinen Punkt.',
-    (view?.rulesVersion >= 3 ? 'Three actions per player per round. After scoring, the last player confirms the round. ' : 'Each player gets two actions per round. ') + ' Choose a card or action, then a location and an option. The sole leader at each location earns 1 Renown. A tie earns no point.');
+    (view?.rulesVersion >= 5 ? '15 Einzelkarten, drei Aktionen und höchstens zwei direkt ausgespielte Figuren je Runde. ' : '') + (view?.rulesVersion >= 3 ? 'Drei Aktionen je Spieler und Runde. Nach der Wertung bestätigt die letzte aktive Person die Runde. ' : 'Zwei Aktionen je Spieler und Runde. ') + ' Wähle eine Karte oder Aktion, dann den Ort und die gewünschte Option. Die meisten Stimmen an einem Ort bringen 1 Ruhm. Bei Gleichstand gibt es keinen Punkt.',
+    (view?.rulesVersion >= 5 ? '15 unique cards, three actions and at most two figures played directly each round. ' : '') + (view?.rulesVersion >= 3 ? 'Three actions per player per round. After scoring, the last player confirms the round. ' : 'Each player gets two actions per round. ') + ' Choose a card or action, then a location and an option. The sole leader at each location earns 1 Renown. A tie earns no point.');
   $('glossary-states').textContent = tx(
     'Verstummt: 0 Stimmen. Verborgen: nicht direkt gegnerisch anvisierbar. Gesichert: Gegner können die Figur nicht versetzen. Die Ortsregel kann sich ändern, wenn der Ort auf die Sagenseite wechselt.',
     'Silenced: 0 votes. Hidden: opponents cannot target the figure directly. Anchored: opponents cannot move the figure. The location’s rule can change when it flips to its legend side.');
@@ -121,6 +122,7 @@ function repaint() {
   $('action-hint').textContent = view.finished ? '' : view.pendingRound ? (view.active === view.player ? tx('Bestätige die Wertung.','Confirm the round results.') : tx('Warte auf die Rundenbestätigung.','Waiting for round confirmation.')) : view.active !== view.player ? tx('Warte auf den gegnerischen Zug.','Waiting for your opponent.') :
     choice ? tx('Wähle einen markierten Ort oder eine Option.','Choose a highlighted location or an option.') : tx('Wähle eine Karte oder Aktion.','Choose a card or action.');
   if (view.suppressed) $('action-hint').textContent += ' · ' + tx('Karteneffekte und Sagenseiten ruhen','Card and legend effects suspended');
+  if (view.rulesVersion>=5 && !view.finished && !view.pendingRound) $('action-hint').textContent += ' · ' + tx('Figuren direkt: ','Direct figures: ') + view.directFiguresLeft + tx(' von 2 frei',' of 2 left');
   $('score').textContent = tx('Ruhm','Renown') + ' · ' + view.scores.map((points,seat)=>us(seat)+' '+points).join(' · ');
   $('turn').textContent = view.finished ?
     (view.winner < 0 ? tx('Partieende · geteilter Sieg','Match over · draw') :
@@ -303,7 +305,8 @@ $('lobby-form').onsubmit=async event=>{
   repaint();
   try {
     const deck=$('deck').value;
-    const reply=invitation ? await api('/'+invitation.id+'/join',{deck,invite:invitation.invite}) : await api('',{deck,rulesVersion:4});
+    const reply=invitation ? await api('/'+invitation.id+'/join',{deck,invite:invitation.invite}) : await api('',{deck,rulesVersion:5});
+    if (!invitation && reply.state.rulesVersion!==5) throw Error('rules_version_unavailable');
     session={id:reply.id,session:reply.session,invite:reply.invite};
     try {sessionStorage.setItem(sessionKey,JSON.stringify(session));} catch {}
     accept(reply.state);

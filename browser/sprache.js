@@ -1,4 +1,19 @@
 const englishText = {
+  "Alte Spielstile":"Legacy play styles",
+  "Alte Mischrezepte":"Legacy mixed recipes",
+  "Warszawa + neutrale Legenden": "Warsaw + Neutral Legends",
+  "15-Karten-Decks": "15-card decks",
+  "Alte Starter": "Legacy starters",
+  "Alte Testrezepte": "Legacy test recipes",
+  "Meine 15-Karten-Decks": "My 15-card decks",
+  "Meine alten Decks": "My legacy decks",
+  "Wähle für alle Sitze dasselbe Deckformat.": "Choose the same deck format for every seat.",
+  "Archivkarten anzeigen": "Show archived cards",
+  "Diese Karte ist bereits im Deck.": "This card is already in the deck.",
+  "Das Deck ist voll.": "The deck is full.",
+  "Prüfe den Namen, die Kartenzahl und die drei verschiedenen Orte. Ein Deck braucht mindestens sieben Figuren.": "Check the name, card count, and three distinct locations. A deck needs at least seven figures.",
+  "Figurenlimit erreicht": "Figure limit reached",
+  "Neue Decks enthalten 15 verschiedene Spielkarten, mindestens 7 Figuren und 3 separate Orte. Vorhandene 10-Karten-Decks bleiben als Altformat spielbar.": "New decks contain 15 unique play cards, at least 7 figures, and 3 separate locations. Existing 10-card decks remain playable in the legacy format.",
   "Mond und Drachenfeuer":"Moon and Dragonfire",
   "Luteks Weg":"Lutek’s Road",
   "Kartenbuch": "Card book",
@@ -317,6 +332,7 @@ function englishSeat(label) {
 }
 
 const languagePatterns = [
+  [/^Figuren direkt: (\d+) von 2 frei$/, 'Direct figures: $1 of 2 left'],
   [/^(.+) behalten$/, 'Keep $1'], [/^An (.+) ausrüsten$/, 'Equip $1'],
   [/^(.+) verstummen lassen$/, 'Silence $1'], [/^Weiter nach (.+)$/, 'Then travel to $1'],
   [/^(\d+) Motive$/, (_m,n) => n + (+n===1 ? ' card' : ' cards')],

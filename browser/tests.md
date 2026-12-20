@@ -74,3 +74,11 @@ Reproduzierbar mit `node browser/sagen.test.cjs --compare`. Pro Paarung wurden 2
 | Luteks Weg gegen Starter Kraków | 4 / 69 / 23 | 29 / 35 / 32 |
 
 In einem getrennten Vergleich von Schutz gegen Aufbruch stiegen die Rękawka-Ausspiele von 67 auf 70. Das Floßruder wurde 18 statt 19 Mal gespielt. Beide Varianten hatten 34 Remis. Die Zahlen beschreiben die Entscheidungen dieser Bots; Spielspaß und die Stärke am menschlichen Tisch sind offene Testfragen.
+
+## 15-Karten-Format im Review
+
+Regelversion 5 nutzt 15 unterschiedliche Spielkarten pro Sitz und drei getrennte, unterschiedliche Ortskarten. Die Karten-ID darf in mehreren Decks vorkommen. Pro Runde bleiben drei Aktionen und bis zu zwei direkte Figurenausspiele je Sitz. Eine Bewegung oder eine durch einen Effekt erzeugte Figur verbraucht keinen Platz dieses Limits. Die bestehende Farnblüten-Auswahl schließt die bereits begonnene Aktion ab.
+
+Im lokalen Setup sind Decks desselben Formats miteinander spielbar. Vorhandene Speicherstände und `PODANIA1` bleiben im bisherigen Format. `PODANIA2` kennzeichnet neue Singleton-Decks. Die alten Rezepte sind weiterhin auswählbar. Drei Archivkarten bleiben unter „Archivkarten anzeigen“ auffindbar. Der Druckbogen zeigt die aktiven Karten. Das neue Warschau-Deck umfasst 13 regionale Karten sowie Świtezianka und Kwiat paproci.
+
+`node --test browser/einzeldecks.test.cjs` prüft alle lokalen Vorlagen, Deckcodes, die vier Online-Presets und Aktionsgrenzen. Für den lokalen Datenbank-Wechsel zuerst den Baseline-Relay bauen und dann den Test mit `PODANIA_BASELINE_RELAY=/pfad/zur/baseline.mjs node --test online/relay/rotation.test.cjs` starten. Der Test öffnet und spielt einen realen Raum im kompilierten Baseline-Worker, schließt die Datenbank, startet den Kandidaten mit derselben Datei und setzt die Partie mit beiden Sitzungsschlüsseln fort. Das deckt den Quellenwechsel mit lokalem SQLite ab. Eine Freigabe auf dem gehosteten Relay braucht zusätzlich die Staging-Prüfung mit dessen D1-Bindung.

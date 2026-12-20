@@ -1,5 +1,4 @@
-const rules={start,moves,turn,lead,label,votes,locationAt,figureVotes,isSilenced,cards:podaniaCards,decks:[...podaniaStarter.decks,...podaniaNewRecipes.filter(deck=>deck.requiredRules)],matchRulesVersion};
-const deckById = new Map(rules.decks.map(deck=>[deck.id,deck]));
+const rules={start,moves,turn,lead,label,votes,locationAt,figureVotes,isSilenced,cards:podaniaCards,onlinePreset,directFiguresLeft,matchRulesVersion};
 const allowedOrigin = 'https://aleksander94jasicki-a11y.github.io';
 const opaque = /^[A-Za-z0-9_-]{32}$/;
 const ttl = 6 * 60 * 60 * 1000;
@@ -70,7 +69,7 @@ async function service(request,env) {
       if (origin!==allowedOrigin) return error(403,'invalid_origin');
       const data=await bodyOf(request);
       const rulesVersion= Number.isInteger(data.rulesVersion) && data.rulesVersion >= 2 && data.rulesVersion <= rules.matchRulesVersion ? data.rulesVersion : 1;
-      if (!deckById.has(data.deck) || (deckById.get(data.deck).requiredRules ?? 1)>rulesVersion) return error(400,'invalid_deck');
+      if (!rules.onlinePreset(data.deck,rulesVersion)) return error(400,'invalid_deck');
       const now=Date.now(),bucket=Math.floor(now/60000);
       const ip=await digest(request.headers.get('CF-Connecting-IP') || 'unknown');
       const rate=await DB.prepare('INSERT INTO room_rate (source,bucket,uses) VALUES (?,?,1) ON CONFLICT(source,bucket) DO UPDATE SET uses=uses+1 WHERE uses<8')
@@ -102,13 +101,13 @@ async function service(request,env) {
     if (operation==='join' && request.method==='POST') {
       const data=await bodyOf(request);
       if (!await matches(data.invite,room.invite)) return error(404,'room_unavailable');
-      if (!deckById.has(data.deck) || (deckById.get(data.deck).requiredRules ?? 1)>(room.rulesVersion ?? 1)) return error(400,'invalid_deck');
+      if (!rules.onlinePreset(data.deck,room.rulesVersion ?? 1)) return error(400,'invalid_deck');
       const session=token();
       room.invite=null;
       room.sessions.push(await digest(session));
       room.decks.push(data.deck);
-      room.match=rules.start(2,crypto.getRandomValues(new Uint32Array(1))[0],undefined,0,room.decks.map(id=>deckById.get(id)));
-      room.match.rulesVersion=room.rulesVersion ?? 1;
+      const version=room.rulesVersion ?? 1;
+      room.match=rules.start(2,crypto.getRandomValues(new Uint32Array(1))[0],undefined,0,room.decks.map(id=>rules.onlinePreset(id,version)),false,version);
       if (!await save()) return error(404,'room_unavailable');
       return respond(200,{id,session,state:publicState(room,1)});
     }

@@ -9,9 +9,8 @@ const {runInNewContext} = require('node:vm');
 const root = join(__dirname,'..');
 const read = name => readFileSync(join(root,name),'utf8');
 const engine = read('index.html').split('<script>')[1].split('const el=id=>')[0];
-const data = ['browser/karten.js','browser/starter-v0.4.js','browser/rezepte-v0.6.js'].map(read).join('\n');
-const rules = runInNewContext(data + engine + '\n({start, moves, turn, lead, label, votes, locationAt, figureVotes, isSilenced, decks:[...podaniaStarter.decks,...podaniaNewRecipes.filter(deck=>deck.requiredRules)], cards:podaniaCards, matchRulesVersion})');
-const deckById = new Map(rules.decks.map(deck => [deck.id,deck]));
+const data = ['browser/karten.js','browser/starter-v0.4.js','browser/rezepte-v0.6.js','browser/einzeldecks.js'].map(read).join('\n');
+const rules = runInNewContext(data + engine + '\n({start, moves, turn, lead, label, votes, locationAt, figureVotes, isSilenced, onlinePreset,directFiguresLeft,cards:podaniaCards, matchRulesVersion})');
 const token = () => randomBytes(24).toString('base64url');
 const digest = value => createHash('sha256').update(value).digest();
 const tokenPattern = /^[A-Za-z0-9_-]{32}$/;
@@ -54,11 +53,12 @@ function playerFor(req,room) {
 
 function publicState(room, player) {
   const s = room.match;
-  const lobby = {player,seq:room.seq,rulesVersion:room.rulesVersion ?? 1,decks:room.decks.map(id=>deckById.get(id).title)};
+  const version=room.rulesVersion ?? 1;
+  const lobby = {player,seq:room.seq,rulesVersion:version,decks:room.decks.map(id=>rules.onlinePreset(id,version).title)};
   if (!s) return {...lobby,waiting:true};
   return {...lobby,waiting:false, round:s.round, active:s.p, finished:s.done,
     scores:s.score, winner:s.done ? rules.lead(s.score) : null,
-    pendingRound:Boolean(s.pendingRound),suppressed:Boolean(s.suppressed),pendingFlower:Boolean(s.pendingFlower),
+    pendingRound:Boolean(s.pendingRound),directFiguresLeft:rules.directFiguresLeft(s,player),suppressed:Boolean(s.suppressed),pendingFlower:Boolean(s.pendingFlower),
     hand:s.hands[player], handMarks:s.marked?.[player] ?? {}, opponentHandSize:s.hands[1-player].length,
     locations:s.siteIds.map((id,l) => {
       const where = rules.locationAt(s,l);
@@ -89,7 +89,7 @@ function createDuelServer() {
       if (pathname === '/api/rooms' && req.method === 'POST') {
         const body = await bodyOf(req);
         const rulesVersion = Number.isInteger(body.rulesVersion) && body.rulesVersion >= 2 && body.rulesVersion <= rules.matchRulesVersion ? body.rulesVersion : 1;
-        if (!deckById.has(body.deck) || (deckById.get(body.deck).requiredRules ?? 1)>rulesVersion) return status(res,400,'invalid_deck');
+        if (!rules.onlinePreset(body.deck,rulesVersion)) return status(res,400,'invalid_deck');
         const now = Date.now();
         for (const [id,room] of rooms) if (room.expires <= now) rooms.delete(id);
         for (const [ip,window] of lastCreate) if (window.until <= now) lastCreate.delete(ip);
@@ -111,13 +111,13 @@ function createDuelServer() {
         if (operation === 'join' && req.method === 'POST') {
           const body = await bodyOf(req);
           if (!matches(body.invite,room.invite)) return status(res,404,'room_unavailable');
-          if (!deckById.has(body.deck) || (deckById.get(body.deck).requiredRules ?? 1)>room.rulesVersion) return status(res,400,'invalid_deck');
+          if (!rules.onlinePreset(body.deck,room.rulesVersion ?? 1)) return status(res,400,'invalid_deck');
           const session = token();
           room.invite = null;
           room.sessions.push(digest(session));
           room.decks.push(body.deck);
-          room.match = rules.start(2,randomBytes(4).readUInt32BE(),undefined,0,room.decks.map(id=>deckById.get(id)));
-          room.match.rulesVersion = room.rulesVersion;
+          const version=room.rulesVersion ?? 1;
+          room.match = rules.start(2,randomBytes(4).readUInt32BE(),undefined,0,room.decks.map(id=>rules.onlinePreset(id,version)),false,version);
           room.seq++;
           return json(res,200,{id,session,state:publicState(room,1)});
         }

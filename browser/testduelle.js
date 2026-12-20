@@ -1,7 +1,8 @@
 const testDuelGroups = [
-  ['Spielstile', ['pakt','mobil','schutz','druck','stoerung']],
-  ['Mischrezepte', ['wette','patt','stadttor']],
-  ['Starter', ['krakow','warszawa']]
+  ['15-Karten-Decks', ['single-krakow','single-warszawa','single-nachtpfad','single-luteks-weg']],
+  ['Alte Spielstile', ['pakt','mobil','schutz','druck','stoerung']],
+  ['Alte Mischrezepte', ['wette','patt','stadttor']],
+  ['Alte Starter', ['krakow','warszawa']]
 ];
 
 const testDuelGuides = {
@@ -31,7 +32,7 @@ function initTestDuels() {
   const drawer = el('test-duels');
   const modeSelect = el('test-duel-mode');
   const seats = ['a','b'].map(key => el('test-deck-'+key));
-  const decks = new Map([...allDeckRecipes,...podaniaStarter.decks].map(deck => [deck.id,deck]));
+  const decks = new Map(templateDecks().map(deck => [deck.id,deck]));
 
   for (const select of seats) {
     for (const [title,ids] of testDuelGroups) {
@@ -41,12 +42,12 @@ function initTestDuels() {
       select.append(group);
     }
   }
-  seats[0].value = 'pakt';
-  seats[1].value = 'mobil';
+  seats[0].value = 'single-krakow';
+  seats[1].value = 'single-warszawa';
 
   function showGuide(seat) {
     const info = el('test-guide-'+(seat === 0 ? 'a' : 'b'));
-    const [strategy,weakness,key] = testDuelGuides[seats[seat].value];
+    const [strategy,weakness,key] = testDuelGuides[seats[seat].value.replace(/^single-/,'')] || testDuelGuides[seats[seat].value==='single-nachtpfad'?'wette':'patt'];
     info.replaceChildren();
     detailText(info,'dt','Strategie');
     detailText(info,'dd',strategy);
@@ -72,15 +73,15 @@ function initTestDuels() {
     showGuide(1);
   };
   function startFromDrawer(nextMode, selected, source) {
+    if (!beginDuel(nextMode,selected,false,source)) return;
     drawer.open = false;
     el('match-setup').open = false;
-    beginDuel(nextMode,selected,false,source);
     el('duel-table').focus();
   }
   el('test-duel-form').onsubmit = event => {
     event.preventDefault();
     startFromDrawer(Number(modeSelect.value),seats.map(select => decks.get(select.value)),'recipe');
   };
-  el('test-duel-return').onclick = () => startFromDrawer(1,podaniaStarter.decks,'starter');
+  el('test-duel-return').onclick = () => startFromDrawer(1,singletonLocalDecks.slice(0,2),'starter');
   if (new URLSearchParams(location.search).get('testduell') === '1') drawer.open = true;
 }

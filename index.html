@@ -425,7 +425,7 @@
     </div>
   </form>
 </details>
-<div class="game-setup"><details id="match-setup" open><summary>Partie und Decks</summary><label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button>
+<div class="game-setup"><details id="match-setup" open><summary>Partie und Decks</summary><label>Spielmodus <select id="mode"><option value="1">Du gegen den Bot</option><option value="2">Zwei am selben Gerät</option><option value="3">Drei am selben Gerät</option><option value="4">Vier am selben Gerät · 2 gegen 2</option></select></label><button id="new" class="primary">Neue Partie</button><p id="match-format-message" role="status"></p>
 <label class="dragon-choice"><input id="dragon-opt-in" type="checkbox" aria-describedby="dragon-choice-help"> Drachenhort testen</label>
 <small id="dragon-choice-help">Testregel für Botduell und zwei am selben Gerät. Die Auswahl gilt ab der nächsten Partie.</small>
 <div id="deck-selects"><label><span>Mein Deck</span> <select id="deck-seat-0"></select></label>
@@ -434,7 +434,7 @@
 <label hidden><span>Deck für Spieler 4</span> <select id="deck-seat-3"></select></label></div>
 </details><details class="deck-builder" id="deck-builder">
   <summary>Deck bauen und speichern</summary>
-  <p>10 Karten, davon mindestens 7 Figuren. Höchstens 2 Exemplare pro Karte und 3 verschiedene Orte. Gespeicherte Decks sind an diesen Browser gebunden.</p>
+  <p>Neue Decks enthalten 15 verschiedene Spielkarten, mindestens 7 Figuren und 3 separate Orte. Vorhandene 10-Karten-Decks bleiben als Altformat spielbar.</p>
   <div class="deck-toolbar">
     <label>Gespeicherte Decks und Vorlagen <select id="deck-library"></select></label>
     <button type="button" id="deck-load">Öffnen</button>
@@ -506,7 +506,7 @@
   <h2 id="table-detail-title"></h2>
   <div id="table-detail-body"></div>
 </dialog>
-<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch</summary><div class="catalog-filters"><label>Typ<select id="catalog-type"><option value="">Alle Typen</option><option value="Figur">Figur</option><option value="Gegenstand">Gegenstand</option><option value="Fertigkeit">Fertigkeit</option><option value="Ort">Ort</option></select></label><label>Sammlung<select id="catalog-collection"><option value="">Alle Sammlungen</option><option value="Kraków i okolice">Kraków i okolice</option><option value="Warszawa i Urzecze">Warszawa i Urzecze</option><option value="Legendy Polski">Legendy Polski</option></select></label><label>Merkmal<select id="catalog-trait"><option value="">Alle Merkmale</option><option value="human">Menschen</option><option value="mythic">Sagenwesen</option><option value="song">Lied</option></select></label><label>Stichwort<input type="search" id="catalog-query"></label></div><p id="catalog-count" role="status"></p><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script src="browser/partieverlauf.js"></script><script src="browser/karten-en.js"></script><script src="browser/sprache.js"></script><script>
+<aside id="feature" aria-label="Karte im Porträt"></aside><details class="catalog"><summary>Kartenbuch</summary><div class="catalog-filters"><label>Typ<select id="catalog-type"><option value="">Alle Typen</option><option value="Figur">Figur</option><option value="Gegenstand">Gegenstand</option><option value="Fertigkeit">Fertigkeit</option><option value="Ort">Ort</option></select></label><label>Sammlung<select id="catalog-collection"><option value="">Alle Sammlungen</option><option value="Kraków i okolice">Kraków i okolice</option><option value="Warszawa i Urzecze">Warszawa i Urzecze</option><option value="Legendy Polski">Legendy Polski</option></select></label><label>Merkmal<select id="catalog-trait"><option value="">Alle Merkmale</option><option value="human">Menschen</option><option value="mythic">Sagenwesen</option><option value="song">Lied</option></select></label><label>Stichwort<input type="search" id="catalog-query"></label><label><input type="checkbox" id="catalog-archive"> Archivkarten anzeigen</label></div><p id="catalog-count" role="status"></p><div class="shelf" id="collection"></div></details><section id="printCards" aria-label="Druckbogen"></section><footer><a href="https://github.com/aleksander94jasicki-a11y/Polish-mythologie-and-legends-cardgame/blob/main/browser/tests.md">Regeländerungen und Spieltests</a></footer></main><script src="browser/karten.js"></script><script src="browser/starter-v0.4.js"></script><script src="browser/rezepte-v0.5.js"></script><script src="browser/rezepte-v0.6.js"></script><script src="browser/einzeldecks.js"></script><script src="browser/deckbau.js"></script><script src="browser/testduelle.js"></script><script src="browser/partieverlauf.js"></script><script src="browser/karten-en.js"></script><script src="browser/sprache.js"></script><script>
 const byId = new Map(podaniaCards.map(card => [card.id, card]));
 const siteName = (s,l) => byId.get(s.siteIds[l]).name;
 const locationAt = (s,l) => s.locations[s.siteIds[l]];
@@ -531,10 +531,11 @@ function drawSites(starters, rand, selected = podaniaStarter.decks.filter(deck =
   const pool = podaniaStarter.decks.flatMap(deck => deck.sites).filter(id => activeSites.has(id));
   return shuffle(pool, rand).slice(0, podaniaStarter.boardSize);
 }
-const matchRulesVersion = 4;
+const matchRulesVersion = 5;
+const directFiguresLeft = (state, seat = state.p) => state.rulesVersion >= 5 ? 2-state.directFigures[seat] : null;
 const newLegends = state => state.rulesVersion >= 4;
 const actionsPerRound = state => state.rulesVersion >= 3 ? 3 : 2;
-function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragonRule = false) {
+function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragonRule = false, rulesVersion = 4) {
   const rand = rng(seed), hands = [], decks = [], starters = [];
   const chosen = selected ?? Array.from({length:n}, (_,seat) => seatDeck(n, seat, firstDeck));
   for (let seat = 0; seat < n; seat++) {
@@ -548,7 +549,8 @@ function start(n, seed, first = seed % n, firstDeck = 0, selected = null, dragon
   // Keep the location draw independent of deck shuffles.
   const siteIds = drawSites(starters, rng(seed ^ 0x7f4a7c15), chosen);
   const locations = Object.fromEntries(siteIds.map(id => [id, {saga:false, locked:false, closed:false}]));
-  const match = {n,seed,rulesVersion:matchRulesVersion,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
+  const match = {n,seed,rulesVersion,p:first,first,round:1,step:0,hands,decks,starters,deckTitles:chosen.map(deck => deck.title),siteIds,locations,pledges:Array(n).fill(null),units:[],score:Array(n===4?2:n).fill(0),log:[],done:false};
+  if (rulesVersion >= 5) match.directFigures=Array(n).fill(0);
   if (newLegends(match)) { match.nextFigureId=0; match.arrivalId=0; match.flightCount=0; match.marked=Array.from({length:n},()=>({})); match.cellarUsed=Array(n).fill(false); }
   if (dragonRule && n === 2) match.dragonRewardUsed = Array(n).fill(false);
   return match;
@@ -819,7 +821,8 @@ function moves(s) {
     if (s.decks.some(deck=>deck.length)) actions.push({c:'cellar-boon',l:cellar,t:-1,share:true});
   }
   actions.push({c:'pass',l:-1,t:-1});
-  return s.dragonRewardUsed && !s.suppressed ? dragonMoves(s, actions) : actions;
+  const legal = s.dragonRewardUsed && !s.suppressed ? dragonMoves(s,actions) : actions;
+  return directFiguresLeft(s)===0 ? legal.filter(move=>!isFigure(move.c)) : legal;
 }
 function draw(s,p,n){s.hands[p].push(...s.decks[p].splice(0,n))}
 function moveFigure(s, unit, destination) {
@@ -1043,11 +1046,14 @@ function turn(s, m, names = {seat: i => 'Sitz ' + (i + 1), side: i => 'Seite ' +
     finishAction(s,names);
     return;
   }
+  const directPlay = s.rulesVersion >= 5 && isFigure(m.c);
+  if (directPlay && directFiguresLeft(s)===0) return;
   const message = names.seat(s.p) + ' · ' + label(s, m, names.seat);
   s.log.push(message);
   const before = s.review && reviewBoard(s);
   const historyStart = s.log.length;
   act(s,m);
+  if (directPlay) s.directFigures[s.p]++;
   if (before) reviewMove(s,m,message,before,s.log.slice(historyStart));
   if (!s.pendingFlower) finishAction(s,names);
 }
@@ -1090,6 +1096,7 @@ function finishRound(s,winners,names) {
   s.p=s.first;
   s.round++;
   s.step=0;
+  if (s.directFigures) s.directFigures.fill(0);
   delete s.suppressed;
   s.units=[];
   for(const place of Object.values(s.locations)) {
@@ -1191,7 +1198,7 @@ function filtersChanged() {
   for (const node of el('collection').children) {
     const card=byId.get(node.dataset.card);
     const keywords=[card.name,englishCardNames[card.id],card.effect,card.lore,...englishCards[card.id]].join(' ').toLocaleLowerCase();
-    node.hidden=Boolean((type && card.type!==type) || (collection && card.collection!==collection) ||
+    node.hidden=Boolean((card.retired && !el('catalog-archive').checked) || (type && card.type!==type) || (collection && card.collection!==collection) ||
       (trait && card.trait!==trait) || (term && !keywords.includes(term)));
     if (!node.hidden) shown++;
   }
@@ -1201,7 +1208,7 @@ function showcase() {
   const gallery=el('collection');
   for (const card of orderedCards) gallery.append(face(standardCard(card)));
   el('feature').append(face(standardCard(byId.get('pan-twardowski'))));
-  for (const id of ['catalog-type','catalog-collection','catalog-trait','catalog-query']) el(id).addEventListener('input',filtersChanged);
+  for (const id of ['catalog-type','catalog-collection','catalog-trait','catalog-query','catalog-archive']) el(id).addEventListener('input',filtersChanged);
   filtersChanged();
 }
 
@@ -1224,11 +1231,14 @@ function newGame() {
 }
 
 function beginDuel(nextMode, decks, dragonRule, source = 'setup') {
+  const formats = new Set(decks.map(deck=>deck.deckFormat ?? 1));
+  el('match-format-message').textContent = formats.size>1 ? 'Wähle für alle Sitze dasselbe Deckformat.' : '';
+  if (formats.size>1) {el('match-setup').open=true; return false;}
   mode = nextMode;
   duelSource = source;
   duelSetup = {decks,dragonRule};
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  game = start(Math.max(2, mode), seed, undefined, 0, decks, dragonRule);
+  game = start(Math.max(2, mode),seed,undefined,0,decks,dragonRule,formats.has(2)?5:4);
   game.review = {rounds:[],actions:[]};
   for (const id of Object.keys(dragonEffects)) {
     el('collection').querySelector('[data-card="' + id + '"]').replaceWith(face(duelCard(byId.get(id))));
@@ -1238,6 +1248,7 @@ function beginDuel(nextMode, decks, dragonRule, source = 'setup') {
   covered = mode > 1;
   group = null;
   advance();
+  return true;
 }
 
 function rematch(swap) {
@@ -1604,7 +1615,8 @@ function render() {
     : 'Runde ' + s.round + ' von 3 · ' + (s.pendingRound ? 'Wertung abgeschlossen' : 'Am Zug: ' + seatName(s.p));
   const left = actionsPerRound(s)-Math.floor(s.step/s.n);
   el('action-budget').textContent = (s.done || s.pendingRound ? '' : 'Noch '+left+(left===1?' Aktion':' Aktionen'))+
-    (s.suppressed ? ' · Karteneffekte und Sagenseiten ruhen' : '');
+    (s.suppressed ? ' · Karteneffekte und Sagenseiten ruhen' : '') +
+    (s.rulesVersion>=5 && !s.done && !s.pendingRound ? ' · Figuren direkt: '+directFiguresLeft(s)+' von 2 frei' : '');
   el('dragon-test-status').hidden = !s.dragonRewardUsed;
   el('test-duel-session').hidden = duelSource !== 'recipe';
   if (duelSource === 'recipe') el('test-duel-pairing').textContent = 'Testduell · ' + s.deckTitles.join(' gegen ');
@@ -1683,7 +1695,8 @@ function render() {
     const view = duelCard(byId.get(card));
     const tooLate = s.dragonRewardUsed && card === 'smok-wawelski' && s.step >= s.n;
     const front = face(view);
-    if (!tooLate) front.querySelector('.picture').onclick = () => chooseGroup(card);
+    const capReached = isFigure(card) && directFiguresLeft(s)===0;
+    if (!tooLate && !capReached) front.querySelector('.picture').onclick = () => chooseGroup(card);
     if (mobileBoard.matches) {
       const info = front.querySelector('.inspect');
       info.textContent='Info';
@@ -1697,11 +1710,11 @@ function render() {
     entry.append(front);
     shelf.append(entry);
     const count = s.hands[s.p].filter(id => id === card).length;
-    const select = button(entry, tooLate ? 'Nur erste Aktion' : 'Auswählen' + (count > 1 ? ' ×' + count : ''), () => chooseGroup(card), group === card);
-    select.disabled = Boolean(tooLate);
+    const select = button(entry, capReached ? 'Figurenlimit erreicht' : tooLate ? 'Nur erste Aktion' : 'Auswählen' + (count > 1 ? ' ×' + count : ''), () => chooseGroup(card), group === card);
+    select.disabled = Boolean(tooLate || capReached);
     select.className = 'choose-card';
     select.dataset.choice = card;
-    select.setAttribute('aria-label', cardName(card) + (tooLate ? ' · nur erste Aktion' : ' auswählen'));
+    select.setAttribute('aria-label', cardName(card) + (capReached ? ' · Figurenlimit erreicht' : tooLate ? ' · nur erste Aktion' : ' auswählen'));
   }
   const actions = document.createElement('div');
   actions.className = 'hand-actions';
@@ -1712,7 +1725,7 @@ function render() {
   shelf.scrollLeft = previousScroll;
   drawTargets(all.filter(move => move.c === group));
 }
-showcase();for(const card of orderedCards)el('printCards').append(face(standardCard(card)));el('duel-table').addEventListener('keydown', handleTableKeys);
+showcase();for(const card of orderedCards.filter(card=>!card.retired))el('printCards').append(face(standardCard(card)));el('duel-table').addEventListener('keydown', handleTableKeys);
 function updateDragonChoice() {
   el('dragon-opt-in').disabled = Number(el('mode').value) > 2;
 }
@@ -1723,6 +1736,7 @@ initTestDuels();
 if (new URLSearchParams(location.search).get('drachenhort') === '1') {
   el('dragon-opt-in').checked = true;
   el('deck-seat-0').value = 'stadttor';
+  el('deck-seat-1').value = 'warszawa';
 }
 updateDragonChoice();
 el('new').onclick=() => {
