@@ -41,3 +41,7 @@ The selected optional counter scored 50.0% versus 29.2% for its reference agains
 ## Checkpoint 2026-12-27 — agent-information pilot
 
 A fixed 160-game probe and 16 exact historical reconstructions separate policy behavior from card behavior. Controlled hidden-information swaps affected the old evaluators. The single public-information comparator passed the targeted invariance tests and chose the pact wager 14/101 times compared with 10/96 under the old agents. It did not improve that deck's pooled point rate. See the [agent-information pilot](2026-12-27-agent-information-pilot.md) and [aggregate results](2026-12-27-agent-information-pilot.csv).
+
+## Checkpoint 2026-12-27 — bot information correction
+
+Targeted tests reproduced draw-order and opposing-hand advantages in the old agents. Seven hidden-state substitutions preserved both corrected choices. The fixed 144-game comparison found unchanged normal point rate and a 1.39-point tactical decrease, with broad uncertainty. Earlier bot balance findings may reflect the old evaluators' access to hidden information. See the [correction checkpoint](2026-12-27-bot-fairness.md) and [aggregate outcomes](2026-12-27-bot-fairness.csv).
