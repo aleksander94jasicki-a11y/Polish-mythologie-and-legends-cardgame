@@ -53,3 +53,7 @@ The corrected agents preserved the relative lead of Deckung und Ausweg over the 
 ## Checkpoint 2026-12-27 — geprüfte Combo-Landkarte
 
 Sechs Zugketten aus Reise, Wiederherstellung, Risiko, Schutz, 1670-Mix und Ortsaktivierung sind mit legalen Zugfolgen, Kontern und Ziehchancen dokumentiert. 26 Brettfälle und 123 Zugübergänge liefen ohne neue Simulationspartien. Das Spiel bleibt auf v55. Siehe [Combo-Landkarte](2026-12-27-combo-map.md), [Effektgraph](2026-12-27-combo-map.json) und [Ziehchancen](2026-12-27-combo-draw.csv).
+
+## Checkpoint 2026-12-27 — drei Deckrezepte aus der Combo-Landkarte
+
+Drei sparsame Mutationen wurden mit fairen Bots gegen Kontrolle, Schutz und Bewegung geprüft. Keine erfüllte die vorab festgelegte Aufnahmehürde. Das Screening nutzte 144 neue Partien und der Wiederanlauf 144 Cachetreffer. Verfügbar sind der [Vergleich](2026-12-27-combo-decks.md), [Mutationen und Ziehchancen](2026-12-27-combo-decks.json) sowie die [Matchup-Tabelle](2026-12-27-combo-decks.csv). Das Spiel bleibt auf v55.

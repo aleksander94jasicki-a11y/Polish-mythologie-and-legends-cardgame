@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "engine": "60bcec5ca64f11234f03ee1935e9437d9db216c2",
+  "source_graph": "855b889f61c8f72646b648321ff856e9cf8dae54",
+  "candidates": [
+    {
+      "id": "test-wege-mit-rueckhalt",
+      "title": "Wege mit Rückhalt",
+      "role": "travel",
+      "anchor": "werkstatt-wege-und-vorzeichen",
+      "swaps": {
+        "workshop-przysiega-dorostolon": "stopka-jadwigi",
+        "kwiat-paproci": "nurt-wisly"
+      },
+      "site_swaps": {},
+      "accessibility": [
+        {
+          "kind": "exact",
+          "card_groups": [
+            [
+              "workshop-weles"
+            ],
+            [
+              "wars",
+              "sawa"
+            ],
+            [
+              "workshop-wrozba-z-wloczni"
+            ]
+          ],
+          "reference": {
+            "4": [
+              23,
+              1365
+            ],
+            "7": [
+              825,
+              6435
+            ],
+            "10": [
+              1122,
+              3003
+            ]
+          },
+          "candidate": {
+            "4": [
+              23,
+              1365
+            ],
+            "7": [
+              825,
+              6435
+            ],
+            "10": [
+              1122,
+              3003
+            ]
+          }
+        },
+        {
+          "kind": "with_alternative",
+          "card_groups": [
+            [
+              "workshop-weles"
+            ],
+            [
+              "wars",
+              "sawa"
+            ],
+            [
+              "workshop-wrozba-z-wloczni",
+              "nurt-wisly",
+              "wioslo-flisaka"
+            ]
+          ],
+          "reference": {
+            "4": [
+              44,
+              1365
+            ],
+            "7": [
+              1365,
+              6435
+            ],
+            "10": [
+              1572,
+              3003
+            ]
+          },
+          "candidate": {
+            "4": [
+              63,
+              1365
+            ],
+            "7": [
+              1701,
+              6435
+            ],
+            "10": [
+              1728,
+              3003
+            ]
+          }
+        }
+      ],
+      "preregistered_screen_passed": false,
+      "outcome": "manual_code_only",
+      "bot_results": {
+        "candidate": {
+          "n": 24,
+          "w": 3,
+          "d": 6,
+          "l": 15,
+          "point": 0.25,
+          "agg": {
+            "slots": 216,
+            "passes": 7,
+            "noPlayableCard": 14,
+            "absentPackageSlots": 213,
+            "fallbackActions": 48,
+            "opportunities": 19,
+            "orderedPayoffs": 0,
+            "otherPayoffs": 3,
+            "pactWagers": 0,
+            "pactBusts": 0,
+            "pactRecoveries": 0,
+            "pactSafe": 0,
+            "packageDrawn": 17,
+            "siteDrawn": 16
+          }
+        },
+        "anchor": {
+          "n": 24,
+          "w": 4,
+          "d": 2,
+          "l": 18,
+          "point": 0.20833333333333334,
+          "agg": {
+            "slots": 216,
+            "passes": 7,
+            "noPlayableCard": 15,
+            "absentPackageSlots": 213,
+            "fallbackActions": 37,
+            "opportunities": 17,
+            "orderedPayoffs": 0,
+            "otherPayoffs": 3,
+            "pactWagers": 0,
+            "pactBusts": 0,
+            "pactRecoveries": 0,
+            "pactSafe": 0,
+            "packageDrawn": 19,
+            "siteDrawn": 16
+          }
+        },
+        "paired_block_range": [
+          0.041666666666666664,
+          0.041666666666666664
+        ],
+        "gates": {
+          "overall": false,
+          "minimum": false,
+          "mixedPolicies": false,
+          "paired": true,
+          "holdoutPolicyDirection": true,
+          "noDominance": true,
+          "payoff": true,
+          "newFallback": true
+        }
+      }
+    },
+    {
+      "id": "test-quellenzeugnis",
+      "title": "Zeugnis an der Quelle",
+      "role": "voice",
+      "anchor": "werkstatt-zeugnis-und-fluss",
+      "swaps": {
+        "workshop-strzyga": "lajkonik"
+      },
+      "site_swaps": {
+        "karczma-rzym": "workshop-sadzawka-na-skalce"
+      },
+      "accessibility": [
+        {
+          "kind": "exact",
+          "card_groups": [
+            [
+              "workshop-piotrowin"
+            ],
+            [
+              "switezianka"
+            ],
+            [
+              "workshop-zywawoda"
+            ]
+          ],
+          "reference": {
+            "4": [
+              12,
+              1365
+            ],
+            "7": [
+              495,
+              6435
+            ],
+            "10": [
+              792,
+              3003
+            ]
+          },
+          "candidate": {
+            "4": [
+              12,
+              1365
+            ],
+            "7": [
+              495,
+              6435
+            ],
+            "10": [
+              792,
+              3003
+            ]
+          }
+        },
+        {
+          "kind": "with_alternative",
+          "card_groups": [
+            [
+              "workshop-piotrowin"
+            ],
+            [
+              "switezianka"
+            ],
+            [
+              "workshop-zywawoda",
+              "stopka-jadwigi"
+            ]
+          ],
+          "reference": {
+            "4": [
+              23,
+              1365
+            ],
+            "7": [
+              825,
+              6435
+            ],
+            "10": [
+              1122,
+              3003
+            ]
+          },
+          "candidate": {
+            "4": [
+              23,
+              1365
+            ],
+            "7": [
+              825,
+              6435
+            ],
+            "10": [
+              1122,
+              3003
+            ]
+          }
+        }
+      ],
+      "preregistered_screen_passed": false,
+      "outcome": "manual_code_only",
+      "bot_results": {
+        "candidate": {
+          "n": 24,
+          "w": 3,
+          "d": 7,
+          "l": 14,
+          "point": 0.2708333333333333,
+          "agg": {
+            "slots": 216,
+            "passes": 6,
+            "noPlayableCard": 26,
+            "absentPackageSlots": 193,
+            "fallbackActions": 73,
+            "opportunities": 0,
+            "orderedPayoffs": 0,
+            "otherPayoffs": 0,
+            "pactWagers": 0,
+            "pactBusts": 0,
+            "pactRecoveries": 0,
+            "pactSafe": 0,
+            "packageDrawn": 11,
+            "siteDrawn": 8
+          }
+        },
+        "anchor": {
+          "n": 24,
+          "w": 0,
+          "d": 0,
+          "l": 24,
+          "point": 0,
+          "agg": {
+            "slots": 216,
+            "passes": 16,
+            "noPlayableCard": 23,
+            "absentPackageSlots": 207,
+            "fallbackActions": 82,
+            "opportunities": 0,
+            "orderedPayoffs": 0,
+            "otherPayoffs": 0,
+            "pactWagers": 0,
+            "pactBusts": 0,
+            "pactRecoveries": 0,
+            "pactSafe": 0,
+            "packageDrawn": 11,
+            "siteDrawn": 0
+          }
+        },
+        "paired_block_range": [
+          0.25,
+          0.2916666666666667
+        ],
+        "gates": {
+          "overall": false,
+          "minimum": false,
+          "mixedPolicies": false,
+          "paired": true,
+          "holdoutPolicyDirection": true,
+          "noDominance": true,
+          "payoff": false,
+          "newFallback": true
+        }
+      }
+    },
+    {
+      "id": "test-pakt-mit-rueckweg",
+      "title": "Pakt mit Rückweg",
+      "role": "pact",
+      "anchor": "wette",
+      "swaps": {
+        "umowa-z-rybakiem": "workshop-zywawoda"
+      },
+      "site_swaps": {},
+      "accessibility": [
+        {
+          "kind": "exact",
+          "card_groups": [
+            [
+              "pan-twardowski"
+            ],
+            [
+              "czart-z-karczmy"
+            ]
+          ],
+          "reference": {
+            "4": [
+              78,
+              1365
+            ],
+            "7": [
+              1287,
+              6435
+            ],
+            "10": [
+              1287,
+              3003
+            ]
+          },
+          "candidate": {
+            "4": [
+              78,
+              1365
+            ],
+            "7": [
+              1287,
+              6435
+            ],
+            "10": [
+              1287,
+              3003
+            ]
+          }
+        },
+        {
+          "kind": "with_alternative",
+          "card_groups": [
+            [
+              "pan-twardowski"
+            ],
+            [
+              "czart-z-karczmy"
+            ],
+            [
+              "workshop-zywawoda",
+              "stopka-jadwigi"
+            ]
+          ],
+          "reference": {
+            "4": [
+              12,
+              1365
+            ],
+            "7": [
+              495,
+              6435
+            ],
+            "10": [
+              792,
+              3003
+            ]
+          },
+          "candidate": {
+            "4": [
+              23,
+              1365
+            ],
+            "7": [
+              825,
+              6435
+            ],
+            "10": [
+              1122,
+              3003
+            ]
+          }
+        }
+      ],
+      "preregistered_screen_passed": false,
+      "outcome": "manual_code_only",
+      "bot_results": {
+        "candidate": {
+          "n": 24,
+          "w": 12,
+          "d": 7,
+          "l": 5,
+          "point": 0.6458333333333334,
+          "agg": {
+            "slots": 216,
+            "passes": 6,
+            "noPlayableCard": 35,
+            "absentPackageSlots": 160,
+            "fallbackActions": 111,
+            "opportunities": 6,
+            "orderedPayoffs": 0,
+            "otherPayoffs": 4,
+            "pactWagers": 2,
+            "pactBusts": 2,
+            "pactRecoveries": 2,
+            "pactSafe": 8,
+            "packageDrawn": 16,
+            "siteDrawn": 20
+          }
+        },
+        "anchor": {
+          "n": 24,
+          "w": 14,
+          "d": 7,
+          "l": 3,
+          "point": 0.7291666666666666,
+          "agg": {
+            "slots": 216,
+            "passes": 6,
+            "noPlayableCard": 22,
+            "absentPackageSlots": 160,
+            "fallbackActions": 107,
+            "opportunities": 5,
+            "orderedPayoffs": 0,
+            "otherPayoffs": 4,
+            "pactWagers": 2,
+            "pactBusts": 2,
+            "pactRecoveries": 2,
+            "pactSafe": 9,
+            "packageDrawn": 16,
+            "siteDrawn": 20
+          }
+        },
+        "paired_block_range": [
+          -0.125,
+          -0.041666666666666664
+        ],
+        "gates": {
+          "overall": true,
+          "minimum": true,
+          "mixedPolicies": true,
+          "paired": false,
+          "holdoutPolicyDirection": true,
+          "noDominance": false,
+          "payoff": true,
+          "newFallback": true
+        }
+      }
+    }
+  ],
+  "scored_as": "win=1, draw=0.5",
+  "original_compatibility": "same engine and policies with new per-seat random-stream revision; no exact older result reuse",
+  "runtime": {
+    "cpuSeconds": 5.573044,
+    "wallSeconds": 4.205634945
+  },
+  "summary": {
+    "requests": 144,
+    "newGames": 144,
+    "cacheHits": 0,
+    "compatiblePriorMatches": 0,
+    "priorGamesConsulted": 120
+  },
+  "cached_rerun": {
+    "requests": 144,
+    "newGames": 0,
+    "cacheHits": 144,
+    "compatiblePriorMatches": 0,
+    "priorGamesConsulted": 120
+  },
+  "gates": {
+    "screen": {
+      "minScore": 0.4,
+      "minScoreAnyOpponent": 0.25,
+      "minScoreEitherPolicy": 0.33,
+      "minDelta": -0.05,
+      "maxScore": 0.75,
+      "maxScoreAnyOpponent": 0.81,
+      "minEngineComboPayoffs": 1
+    },
+    "holdout": {
+      "minScore": 0.4,
+      "minScoreAnyOpponent": 0.25,
+      "maxScore": 0.75,
+      "maxScoreAnyOpponent": 0.81,
+      "minDelta": 0.05,
+      "minDeltaEitherPolicy": 0,
+      "minEngineComboPayoffs": 1,
+      "minNewFallbackSelectionsAcrossStages": 1
+    },
+    "holdout_ran": false
+  },
+  "tested_board_cases": 7,
+  "verified_legal_transitions": 35,
+  "public_release": false
+}
