@@ -25,3 +25,7 @@ Normal/tactical figures are model-specific. Sample sizes are counts of completed
 - Prioritize a small set of plausible risk/pact, movement/combo, consistent positioning, control and hybrid decks. Find credible counters without imposing an artificial cycle.
 
 Method references: [NIST sequential DOE](https://www.itl.nist.gov/div898/handbook/pri/section2/pri223.htm), [Glasserman & Yao on common random numbers](https://business.columbia.edu/sites/default/files-efs/pubfiles/4261/glasserman_yao_guidelines.pdf).
+
+## Checkpoint 2026-12-27 — sequential search pilot
+
+The fixed-budget comparison needed 604 fresh games for 1,040 requests, and a cached restart needed zero. It found no advantage for the archive over random search on the small holdout. The new control recipe remains a stress test, and the risk recipe needs human playtesting. The game version was not changed. See the [pilot and limits](2026-12-27-sequential-search.md) and [aggregate holdout results](2026-12-27-sequential-search.csv).
