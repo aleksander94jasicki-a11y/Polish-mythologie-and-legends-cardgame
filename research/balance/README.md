@@ -29,3 +29,7 @@ Method references: [NIST sequential DOE](https://www.itl.nist.gov/div898/handboo
 ## Checkpoint 2026-12-27 — sequential search pilot
 
 The fixed-budget comparison needed 604 fresh games for 1,040 requests, and a cached restart needed zero. It found no advantage for the archive over random search on the small holdout. The new control recipe remains a stress test, and the risk recipe needs human playtesting. The game version was not changed. See the [pilot and limits](2026-12-27-sequential-search.md) and [aggregate holdout results](2026-12-27-sequential-search.csv).
+
+## Checkpoint 2026-12-27 — control counter follow-up
+
+Two targeted deck factors went through screening, refinement, and a fresh holdout. The combined counter scored 64.1% against the control challenge, versus 43.8% for the existing protection reference. The paired lower bound missed the release threshold. The 252 planned outcome requests required 248 new games. A repeated run required zero. See the [control counter checkpoint](2026-12-27-control-counter.md) and [aggregate results](2026-12-27-control-counter.csv).

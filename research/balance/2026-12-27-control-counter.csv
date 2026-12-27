@@ -1,0 +1,11 @@
+phase,strategy,opponent,policy,n,wins,draws,losses,point_percent,opponent_takeovers,opponent_silences
+primary-holdout,combined-counter,control-challenge,normal,16,8,3,5,59.38,4,14
+primary-holdout,combined-counter,control-challenge,tactical,16,8,6,2,68.75,3,12
+primary-holdout,protection-reference,control-challenge,normal,16,4,6,6,43.75,6,13
+primary-holdout,protection-reference,control-challenge,tactical,16,4,6,6,43.75,8,9
+primary-holdout,mobility-reference,control-challenge,normal,16,3,6,7,37.5,11,15
+primary-holdout,mobility-reference,control-challenge,tactical,16,3,5,8,34.38,10,15
+sentinel,combined-counter,trade-hybrid,pooled,12,3,4,5,41.67,8,0
+sentinel,protection-reference,trade-hybrid,pooled,12,1,1,10,12.5,10,0
+sentinel,combined-counter,pact,pooled,12,6,4,2,66.67,0,0
+sentinel,protection-reference,pact,pooled,12,6,3,3,62.5,0,0
