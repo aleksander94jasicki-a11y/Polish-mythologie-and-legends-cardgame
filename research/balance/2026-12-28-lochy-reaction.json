@@ -1,0 +1,330 @@
+{
+  "sample": {
+    "fixtures": 17,
+    "blocks": 16,
+    "pairs": [
+      [
+        "pakt",
+        "stoerung"
+      ],
+      [
+        "warszawa",
+        "mobil"
+      ]
+    ],
+    "seeds": [
+      4158027140,
+      3205071635,
+      2264870230,
+      819627197,
+      3202350840,
+      329102839,
+      3608189674,
+      3873049921,
+      572687788,
+      3342746907,
+      3921950654,
+      3140058117,
+      1634811296,
+      1381815423,
+      674715602,
+      3887994121
+    ],
+    "matches": 256,
+    "elapsedMs": 31363.062501,
+    "cpuMs": 35055.912,
+    "results": [
+      {
+        "policyName": "normal",
+        "ids": [
+          "pakt",
+          "stoerung"
+        ],
+        "old": {
+          "wins": 3,
+          "draws": 4,
+          "losses": 25,
+          "startWins": 16,
+          "startLosses": 12,
+          "legalWindows": 106,
+          "pacts": 22,
+          "shares": 2,
+          "responded": 0,
+          "fulfilled": 0,
+          "paid": 0,
+          "awakened": 31,
+          "counters": {}
+        },
+        "trial": {
+          "wins": 4,
+          "draws": 3,
+          "losses": 25,
+          "startWins": 14,
+          "startLosses": 15,
+          "legalWindows": 57,
+          "pacts": 10,
+          "shares": 0,
+          "responded": 10,
+          "fulfilled": 5,
+          "paid": 10,
+          "awakened": 31,
+          "counters": {
+            "majority": 4,
+            "presence": 1
+          }
+        }
+      },
+      {
+        "policyName": "normal",
+        "ids": [
+          "warszawa",
+          "mobil"
+        ],
+        "old": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 32,
+          "startWins": 16,
+          "startLosses": 16,
+          "legalWindows": 164,
+          "pacts": 26,
+          "shares": 9,
+          "responded": 0,
+          "fulfilled": 0,
+          "paid": 0,
+          "awakened": 32,
+          "counters": {}
+        },
+        "trial": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 32,
+          "startWins": 16,
+          "startLosses": 16,
+          "legalWindows": 108,
+          "pacts": 19,
+          "shares": 0,
+          "responded": 19,
+          "fulfilled": 11,
+          "paid": 22,
+          "awakened": 32,
+          "counters": {
+            "majority": 6,
+            "presence": 2
+          }
+        }
+      },
+      {
+        "policyName": "tactical",
+        "ids": [
+          "pakt",
+          "stoerung"
+        ],
+        "old": {
+          "wins": 7,
+          "draws": 3,
+          "losses": 22,
+          "startWins": 14,
+          "startLosses": 15,
+          "legalWindows": 100,
+          "pacts": 35,
+          "shares": 0,
+          "responded": 0,
+          "fulfilled": 0,
+          "paid": 0,
+          "awakened": 29,
+          "counters": {}
+        },
+        "trial": {
+          "wins": 8,
+          "draws": 2,
+          "losses": 22,
+          "startWins": 13,
+          "startLosses": 17,
+          "legalWindows": 90,
+          "pacts": 13,
+          "shares": 0,
+          "responded": 13,
+          "fulfilled": 5,
+          "paid": 10,
+          "awakened": 31,
+          "counters": {
+            "presence": 4,
+            "majority": 3,
+            "suppressed": 1
+          }
+        }
+      },
+      {
+        "policyName": "tactical",
+        "ids": [
+          "warszawa",
+          "mobil"
+        ],
+        "old": {
+          "wins": 1,
+          "draws": 1,
+          "losses": 30,
+          "startWins": 14,
+          "startLosses": 17,
+          "legalWindows": 158,
+          "pacts": 33,
+          "shares": 0,
+          "responded": 0,
+          "fulfilled": 0,
+          "paid": 0,
+          "awakened": 32,
+          "counters": {}
+        },
+        "trial": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 32,
+          "startWins": 16,
+          "startLosses": 16,
+          "legalWindows": 129,
+          "pacts": 13,
+          "shares": 4,
+          "responded": 17,
+          "fulfilled": 11,
+          "paid": 22,
+          "awakened": 32,
+          "counters": {
+            "majority": 4,
+            "presence": 2
+          }
+        }
+      }
+    ],
+    "fixturesBeforeStudy": 17,
+    "fixturesAfterStudy": 18
+  },
+  "diagnostics": {
+    "paths": [
+      {
+        "case": "contested-tied",
+        "offers": [
+          {
+            "choice": "pact",
+            "estimatedValue": 0.32
+          },
+          {
+            "choice": "share",
+            "estimatedValue": 0.32
+          }
+        ],
+        "bestOther": [
+          {
+            "action": "wars",
+            "estimatedValue": 3.9,
+            "otherPlace": false
+          },
+          {
+            "action": "wars",
+            "estimatedValue": 3.9,
+            "otherPlace": true
+          }
+        ],
+        "normal": "wars",
+        "tactical": "wars"
+      },
+      {
+        "case": "contested-leading",
+        "offers": [
+          {
+            "choice": "pact",
+            "estimatedValue": 3.9999999999999996
+          },
+          {
+            "choice": "share",
+            "estimatedValue": 3.7199999999999998
+          }
+        ],
+        "bestOther": [
+          {
+            "action": "wars",
+            "estimatedValue": 7.3,
+            "otherPlace": true
+          },
+          {
+            "action": "wars",
+            "estimatedValue": 7.3,
+            "otherPlace": true
+          }
+        ],
+        "normal": "wars",
+        "tactical": "wars"
+      },
+      {
+        "case": "rival-not-audible",
+        "offers": [
+          {
+            "choice": "pact",
+            "estimatedValue": 4.4
+          }
+        ],
+        "bestOther": [
+          {
+            "action": "wars",
+            "estimatedValue": 7.699999999999999,
+            "otherPlace": false
+          },
+          {
+            "action": "wars",
+            "estimatedValue": 7.699999999999999,
+            "otherPlace": false
+          }
+        ],
+        "normal": "wars",
+        "tactical": "wars"
+      },
+      {
+        "case": "no-reply-left",
+        "offers": [],
+        "bestOther": [
+          {
+            "action": "wars",
+            "estimatedValue": 7.3,
+            "otherPlace": true
+          },
+          {
+            "action": "wars",
+            "estimatedValue": 7.3,
+            "otherPlace": true
+          }
+        ],
+        "normal": "wars",
+        "tactical": "wars"
+      }
+    ],
+    "continuations": [
+      {
+        "kind": "share",
+        "depart": false,
+        "condition": "shared",
+        "paid": [
+          1,
+          1
+        ]
+      },
+      {
+        "kind": "share",
+        "depart": true,
+        "condition": "presence",
+        "paid": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "hoard",
+        "depart": false,
+        "condition": "pact",
+        "paid": [
+          2,
+          0
+        ]
+      }
+    ]
+  }
+}
