@@ -1,0 +1,13 @@
+mode,policy,revision,n,draws,original_first_player_wins,original_first_player_point_percent,original_first_player_closes,last_move_changed_winner_or_draw,games_with_a_trailer_after_round_two,comebacks
+baseline,pooled,old,16,5,5,46.9,16,5,9,0
+baseline,pooled,corrected,16,4,5,43.8,16,5,9,0
+baseline,normal,old,8,2,3,50.0,8,3,4,0
+baseline,normal,corrected,8,2,3,50.0,8,3,4,0
+baseline,tactical,old,8,3,2,43.8,8,2,5,0
+baseline,tactical,corrected,8,2,2,37.5,8,2,5,0
+coin-final,pooled,old,16,6,4,43.8,8,4,9,0
+coin-final,pooled,corrected,16,5,4,40.6,8,6,9,0
+coin-final,normal,old,8,4,2,50.0,4,3,4,0
+coin-final,normal,corrected,8,4,2,50.0,4,3,4,0
+coin-final,tactical,old,8,2,2,37.5,4,1,5,0
+coin-final,tactical,corrected,8,1,2,31.2,4,3,5,0

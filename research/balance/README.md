@@ -45,3 +45,7 @@ A fixed 160-game probe and 16 exact historical reconstructions separate policy b
 ## Checkpoint 2026-12-27 — bot information correction
 
 Targeted tests reproduced draw-order and opposing-hand advantages in the old agents. Seven hidden-state substitutions preserved both corrected choices. The fixed 144-game comparison found unchanged normal point rate and a 1.39-point tactical decrease, with broad uncertainty. Earlier bot balance findings may reflect the old evaluators' access to hidden information. See the [correction checkpoint](2026-12-27-bot-fairness.md) and [aggregate outcomes](2026-12-27-bot-fairness.csv).
+
+## Checkpoint 2026-12-27 — targeted fair-policy recheck
+
+The corrected agents preserved the relative lead of Deckung und Ausweg over the old protection recipe against the control challenge, and of mobility against Handel und Spuk. A small mirrored initiative probe remains inconclusive. The experiment reused 120 historical games and simulated 120 new comparison games. See the [paired report](2026-12-27-fair-policy-recheck.md), [response graph edges](2026-12-27-fair-policy-recheck.csv), and [initiative aggregates](2026-12-27-fair-policy-recheck-initiative.csv).
