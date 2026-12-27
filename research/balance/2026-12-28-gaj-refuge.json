@@ -1,0 +1,281 @@
+{
+  "spec": {
+    "baseline": "v59 long match with original Gaj Prowego",
+    "design": "20 independent fresh paired seed blocks, two fixed deck pairs, two start orders, two fair policies and two arms. 320 complete two-seat matches. Same 30 unique cards per deck, three fixed board sites, ten rounds, four opening cards, two base draws, three regular player actions and two directly played figures capped. Separate deterministic and targeted continuations measure responses from reachable positions. No outcome-dependent retuning.",
+    "seed": 1129715571,
+    "blocks": 20,
+    "pairs": [
+      [
+        "mobil",
+        "stoerung"
+      ],
+      [
+        "schutz",
+        "krakow"
+      ]
+    ],
+    "thresholds": {
+      "opportunitiesToInterpret": 20,
+      "pointRatePractical": 0.05
+    },
+    "limits": "Individual bot decisions use only own hand and public vote state. Normal estimates ordinary action cost; tactical also evaluates reply branches. When decline is not immediately followed by the defender, use a pass to reach the next opportunity, not the actual opponent hand."
+  },
+  "seeds": [
+    1063319094,
+    565901341,
+    2896042712,
+    2655019095,
+    1419084234,
+    3329689249,
+    1658285964,
+    4236076411,
+    3997113502,
+    1182292837,
+    2983384448,
+    515164895,
+    2755205810,
+    4015667817,
+    193642676,
+    3973477507,
+    378146822,
+    4100597677,
+    3515278632,
+    8291943
+  ],
+  "fixtures": 14,
+  "matches": 320,
+  "cpuMs": 29190.241,
+  "wallMs": 26711.456411,
+  "summary": [
+    {
+      "policy": "normal",
+      "ids": [
+        "mobil",
+        "stoerung"
+      ],
+      "base": {
+        "games": 40,
+        "win": 13,
+        "draw": 5,
+        "loss": 22,
+        "starterPoints": 20.5,
+        "awakened": 22,
+        "offered": 0,
+        "accepted": 0,
+        "declined": 0,
+        "paid": 0,
+        "retained": 0,
+        "countered": 0,
+        "mattered": 0
+      },
+      "trial": {
+        "games": 40,
+        "win": 13,
+        "draw": 5,
+        "loss": 22,
+        "starterPoints": 20.5,
+        "awakened": 22,
+        "offered": 1,
+        "accepted": 1,
+        "declined": 0,
+        "paid": 1,
+        "retained": 1,
+        "countered": 0,
+        "mattered": 1
+      },
+      "pairedPointRate95": [
+        0,
+        0
+      ]
+    },
+    {
+      "policy": "normal",
+      "ids": [
+        "schutz",
+        "krakow"
+      ],
+      "base": {
+        "games": 40,
+        "win": 9,
+        "draw": 10,
+        "loss": 21,
+        "starterPoints": 18,
+        "awakened": 16,
+        "offered": 0,
+        "accepted": 0,
+        "declined": 0,
+        "paid": 0,
+        "retained": 0,
+        "countered": 0,
+        "mattered": 0
+      },
+      "trial": {
+        "games": 40,
+        "win": 9,
+        "draw": 10,
+        "loss": 21,
+        "starterPoints": 18,
+        "awakened": 16,
+        "offered": 0,
+        "accepted": 0,
+        "declined": 0,
+        "paid": 0,
+        "retained": 0,
+        "countered": 0,
+        "mattered": 0
+      },
+      "pairedPointRate95": [
+        0,
+        0
+      ]
+    },
+    {
+      "policy": "tactical",
+      "ids": [
+        "mobil",
+        "stoerung"
+      ],
+      "base": {
+        "games": 40,
+        "win": 6,
+        "draw": 8,
+        "loss": 26,
+        "starterPoints": 20,
+        "awakened": 20,
+        "offered": 0,
+        "accepted": 0,
+        "declined": 0,
+        "paid": 0,
+        "retained": 0,
+        "countered": 0,
+        "mattered": 0
+      },
+      "trial": {
+        "games": 40,
+        "win": 6,
+        "draw": 12,
+        "loss": 22,
+        "starterPoints": 21,
+        "awakened": 22,
+        "offered": 6,
+        "accepted": 5,
+        "declined": 1,
+        "paid": 5,
+        "retained": 1,
+        "countered": 4,
+        "mattered": 1
+      },
+      "pairedPointRate95": [
+        0.0125,
+        0.1
+      ]
+    },
+    {
+      "policy": "tactical",
+      "ids": [
+        "schutz",
+        "krakow"
+      ],
+      "base": {
+        "games": 40,
+        "win": 7,
+        "draw": 7,
+        "loss": 26,
+        "starterPoints": 16.5,
+        "awakened": 20,
+        "offered": 0,
+        "accepted": 0,
+        "declined": 0,
+        "paid": 0,
+        "retained": 0,
+        "countered": 0,
+        "mattered": 0
+      },
+      "trial": {
+        "games": 40,
+        "win": 6,
+        "draw": 9,
+        "loss": 25,
+        "starterPoints": 16.5,
+        "awakened": 20,
+        "offered": 0,
+        "accepted": 0,
+        "declined": 0,
+        "paid": 0,
+        "retained": 0,
+        "countered": 0,
+        "mattered": 0
+      },
+      "pairedPointRate95": [
+        -0.0375,
+        0.0375
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "scenario": "reachable",
+      "answer": [
+        "gaj-decline",
+        "gaj-decline"
+      ],
+      "continuations": [
+        {
+          "choice": "gaj-accept",
+          "ordinaryActionAlternatives": 1,
+          "paid": 1,
+          "retained": 1,
+          "changedGroveWinner": 0,
+          "roundScore": [
+            0,
+            2
+          ]
+        },
+        {
+          "choice": "gaj-decline",
+          "ordinaryActionAlternatives": 11,
+          "paid": 0,
+          "retained": 0,
+          "changedGroveWinner": 0,
+          "roundScore": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "ready-to-play-elsewhere",
+      "answer": [
+        "gaj-decline",
+        "gaj-decline"
+      ],
+      "continuations": [
+        {
+          "choice": "gaj-accept",
+          "ordinaryActionAlternatives": 1,
+          "paid": 1,
+          "retained": 0,
+          "changedGroveWinner": 0,
+          "roundScore": [
+            0,
+            1
+          ]
+        },
+        {
+          "choice": "gaj-decline",
+          "ordinaryActionAlternatives": 5,
+          "paid": 0,
+          "retained": 0,
+          "changedGroveWinner": 0,
+          "roundScore": [
+            0,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "baselineVersion": "v59",
+  "experimentVersion": "gaj-pilot-v1"
+}
