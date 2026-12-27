@@ -1,0 +1,355 @@
+{
+  "engine": "60bcec5ca64f11234f03ee1935e9437d9db216c2",
+  "source_graph": "855b889f61c8f72646b648321ff856e9cf8dae54",
+  "seed_blocks_per_comparison": 2,
+  "opponents": [
+    "kontrolle-5",
+    "mobil"
+  ],
+  "policies": [
+    "v55-projection-normal-1",
+    "v55-projection-tactical-1"
+  ],
+  "screen": [
+    {
+      "card": "kliny",
+      "variant": "retreat",
+      "description": "Besides the existing remedy, an own visible audible figure may move to an open adjacent place. If the figure arrives, remove up to two points of net vote penalty.",
+      "candidate": {
+        "n": 16,
+        "w": 2,
+        "d": 5,
+        "l": 9,
+        "score": 0.28125,
+        "metrics": {
+          "slots": 144,
+          "heldSlots": 96,
+          "windows": 36,
+          "targetOptions": 58,
+          "newWindow": 36,
+          "selected": 0,
+          "selectedNew": 0,
+          "newImpact": 0,
+          "better": 0,
+          "equal": 26,
+          "worse": 10,
+          "abstained": 36,
+          "signUp": 0,
+          "passes": 2,
+          "recovery": 0,
+          "shows": 12
+        },
+        "best_immediate_alternatives": {
+          "workshop-rybny-krol": 6,
+          "wars": 5,
+          "reposition": 3,
+          "zwierciadlo": 3,
+          "workshop-planetnik": 2,
+          "wioslo-flisaka": 10,
+          "workshop-uboze": 1,
+          "workshop-strzyga": 3,
+          "workshop-plameta": 2,
+          "workshop-czarnobog": 1
+        }
+      },
+      "baseline": {
+        "n": 16,
+        "w": 2,
+        "d": 5,
+        "l": 9,
+        "score": 0.28125,
+        "metrics": {
+          "slots": 144,
+          "heldSlots": 96,
+          "windows": 0,
+          "targetOptions": 0,
+          "newWindow": 0,
+          "selected": 0,
+          "selectedNew": 0,
+          "newImpact": 0,
+          "better": 0,
+          "equal": 0,
+          "worse": 0,
+          "abstained": 0,
+          "signUp": 0,
+          "passes": 2,
+          "recovery": 0,
+          "shows": 12
+        },
+        "best_immediate_alternatives": {}
+      },
+      "point_change": 0,
+      "paired_block_range": [
+        0,
+        0
+      ],
+      "gate": {
+        "delta": false,
+        "point": false,
+        "opponents": false,
+        "usage": false,
+        "bothPolicies": false,
+        "robust": true
+      }
+    },
+    {
+      "card": "kliny",
+      "variant": "barter",
+      "description": "Besides the existing remedy, spend one point of positive net vote bonus from an own visible audible figure to remove up to two points of positive net bonus from a visible audible unwarded opponent at its site.",
+      "candidate": {
+        "n": 16,
+        "w": 2,
+        "d": 5,
+        "l": 9,
+        "score": 0.28125,
+        "metrics": {
+          "slots": 144,
+          "heldSlots": 96,
+          "windows": 0,
+          "targetOptions": 0,
+          "newWindow": 0,
+          "selected": 0,
+          "selectedNew": 0,
+          "newImpact": 0,
+          "better": 0,
+          "equal": 0,
+          "worse": 0,
+          "abstained": 0,
+          "signUp": 0,
+          "passes": 2,
+          "recovery": 0,
+          "shows": 12
+        },
+        "best_immediate_alternatives": {}
+      },
+      "baseline": {
+        "n": 16,
+        "w": 2,
+        "d": 5,
+        "l": 9,
+        "score": 0.28125,
+        "metrics": {
+          "slots": 144,
+          "heldSlots": 96,
+          "windows": 0,
+          "targetOptions": 0,
+          "newWindow": 0,
+          "selected": 0,
+          "selectedNew": 0,
+          "newImpact": 0,
+          "better": 0,
+          "equal": 0,
+          "worse": 0,
+          "abstained": 0,
+          "signUp": 0,
+          "passes": 2,
+          "recovery": 0,
+          "shows": 12
+        },
+        "best_immediate_alternatives": {}
+      },
+      "point_change": 0,
+      "paired_block_range": [
+        0,
+        0
+      ],
+      "gate": {
+        "delta": false,
+        "point": false,
+        "opponents": false,
+        "usage": false,
+        "bothPolicies": false,
+        "robust": true
+      }
+    },
+    {
+      "card": "rozejm",
+      "variant": "separate",
+      "description": "Besides paired restoration, an own visible figure facing a visible audible rival may withdraw to a legal adjacent site. On arrival its personal silence is lifted. The rival stays in place.",
+      "candidate": {
+        "n": 16,
+        "w": 1,
+        "d": 4,
+        "l": 11,
+        "score": 0.1875,
+        "metrics": {
+          "slots": 144,
+          "heldSlots": 96,
+          "windows": 26,
+          "targetOptions": 45,
+          "newWindow": 26,
+          "selected": 0,
+          "selectedNew": 0,
+          "newImpact": 0,
+          "better": 0,
+          "equal": 6,
+          "worse": 20,
+          "abstained": 26,
+          "signUp": 0,
+          "passes": 6,
+          "recovery": 0,
+          "shows": 16
+        },
+        "best_immediate_alternatives": {
+          "workshop-trunek": 1,
+          "rekawka": 8,
+          "workshop-tlumacz-w-ciemno": 4,
+          "tarcza-syrenki": 6,
+          "workshop-stanislaw": 2,
+          "wars": 1,
+          "workshop-zofia": 1,
+          "workshop-maciej": 2,
+          "reposition": 1
+        }
+      },
+      "baseline": {
+        "n": 16,
+        "w": 1,
+        "d": 5,
+        "l": 10,
+        "score": 0.21875,
+        "metrics": {
+          "slots": 144,
+          "heldSlots": 96,
+          "windows": 0,
+          "targetOptions": 0,
+          "newWindow": 0,
+          "selected": 0,
+          "selectedNew": 0,
+          "newImpact": 0,
+          "better": 0,
+          "equal": 0,
+          "worse": 0,
+          "abstained": 0,
+          "signUp": 0,
+          "passes": 7,
+          "recovery": 0,
+          "shows": 16
+        },
+        "best_immediate_alternatives": {}
+      },
+      "point_change": -0.03125,
+      "paired_block_range": [
+        -0.0625,
+        0
+      ],
+      "gate": {
+        "delta": false,
+        "point": false,
+        "opponents": false,
+        "usage": false,
+        "bothPolicies": false,
+        "robust": true
+      }
+    },
+    {
+      "card": "rozejm",
+      "variant": "bilateral",
+      "description": "Choose a visible figure on each side at one site. Each has personal silence removed if muted, otherwise gains one-use gaze protection if audible and not already warded. A site under environmental silence is excluded.",
+      "candidate": {
+        "n": 16,
+        "w": 2,
+        "d": 4,
+        "l": 10,
+        "score": 0.25,
+        "metrics": {
+          "slots": 144,
+          "heldSlots": 96,
+          "windows": 26,
+          "targetOptions": 32,
+          "newWindow": 26,
+          "selected": 0,
+          "selectedNew": 0,
+          "newImpact": 0,
+          "better": 0,
+          "equal": 2,
+          "worse": 24,
+          "abstained": 26,
+          "signUp": 0,
+          "passes": 7,
+          "recovery": 0,
+          "shows": 16
+        },
+        "best_immediate_alternatives": {
+          "workshop-trunek": 1,
+          "rekawka": 7,
+          "workshop-tlumacz-w-ciemno": 4,
+          "tarcza-syrenki": 6,
+          "wars": 2,
+          "workshop-stanislaw": 2,
+          "workshop-zofia": 1,
+          "workshop-maciej": 2,
+          "reposition": 1
+        }
+      },
+      "baseline": {
+        "n": 16,
+        "w": 1,
+        "d": 5,
+        "l": 10,
+        "score": 0.21875,
+        "metrics": {
+          "slots": 144,
+          "heldSlots": 96,
+          "windows": 0,
+          "targetOptions": 0,
+          "newWindow": 0,
+          "selected": 0,
+          "selectedNew": 0,
+          "newImpact": 0,
+          "better": 0,
+          "equal": 0,
+          "worse": 0,
+          "abstained": 0,
+          "signUp": 0,
+          "passes": 7,
+          "recovery": 0,
+          "shows": 16
+        },
+        "best_immediate_alternatives": {}
+      },
+      "point_change": 0.03125,
+      "paired_block_range": [
+        0,
+        0.0625
+      ],
+      "gate": {
+        "delta": false,
+        "point": false,
+        "opponents": false,
+        "usage": false,
+        "bothPolicies": false,
+        "robust": true
+      }
+    }
+  ],
+  "holdout": null,
+  "release": null,
+  "test_cases": 22,
+  "legal_fixture_transitions": 18,
+  "timing": {
+    "cpuSeconds": 5.84433,
+    "wallSeconds": 3.595558566
+  },
+  "fixture_timing": {
+    "cpuSeconds": 0.436861,
+    "wallSeconds": 0.041138032
+  },
+  "cache_timing": {
+    "cpuSeconds": 0.405614,
+    "wallSeconds": 0.011768613
+  },
+  "cold_counts": {
+    "requests": 96,
+    "newGames": 96,
+    "cacheHits": 0,
+    "compatibleHistoricalRows": 0
+  },
+  "warm_counts": {
+    "requests": 96,
+    "newGames": 0,
+    "cacheHits": 96,
+    "compatibleHistoricalRows": 0
+  },
+  "prior_v52_usage": "Baseline for hypotheses only"
+}

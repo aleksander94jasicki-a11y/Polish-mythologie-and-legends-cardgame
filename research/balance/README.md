@@ -57,3 +57,7 @@ Sechs Zugketten aus Reise, Wiederherstellung, Risiko, Schutz, 1670-Mix und Ortsa
 ## Checkpoint 2026-12-27 — drei Deckrezepte aus der Combo-Landkarte
 
 Drei sparsame Mutationen wurden mit fairen Bots gegen Kontrolle, Schutz und Bewegung geprüft. Keine erfüllte die vorab festgelegte Aufnahmehürde. Das Screening nutzte 144 neue Partien und der Wiederanlauf 144 Cachetreffer. Verfügbar sind der [Vergleich](2026-12-27-combo-decks.md), [Mutationen und Ziehchancen](2026-12-27-combo-decks.json) sowie die [Matchup-Tabelle](2026-12-27-combo-decks.csv). Das Spiel bleibt auf v55.
+
+## Checkpoint 2026-12-27 — Kliny und Rozejm unter fairen Bots
+
+Vier isolierte Effekte wurden in 22 Brettprüfungen und einem begrenzten Screening mit 96 Partien geprüft. Zusätzliche Ziele führten zu keinem Ausspiel. Die stärkste erzwungene Kombination war Rozejms Rückzug mit persönlicher Wiederherstellung auf der Skałka. Keine Variante bestand die vorher gesetzte Hürde. Siehe [Brettfälle und Vergleich](2026-12-27-two-skills.md), [Matchup-Tabelle](2026-12-27-two-skills.csv) und [Variantenübersicht](2026-12-27-two-skills.json). Das Spiel bleibt auf v55.
