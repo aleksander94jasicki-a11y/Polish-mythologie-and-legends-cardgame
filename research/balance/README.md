@@ -37,3 +37,7 @@ Two targeted deck factors went through screening, refinement, and a fresh holdou
 ## Checkpoint 2026-12-27 — independent counter confirmation
 
 The selected optional counter scored 50.0% versus 29.2% for its reference against the control challenge on twelve fresh mirrored seed blocks with two policies. Its paired gain was +20.8 points. Two bounded side checks found a stronger result against a trade hybrid and a roughly even mobility matchup. The pilot required 192 new games and four earlier-cache checks. See the [confirmation](2026-12-27-counter-confirmation.md) and [aggregate results](2026-12-27-counter-confirmation.csv).
+
+## Checkpoint 2026-12-27 — agent-information pilot
+
+A fixed 160-game probe and 16 exact historical reconstructions separate policy behavior from card behavior. Controlled hidden-information swaps affected the old evaluators. The single public-information comparator passed the targeted invariance tests and chose the pact wager 14/101 times compared with 10/96 under the old agents. It did not improve that deck's pooled point rate. See the [agent-information pilot](2026-12-27-agent-information-pilot.md) and [aggregate results](2026-12-27-agent-information-pilot.csv).
