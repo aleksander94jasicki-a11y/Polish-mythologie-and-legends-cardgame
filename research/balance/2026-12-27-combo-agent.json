@@ -1,0 +1,1412 @@
+{
+  "schema": 1,
+  "protocol": "v2",
+  "engine": "Werkstatt v56 rules, fair v55 reference policies",
+  "researchPolicy": "combo-beam-1",
+  "referencePolicies": [
+    "v55-projection-normal-1",
+    "v55-projection-tactical-1"
+  ],
+  "experiment": {
+    "groups": 5,
+    "independentBlocksPerPair": 24,
+    "mirroredStarts": 2,
+    "focalArms": 2,
+    "opponentPolicies": 2,
+    "independentBlocksTotal": 120,
+    "gameSeedsGenerator": 3791130203,
+    "bootstrapResamples": 4000
+  },
+  "timingSeconds": {
+    "coldWall": 54.08465536999999,
+    "coldCPU": 176.525433,
+    "warmWall": 0.369055599
+  },
+  "games": {
+    "new": 960,
+    "warmCacheHits": 960,
+    "reusedOlder": 0,
+    "excludedSmoke": 1
+  },
+  "matchups": [
+    {
+      "group": "route-saddle",
+      "comparisons": [
+        {
+          "enemy": "normal",
+          "base": {
+            "n": 48,
+            "w": 3,
+            "d": 8,
+            "l": 37,
+            "point": 0.14583333333333334,
+            "decisive": 40,
+            "starts": {
+              "n": 24,
+              "points": 0.16666666666666666
+            },
+            "second": {
+              "n": 24,
+              "points": 0.125
+            },
+            "trailing": 29,
+            "comebacks": 0,
+            "decisionMs": 0.46968630324074057,
+            "passes": 22,
+            "chains": {
+              "weles-spear": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 20,
+                "handBoardWindows": 9,
+                "siteOffered": 20,
+                "legalFinishSlots": 1,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              },
+              "hidden-saddle": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 11,
+                "handBoardWindows": 3,
+                "siteOffered": 0,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 6,
+            "d": 14,
+            "l": 28,
+            "point": 0.2708333333333333,
+            "decisive": 34,
+            "starts": {
+              "n": 24,
+              "points": 0.22916666666666666
+            },
+            "second": {
+              "n": 24,
+              "points": 0.3125
+            },
+            "trailing": 28,
+            "comebacks": 0,
+            "decisionMs": 30.373425701388882,
+            "passes": 24,
+            "chains": {
+              "weles-spear": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 21,
+                "handBoardWindows": 7,
+                "siteOffered": 20,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              },
+              "hidden-saddle": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 14,
+                "handBoardWindows": 15,
+                "siteOffered": 0,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.125,
+            "band": [
+              0.03125,
+              0.21875
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "weles-spear": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            },
+            "hidden-saddle": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        },
+        {
+          "enemy": "tactical",
+          "base": {
+            "n": 48,
+            "w": 3,
+            "d": 9,
+            "l": 36,
+            "point": 0.15625,
+            "decisive": 39,
+            "starts": {
+              "n": 24,
+              "points": 0.14583333333333334
+            },
+            "second": {
+              "n": 24,
+              "points": 0.16666666666666666
+            },
+            "trailing": 29,
+            "comebacks": 0,
+            "decisionMs": 3.9586000185185184,
+            "passes": 24,
+            "chains": {
+              "weles-spear": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 19,
+                "handBoardWindows": 6,
+                "siteOffered": 20,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              },
+              "hidden-saddle": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 13,
+                "handBoardWindows": 8,
+                "siteOffered": 0,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 4,
+            "d": 10,
+            "l": 34,
+            "point": 0.1875,
+            "decisive": 38,
+            "starts": {
+              "n": 24,
+              "points": 0.16666666666666666
+            },
+            "second": {
+              "n": 24,
+              "points": 0.20833333333333334
+            },
+            "trailing": 28,
+            "comebacks": 0,
+            "decisionMs": 29.986898412037043,
+            "passes": 28,
+            "chains": {
+              "weles-spear": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 24,
+                "handBoardWindows": 6,
+                "siteOffered": 20,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              },
+              "hidden-saddle": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 15,
+                "handBoardWindows": 12,
+                "siteOffered": 0,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.03125,
+            "band": [
+              -0.052083333333333336,
+              0.125
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "weles-spear": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            },
+            "hidden-saddle": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "restoration",
+      "comparisons": [
+        {
+          "enemy": "normal",
+          "base": {
+            "n": 48,
+            "w": 5,
+            "d": 17,
+            "l": 26,
+            "point": 0.28125,
+            "decisive": 31,
+            "starts": {
+              "n": 24,
+              "points": 0.375
+            },
+            "second": {
+              "n": 24,
+              "points": 0.1875
+            },
+            "trailing": 26,
+            "comebacks": 0,
+            "decisionMs": 0.6302433402777778,
+            "passes": 10,
+            "chains": {
+              "skalka-voice": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 36,
+                "handBoardWindows": 60,
+                "siteOffered": 30,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 8,
+            "d": 21,
+            "l": 19,
+            "point": 0.3854166666666667,
+            "decisive": 27,
+            "starts": {
+              "n": 24,
+              "points": 0.4166666666666667
+            },
+            "second": {
+              "n": 24,
+              "points": 0.3541666666666667
+            },
+            "trailing": 16,
+            "comebacks": 0,
+            "decisionMs": 32.65398141898148,
+            "passes": 11,
+            "chains": {
+              "skalka-voice": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 36,
+                "handBoardWindows": 58,
+                "siteOffered": 30,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.10416666666666667,
+            "band": [
+              0,
+              0.20833333333333334
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "skalka-voice": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        },
+        {
+          "enemy": "tactical",
+          "base": {
+            "n": 48,
+            "w": 4,
+            "d": 15,
+            "l": 29,
+            "point": 0.23958333333333334,
+            "decisive": 33,
+            "starts": {
+              "n": 24,
+              "points": 0.20833333333333334
+            },
+            "second": {
+              "n": 24,
+              "points": 0.2708333333333333
+            },
+            "trailing": 29,
+            "comebacks": 0,
+            "decisionMs": 3.6648343402777783,
+            "passes": 13,
+            "chains": {
+              "skalka-voice": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 36,
+                "handBoardWindows": 46,
+                "siteOffered": 30,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 5,
+            "d": 24,
+            "l": 19,
+            "point": 0.3541666666666667,
+            "decisive": 24,
+            "starts": {
+              "n": 24,
+              "points": 0.4166666666666667
+            },
+            "second": {
+              "n": 24,
+              "points": 0.2916666666666667
+            },
+            "trailing": 20,
+            "comebacks": 0,
+            "decisionMs": 33.08455129398149,
+            "passes": 16,
+            "chains": {
+              "skalka-voice": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 37,
+                "handBoardWindows": 59,
+                "siteOffered": 30,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.11458333333333333,
+            "band": [
+              0,
+              0.23958333333333334
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "skalka-voice": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "pact",
+      "comparisons": [
+        {
+          "enemy": "normal",
+          "base": {
+            "n": 48,
+            "w": 22,
+            "d": 11,
+            "l": 15,
+            "point": 0.5729166666666666,
+            "decisive": 37,
+            "starts": {
+              "n": 24,
+              "points": 0.5208333333333334
+            },
+            "second": {
+              "n": 24,
+              "points": 0.625
+            },
+            "trailing": 12,
+            "comebacks": 1,
+            "decisionMs": 0.5451156481481482,
+            "passes": 9,
+            "chains": {
+              "tavern-pact": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 29,
+                "handBoardWindows": 26,
+                "siteOffered": 34,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 1,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 29,
+            "d": 16,
+            "l": 3,
+            "point": 0.7708333333333334,
+            "decisive": 32,
+            "starts": {
+              "n": 24,
+              "points": 0.7916666666666666
+            },
+            "second": {
+              "n": 24,
+              "points": 0.75
+            },
+            "trailing": 4,
+            "comebacks": 0,
+            "decisionMs": 33.21892570138888,
+            "passes": 16,
+            "chains": {
+              "tavern-pact": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 27,
+                "handBoardWindows": 32,
+                "siteOffered": 34,
+                "legalFinishSlots": 1,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.19791666666666666,
+            "band": [
+              0.0625,
+              0.3333333333333333
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "tavern-pact": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        },
+        {
+          "enemy": "tactical",
+          "base": {
+            "n": 48,
+            "w": 16,
+            "d": 17,
+            "l": 15,
+            "point": 0.5104166666666666,
+            "decisive": 31,
+            "starts": {
+              "n": 24,
+              "points": 0.5208333333333334
+            },
+            "second": {
+              "n": 24,
+              "points": 0.5
+            },
+            "trailing": 14,
+            "comebacks": 0,
+            "decisionMs": 3.6903088634259262,
+            "passes": 12,
+            "chains": {
+              "tavern-pact": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 29,
+                "handBoardWindows": 20,
+                "siteOffered": 34,
+                "legalFinishSlots": 1,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 1,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 29,
+            "d": 12,
+            "l": 7,
+            "point": 0.7291666666666666,
+            "decisive": 36,
+            "starts": {
+              "n": 24,
+              "points": 0.7291666666666666
+            },
+            "second": {
+              "n": 24,
+              "points": 0.7291666666666666
+            },
+            "trailing": 6,
+            "comebacks": 0,
+            "decisionMs": 31.78319107407406,
+            "passes": 19,
+            "chains": {
+              "tavern-pact": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 28,
+                "handBoardWindows": 31,
+                "siteOffered": 34,
+                "legalFinishSlots": 1,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 1,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.21875,
+            "band": [
+              0.0625,
+              0.375
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "tavern-pact": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "concealment",
+      "comparisons": [
+        {
+          "enemy": "normal",
+          "base": {
+            "n": 48,
+            "w": 16,
+            "d": 14,
+            "l": 18,
+            "point": 0.4791666666666667,
+            "decisive": 34,
+            "starts": {
+              "n": 24,
+              "points": 0.4583333333333333
+            },
+            "second": {
+              "n": 24,
+              "points": 0.5
+            },
+            "trailing": 15,
+            "comebacks": 1,
+            "decisionMs": 0.3715808425925925,
+            "passes": 22,
+            "chains": {
+              "patch-rekawka": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 10,
+                "handBoardWindows": 9,
+                "siteOffered": 0,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 26,
+            "d": 12,
+            "l": 10,
+            "point": 0.6666666666666666,
+            "decisive": 36,
+            "starts": {
+              "n": 24,
+              "points": 0.6875
+            },
+            "second": {
+              "n": 24,
+              "points": 0.6458333333333334
+            },
+            "trailing": 13,
+            "comebacks": 1,
+            "decisionMs": 26.112743136574082,
+            "passes": 28,
+            "chains": {
+              "patch-rekawka": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 12,
+                "handBoardWindows": 8,
+                "siteOffered": 0,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.1875,
+            "band": [
+              0.08333333333333333,
+              0.3020833333333333
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "patch-rekawka": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        },
+        {
+          "enemy": "tactical",
+          "base": {
+            "n": 48,
+            "w": 11,
+            "d": 7,
+            "l": 30,
+            "point": 0.3020833333333333,
+            "decisive": 41,
+            "starts": {
+              "n": 24,
+              "points": 0.3125
+            },
+            "second": {
+              "n": 24,
+              "points": 0.2916666666666667
+            },
+            "trailing": 23,
+            "comebacks": 0,
+            "decisionMs": 3.1570007430555562,
+            "passes": 23,
+            "chains": {
+              "patch-rekawka": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 9,
+                "handBoardWindows": 6,
+                "siteOffered": 0,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 16,
+            "d": 13,
+            "l": 19,
+            "point": 0.46875,
+            "decisive": 35,
+            "starts": {
+              "n": 24,
+              "points": 0.5625
+            },
+            "second": {
+              "n": 24,
+              "points": 0.375
+            },
+            "trailing": 18,
+            "comebacks": 2,
+            "decisionMs": 26.940614687500002,
+            "passes": 27,
+            "chains": {
+              "patch-rekawka": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 12,
+                "handBoardWindows": 3,
+                "siteOffered": 0,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.16666666666666666,
+            "band": [
+              0.07291666666666667,
+              0.2708333333333333
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "patch-rekawka": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "concord",
+      "comparisons": [
+        {
+          "enemy": "normal",
+          "base": {
+            "n": 48,
+            "w": 8,
+            "d": 21,
+            "l": 19,
+            "point": 0.3854166666666667,
+            "decisive": 27,
+            "starts": {
+              "n": 24,
+              "points": 0.375
+            },
+            "second": {
+              "n": 24,
+              "points": 0.3958333333333333
+            },
+            "trailing": 14,
+            "comebacks": 0,
+            "decisionMs": 0.49813968287037047,
+            "passes": 14,
+            "chains": {
+              "concord-shrine": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 20,
+                "handBoardWindows": 9,
+                "siteOffered": 30,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 15,
+            "d": 23,
+            "l": 10,
+            "point": 0.5520833333333334,
+            "decisive": 25,
+            "starts": {
+              "n": 24,
+              "points": 0.625
+            },
+            "second": {
+              "n": 24,
+              "points": 0.4791666666666667
+            },
+            "trailing": 9,
+            "comebacks": 0,
+            "decisionMs": 30.415533277777765,
+            "passes": 13,
+            "chains": {
+              "concord-shrine": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 26,
+                "handBoardWindows": 9,
+                "siteOffered": 30,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.16666666666666666,
+            "band": [
+              0.041666666666666664,
+              0.2916666666666667
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "concord-shrine": {
+              "deltaPerGame": 0,
+              "band": [
+                0,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        },
+        {
+          "enemy": "tactical",
+          "base": {
+            "n": 48,
+            "w": 4,
+            "d": 19,
+            "l": 25,
+            "point": 0.28125,
+            "decisive": 29,
+            "starts": {
+              "n": 24,
+              "points": 0.3125
+            },
+            "second": {
+              "n": 24,
+              "points": 0.25
+            },
+            "trailing": 20,
+            "comebacks": 0,
+            "decisionMs": 3.404044740740741,
+            "passes": 16,
+            "chains": {
+              "concord-shrine": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 23,
+                "handBoardWindows": 9,
+                "siteOffered": 30,
+                "legalFinishSlots": 1,
+                "chosenFinish": 1,
+                "resolved": 1,
+                "positiveOutcome": 1,
+                "counters": 0,
+                "less": 0,
+                "same": 1,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "combo": {
+            "n": 48,
+            "w": 8,
+            "d": 19,
+            "l": 21,
+            "point": 0.3645833333333333,
+            "decisive": 29,
+            "starts": {
+              "n": 24,
+              "points": 0.3958333333333333
+            },
+            "second": {
+              "n": 24,
+              "points": 0.3333333333333333
+            },
+            "trailing": 15,
+            "comebacks": 0,
+            "decisionMs": 30.221829118055567,
+            "passes": 13,
+            "chains": {
+              "concord-shrine": {
+                "deckChecks": 48,
+                "deckHas": 48,
+                "seenFull": 24,
+                "handBoardWindows": 9,
+                "siteOffered": 30,
+                "legalFinishSlots": 0,
+                "chosenFinish": 0,
+                "resolved": 0,
+                "positiveOutcome": 0,
+                "counters": 0,
+                "less": 0,
+                "same": 0,
+                "more": 0,
+                "excessLocationMargin": 0
+              }
+            }
+          },
+          "paired": {
+            "delta": 0.08333333333333333,
+            "band": [
+              -0.020833333333333332,
+              0.1875
+            ],
+            "blocks": 24
+          },
+          "chainDifference": {
+            "concord-shrine": {
+              "deltaPerGame": -0.020833333333333332,
+              "band": [
+                -0.0625,
+                0
+              ],
+              "blocks": 24
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "chainTotals": {
+    "weles-spear": {
+      "base": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 39,
+        "handBoardWindows": 15,
+        "siteOffered": 40,
+        "legalFinishSlots": 1,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      },
+      "combo": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 45,
+        "handBoardWindows": 13,
+        "siteOffered": 40,
+        "legalFinishSlots": 0,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      }
+    },
+    "hidden-saddle": {
+      "base": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 24,
+        "handBoardWindows": 11,
+        "siteOffered": 0,
+        "legalFinishSlots": 0,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      },
+      "combo": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 29,
+        "handBoardWindows": 27,
+        "siteOffered": 0,
+        "legalFinishSlots": 0,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      }
+    },
+    "skalka-voice": {
+      "base": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 72,
+        "handBoardWindows": 106,
+        "siteOffered": 60,
+        "legalFinishSlots": 0,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      },
+      "combo": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 73,
+        "handBoardWindows": 117,
+        "siteOffered": 60,
+        "legalFinishSlots": 0,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      }
+    },
+    "tavern-pact": {
+      "base": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 58,
+        "handBoardWindows": 46,
+        "siteOffered": 68,
+        "legalFinishSlots": 1,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 2,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      },
+      "combo": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 55,
+        "handBoardWindows": 63,
+        "siteOffered": 68,
+        "legalFinishSlots": 2,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 1,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      }
+    },
+    "patch-rekawka": {
+      "base": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 19,
+        "handBoardWindows": 15,
+        "siteOffered": 0,
+        "legalFinishSlots": 0,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      },
+      "combo": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 24,
+        "handBoardWindows": 11,
+        "siteOffered": 0,
+        "legalFinishSlots": 0,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      }
+    },
+    "concord-shrine": {
+      "base": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 43,
+        "handBoardWindows": 18,
+        "siteOffered": 60,
+        "legalFinishSlots": 1,
+        "chosenFinish": 1,
+        "resolved": 1,
+        "positiveOutcome": 1,
+        "counters": 0,
+        "less": 0,
+        "same": 1,
+        "more": 0,
+        "excessLocationMargin": 0
+      },
+      "combo": {
+        "deckChecks": 96,
+        "deckHas": 96,
+        "seenFull": 50,
+        "handBoardWindows": 18,
+        "siteOffered": 60,
+        "legalFinishSlots": 0,
+        "chosenFinish": 0,
+        "resolved": 0,
+        "positiveOutcome": 0,
+        "counters": 0,
+        "less": 0,
+        "same": 0,
+        "more": 0,
+        "excessLocationMargin": 0
+      }
+    }
+  },
+  "fixtures": {
+    "attemptedStartDeals": 47353,
+    "engineReachable": 18,
+    "countCompleted": {
+      "scripted": 11,
+      "normal": 0,
+      "tactical": 0,
+      "combo": 0
+    },
+    "fairness": {
+      "cases": [
+        "opponentHand",
+        "opponentUnknownCards",
+        "opponentDrawPile",
+        "ownUnknownDrawOrder",
+        "hiddenIdentity",
+        "hiddenInternalFlags",
+        "authoritySeed"
+      ],
+      "seedAndNoWrite": true,
+      "hiddenTargetExcluded": true,
+      "revealedIdentityIncluded": true,
+      "legalFernChoice": true
+    },
+    "chains": [
+      {
+        "id": "weles-spear",
+        "cases": 3,
+        "scriptedCompleted": 1,
+        "exactSetupShortlisted": 0,
+        "completeByPolicy": {
+          "normal": 0,
+          "tactical": 0,
+          "combo": 0
+        }
+      },
+      {
+        "id": "skalka-voice",
+        "cases": 3,
+        "scriptedCompleted": 2,
+        "exactSetupShortlisted": 0,
+        "completeByPolicy": {
+          "normal": 0,
+          "tactical": 0,
+          "combo": 0
+        }
+      },
+      {
+        "id": "tavern-pact",
+        "cases": 3,
+        "scriptedCompleted": 3,
+        "exactSetupShortlisted": 0,
+        "completeByPolicy": {
+          "normal": 0,
+          "tactical": 0,
+          "combo": 0
+        }
+      },
+      {
+        "id": "hidden-saddle",
+        "cases": 3,
+        "scriptedCompleted": 1,
+        "exactSetupShortlisted": 3,
+        "completeByPolicy": {
+          "normal": 0,
+          "tactical": 0,
+          "combo": 0
+        }
+      },
+      {
+        "id": "patch-rekawka",
+        "cases": 3,
+        "scriptedCompleted": 2,
+        "exactSetupShortlisted": 0,
+        "completeByPolicy": {
+          "normal": 0,
+          "tactical": 0,
+          "combo": 0
+        }
+      },
+      {
+        "id": "concord-shrine",
+        "cases": 3,
+        "scriptedCompleted": 2,
+        "exactSetupShortlisted": 0,
+        "completeByPolicy": {
+          "normal": 0,
+          "tactical": 0,
+          "combo": 0
+        }
+      }
+    ]
+  },
+  "decision": {
+    "deployResearchPolicy": false,
+    "comboGatePassed": false,
+    "initiativeFactorsMayBeTestedUsingFairReferences": true
+  }
+}
