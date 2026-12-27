@@ -33,3 +33,7 @@ The fixed-budget comparison needed 604 fresh games for 1,040 requests, and a cac
 ## Checkpoint 2026-12-27 — control counter follow-up
 
 Two targeted deck factors went through screening, refinement, and a fresh holdout. The combined counter scored 64.1% against the control challenge, versus 43.8% for the existing protection reference. The paired lower bound missed the release threshold. The 252 planned outcome requests required 248 new games. A repeated run required zero. See the [control counter checkpoint](2026-12-27-control-counter.md) and [aggregate results](2026-12-27-control-counter.csv).
+
+## Checkpoint 2026-12-27 — independent counter confirmation
+
+The selected optional counter scored 50.0% versus 29.2% for its reference against the control challenge on twelve fresh mirrored seed blocks with two policies. Its paired gain was +20.8 points. Two bounded side checks found a stronger result against a trade hybrid and a roughly even mobility matchup. The pilot required 192 new games and four earlier-cache checks. See the [confirmation](2026-12-27-counter-confirmation.md) and [aggregate results](2026-12-27-counter-confirmation.csv).

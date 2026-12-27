@@ -1,0 +1,13 @@
+opponent,list,policy,n,wins,draws,losses,point_percent,opponent_takeovers,opponent_silences
+control-challenge,candidate,normal,24,9,6,9,50.0,4,31
+control-challenge,candidate,tactical,24,8,8,8,50.0,5,26
+control-challenge,reference,normal,24,4,6,14,29.17,9,27
+control-challenge,reference,tactical,24,3,8,13,29.17,10,26
+trade-hybrid,candidate,normal,12,5,4,3,58.33,5,0
+trade-hybrid,candidate,tactical,12,8,2,2,75.0,3,0
+trade-hybrid,reference,normal,12,3,1,8,29.17,6,0
+trade-hybrid,reference,tactical,12,3,6,3,50.0,4,0
+mobility,candidate,normal,12,4,3,5,45.83,0,6
+mobility,candidate,tactical,12,5,3,4,54.17,0,6
+mobility,reference,normal,12,5,1,6,45.83,0,4
+mobility,reference,tactical,12,4,3,5,45.83,0,5
