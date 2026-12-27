@@ -1,0 +1,399 @@
+{
+  "plan": {
+    "baseline": "v59 long match, original Glomuzi",
+    "design": "Two fixed deck pairs with identical boards, 24 new paired seed blocks, swapped starts, fair normal and tactical bot, two arms, 384 matches. Independent blocks are seeds, not individual games. Fixed 4/2/3/2, ten rounds, standard scoring, no dragon variant or tiebreaker. No tuning on the measured seeds.",
+    "seed": 308829065,
+    "blocks": 24,
+    "pairs": [
+      [
+        "mobil",
+        "schutz"
+      ],
+      [
+        "pakt",
+        "stoerung"
+      ]
+    ],
+    "practicalThresholds": {
+      "pointRate": 0.05,
+      "retention": 0.08,
+      "discussionMinSelectedPerBranch": 10
+    },
+    "priority": "Reachability, actual declared branches, response, paid cards and wards. Check outcome movement without treating bot behavior as human preference."
+  },
+  "seeds": [
+    2962566996,
+    1142018723,
+    1563334566,
+    1466878669,
+    2682383816,
+    2553132679,
+    11141690,
+    966667345,
+    2198370684,
+    559974059,
+    2326850574,
+    3537273877,
+    1342244464,
+    1442637583,
+    4006455586,
+    3533051417,
+    3813476516,
+    1355660211,
+    2753940854,
+    2998756957,
+    3320525848,
+    377104535,
+    59649290,
+    1989359841
+  ],
+  "fixtures": 14,
+  "newMatches": 384,
+  "ms": 35516.486364,
+  "cpuMs": 37975.649,
+  "rows": [
+    {
+      "name": "normal",
+      "ids": [
+        "mobil",
+        "schutz"
+      ],
+      "base": {
+        "games": 48,
+        "win": 33,
+        "draw": 5,
+        "loss": 10,
+        "starterPoints": 21.5,
+        "awakened": 39,
+        "windowPeace": 0,
+        "windowWar": 0,
+        "any": 0,
+        "peace": 0,
+        "war": 0,
+        "replies": 0,
+        "peacePaid": 0,
+        "warPaid": 0,
+        "rewarded": 0,
+        "wardUsed": 0,
+        "counters": {},
+        "lead5": 42,
+        "held5": 37,
+        "deep5": 26,
+        "recovered5": 0,
+        "lead8": 44,
+        "held8": 40,
+        "deep8": 28,
+        "recovered8": 0
+      },
+      "trial": {
+        "games": 48,
+        "win": 29,
+        "draw": 8,
+        "loss": 11,
+        "starterPoints": 20,
+        "awakened": 30,
+        "windowPeace": 32,
+        "windowWar": 9,
+        "any": 36,
+        "peace": 22,
+        "war": 1,
+        "replies": 23,
+        "peacePaid": 9,
+        "warPaid": 0,
+        "rewarded": 9,
+        "wardUsed": 7,
+        "counters": {
+          "presence": 12,
+          "margin": 2
+        },
+        "lead5": 39,
+        "held5": 32,
+        "deep5": 22,
+        "recovered5": 0,
+        "lead8": 44,
+        "held8": 35,
+        "deep8": 29,
+        "recovered8": 0
+      },
+      "intervals": {
+        "firstDeckPoints": [
+          -0.14583333333333337,
+          0.03125
+        ],
+        "starterPoints": [
+          -0.13541666666666669,
+          0.0625
+        ],
+        "drawShare": [
+          -0.020833333333333343,
+          0.14583333333333334
+        ],
+        "heldAfter5": [
+          -0.22064662507090183,
+          0.10349373764007919
+        ],
+        "deepComebacksAfter5": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "normal",
+      "ids": [
+        "pakt",
+        "stoerung"
+      ],
+      "base": {
+        "games": 48,
+        "win": 20,
+        "draw": 5,
+        "loss": 23,
+        "starterPoints": 17.5,
+        "awakened": 32,
+        "windowPeace": 0,
+        "windowWar": 0,
+        "any": 0,
+        "peace": 0,
+        "war": 0,
+        "replies": 0,
+        "peacePaid": 0,
+        "warPaid": 0,
+        "rewarded": 0,
+        "wardUsed": 0,
+        "counters": {},
+        "lead5": 36,
+        "held5": 23,
+        "deep5": 19,
+        "recovered5": 3,
+        "lead8": 41,
+        "held8": 34,
+        "deep8": 27,
+        "recovered8": 1
+      },
+      "trial": {
+        "games": 48,
+        "win": 18,
+        "draw": 8,
+        "loss": 22,
+        "starterPoints": 19,
+        "awakened": 24,
+        "windowPeace": 14,
+        "windowWar": 9,
+        "any": 21,
+        "peace": 8,
+        "war": 0,
+        "replies": 8,
+        "peacePaid": 6,
+        "warPaid": 0,
+        "rewarded": 6,
+        "wardUsed": 5,
+        "counters": {
+          "presence": 1,
+          "suppressed": 1
+        },
+        "lead5": 36,
+        "held5": 22,
+        "deep5": 20,
+        "recovered5": 4,
+        "lead8": 42,
+        "held8": 32,
+        "deep8": 27,
+        "recovered8": 1
+      },
+      "intervals": {
+        "firstDeckPoints": [
+          -0.08333333333333337,
+          0.06250000000000006
+        ],
+        "starterPoints": [
+          -0.041666666666666685,
+          0.11458333333333331
+        ],
+        "drawShare": [
+          -0.04166666666666667,
+          0.16666666666666669
+        ],
+        "heldAfter5": [
+          -0.17402597402597397,
+          0.12387387387387389
+        ],
+        "deepComebacksAfter5": [
+          -0.03081232492997199,
+          0.16666666666666666
+        ]
+      }
+    },
+    {
+      "name": "tactical",
+      "ids": [
+        "mobil",
+        "schutz"
+      ],
+      "base": {
+        "games": 48,
+        "win": 28,
+        "draw": 6,
+        "loss": 14,
+        "starterPoints": 27,
+        "awakened": 34,
+        "windowPeace": 0,
+        "windowWar": 0,
+        "any": 0,
+        "peace": 0,
+        "war": 0,
+        "replies": 0,
+        "peacePaid": 0,
+        "warPaid": 0,
+        "rewarded": 0,
+        "wardUsed": 0,
+        "counters": {},
+        "lead5": 38,
+        "held5": 30,
+        "deep5": 23,
+        "recovered5": 0,
+        "lead8": 40,
+        "held8": 37,
+        "deep8": 21,
+        "recovered8": 0
+      },
+      "trial": {
+        "games": 48,
+        "win": 32,
+        "draw": 6,
+        "loss": 10,
+        "starterPoints": 23,
+        "awakened": 31,
+        "windowPeace": 21,
+        "windowWar": 7,
+        "any": 23,
+        "peace": 15,
+        "war": 1,
+        "replies": 16,
+        "peacePaid": 2,
+        "warPaid": 0,
+        "rewarded": 2,
+        "wardUsed": 0,
+        "counters": {
+          "presence": 11,
+          "margin": 3
+        },
+        "lead5": 42,
+        "held5": 31,
+        "deep5": 20,
+        "recovered5": 0,
+        "lead8": 39,
+        "held8": 35,
+        "deep8": 23,
+        "recovered8": 1
+      },
+      "intervals": {
+        "firstDeckPoints": [
+          -0.02083333333333326,
+          0.19791666666666674
+        ],
+        "starterPoints": [
+          -0.15625000000000006,
+          -0.01041666666666663
+        ],
+        "drawShare": [
+          -0.12499999999999999,
+          0.125
+        ],
+        "heldAfter5": [
+          -0.17982456140350878,
+          0.07142857142857151
+        ],
+        "deepComebacksAfter5": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "tactical",
+      "ids": [
+        "pakt",
+        "stoerung"
+      ],
+      "base": {
+        "games": 48,
+        "win": 18,
+        "draw": 6,
+        "loss": 24,
+        "starterPoints": 23,
+        "awakened": 30,
+        "windowPeace": 0,
+        "windowWar": 0,
+        "any": 0,
+        "peace": 0,
+        "war": 0,
+        "replies": 0,
+        "peacePaid": 0,
+        "warPaid": 0,
+        "rewarded": 0,
+        "wardUsed": 0,
+        "counters": {},
+        "lead5": 40,
+        "held5": 27,
+        "deep5": 22,
+        "recovered5": 4,
+        "lead8": 40,
+        "held8": 33,
+        "deep8": 23,
+        "recovered8": 0
+      },
+      "trial": {
+        "games": 48,
+        "win": 15,
+        "draw": 8,
+        "loss": 25,
+        "starterPoints": 20,
+        "awakened": 23,
+        "windowPeace": 9,
+        "windowWar": 5,
+        "any": 12,
+        "peace": 4,
+        "war": 0,
+        "replies": 4,
+        "peacePaid": 2,
+        "warPaid": 0,
+        "rewarded": 2,
+        "wardUsed": 1,
+        "counters": {
+          "presence": 2
+        },
+        "lead5": 39,
+        "held5": 25,
+        "deep5": 22,
+        "recovered5": 2,
+        "lead8": 44,
+        "held8": 37,
+        "deep8": 31,
+        "recovered8": 0
+      },
+      "intervals": {
+        "firstDeckPoints": [
+          -0.125,
+          0.041666666666666685
+        ],
+        "starterPoints": [
+          -0.15625,
+          0.02083333333333337
+        ],
+        "drawShare": [
+          -0.0625,
+          0.125
+        ],
+        "heldAfter5": [
+          -0.19166666666666665,
+          0.13095238095238093
+        ],
+        "deepComebacksAfter5": [
+          -0.2222222222222222,
+          0.0016666666666666635
+        ]
+      }
+    }
+  ]
+}
