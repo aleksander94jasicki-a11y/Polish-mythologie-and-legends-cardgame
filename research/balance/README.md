@@ -49,3 +49,7 @@ Targeted tests reproduced draw-order and opposing-hand advantages in the old age
 ## Checkpoint 2026-12-27 — targeted fair-policy recheck
 
 The corrected agents preserved the relative lead of Deckung und Ausweg over the old protection recipe against the control challenge, and of mobility against Handel und Spuk. A small mirrored initiative probe remains inconclusive. The experiment reused 120 historical games and simulated 120 new comparison games. See the [paired report](2026-12-27-fair-policy-recheck.md), [response graph edges](2026-12-27-fair-policy-recheck.csv), and [initiative aggregates](2026-12-27-fair-policy-recheck-initiative.csv).
+
+## Checkpoint 2026-12-27 — geprüfte Combo-Landkarte
+
+Sechs Zugketten aus Reise, Wiederherstellung, Risiko, Schutz, 1670-Mix und Ortsaktivierung sind mit legalen Zugfolgen, Kontern und Ziehchancen dokumentiert. 26 Brettfälle und 123 Zugübergänge liefen ohne neue Simulationspartien. Das Spiel bleibt auf v55. Siehe [Combo-Landkarte](2026-12-27-combo-map.md), [Effektgraph](2026-12-27-combo-map.json) und [Ziehchancen](2026-12-27-combo-draw.csv).

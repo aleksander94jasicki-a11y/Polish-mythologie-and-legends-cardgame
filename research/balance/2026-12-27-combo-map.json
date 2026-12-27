@@ -1,0 +1,931 @@
+{
+  "schema_version": 1,
+  "study": "Podania v55, curated 2–3-step chains",
+  "scope": "Six verified chains; not an exhaustive graph of engine logic",
+  "rules": {
+    "deck_unique_cards": 15,
+    "actions_per_player_per_round": 3,
+    "direct_figures_max": 2,
+    "board_locations": 3,
+    "opening_cards": 4,
+    "round_transition_cards_baseline": 3,
+    "board_resets_each_round": true
+  },
+  "evidence": {
+    "source_checkpoint": "c28d2f3",
+    "active_catalog_size": 192,
+    "new_bot_matches": 0,
+    "engine_fixtures": 26,
+    "legal_transitions": 123
+  },
+  "dead_ends": [
+    {
+      "id": "three-direct-figures",
+      "status": "impossible_in_standard_round",
+      "need": [
+        "Piotrowin",
+        "own muted figure",
+        "Stanisław"
+      ],
+      "evidence": "third-direct-figure-blocked",
+      "explanation": "The third direct figure is illegal in a two-figure round. With Piotrowin and a direct second figure, use a skill such as Water."
+    },
+    {
+      "id": "kebab-4-actions",
+      "status": "over_budget_as_stated",
+      "need": [
+        "a voluntary traveler",
+        "a second figure silenced on arrival",
+        "Kebab",
+        "travel"
+      ],
+      "evidence": "kebab-fourth-action-does-not-exist",
+      "explanation": "Two direct placements, equip, and travel use four actions. An earlier effect-generated figure or a previously equipped carrier can change the prefix. Equipment on the board will not carry to the next round."
+    },
+    {
+      "id": "pond-oar",
+      "status": "legal_action_wrong_trigger",
+      "need": [
+        "awakened Skałka",
+        "move by Oar"
+      ],
+      "evidence": "pond-oar-is-not-basic-travel",
+      "explanation": "The Oar drew its own empty-site card in the fixture. The pond reward requires basic Travel or restoration."
+    },
+    {
+      "id": "switezianka-extra-figure",
+      "status": "wrong_assumption",
+      "need": [
+        "Świtezianka",
+        "ally from elsewhere"
+      ],
+      "evidence": "switezianka-moves-existing-ally-only",
+      "explanation": "In v55 her targeted entry moves an existing ally. It does not put a new figure on the board."
+    },
+    {
+      "id": "empty-tavern-cyrograf",
+      "status": "illegal_without_own_target",
+      "need": [
+        "Cyrograf",
+        "empty tavern"
+      ],
+      "evidence": "pact-safe-lajkonik",
+      "explanation": "Cyrograf requires an own figure target. An empty tavern can be opened by Twardowski entry instead."
+    }
+  ],
+  "chains": [
+    {
+      "id": "weles-spear",
+      "name": "Weles und Speerorakel",
+      "archetype": [
+        "travel",
+        "contested-site",
+        "card-advantage"
+      ],
+      "anchor": "werkstatt-wege-und-vorzeichen",
+      "slots": [
+        [
+          "workshop-weles"
+        ],
+        [
+          "sawa",
+          "wars"
+        ],
+        [
+          "workshop-wrozba-z-wloczni"
+        ]
+      ],
+      "sites": {
+        "optional": "workshop-arkona",
+        "condition": "The destination is adjacent and open. A rival must be audible there for both the draw and the spear vote."
+      },
+      "steps": [
+        {
+          "play": [
+            "workshop-weles"
+          ],
+          "needs": [
+            "open-origin"
+          ],
+          "creates": [
+            "weles-audible"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "sawa",
+            "wars"
+          ],
+          "needs": [
+            "weles-audible"
+          ],
+          "creates": [
+            "audible-traveler-at-weles-origin"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "workshop-wrozba-z-wloczni"
+          ],
+          "needs": [
+            "audible-traveler-at-weles-origin",
+            "neighbor-is-legal"
+          ],
+          "creates": [
+            "voluntary-arrival",
+            "draw-if-audible-rival",
+            "spear-vote-if-audible-rival",
+            "optional-arkona-awakens"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 0
+        }
+      ],
+      "counters": [
+        {
+          "card_ids": [
+            "hejnalista"
+          ],
+          "window": "Before the spear",
+          "effect": "Blocks the card branch and suppresses location effects",
+          "fixture": "travel-suppression-sawa-workshop-arkona"
+        },
+        {
+          "card_ids": [],
+          "action": "reposition",
+          "window": "Before the spear",
+          "effect": "An audible rival can leave. The move still works, but Weles and the spear pay no contested-site bonus.",
+          "fixture": "travel-empty-target-sawa-workshop-arkona"
+        }
+      ],
+      "witness": "travel-cooperative-sawa-workshop-arkona",
+      "fallback": "The draw and vote also worked at the tavern without Arkona. Wars gained two personal bonus votes on his first travel. Awakening Arkona alone did not give the extra site vote.",
+      "standalone": [
+        "A voluntary trip may still reposition the figure if the defender retreats.",
+        "Neither payoff requires Arkona."
+      ],
+      "core_probability": {
+        "deck_id": "werkstatt-wege-und-vorzeichen",
+        "addition_count": 0,
+        "site_replacement_count": false,
+        "group_copies": [
+          1,
+          2,
+          1
+        ],
+        "seen": {
+          "round_1_open": [
+            23,
+            1365
+          ],
+          "round_2_open": [
+            825,
+            6435
+          ],
+          "round_3_open": [
+            1122,
+            3003
+          ]
+        },
+        "site_offer_fraction_by_union_size": {
+          "3": [
+            3,
+            3
+          ],
+          "4": [
+            3,
+            4
+          ],
+          "5": [
+            3,
+            5
+          ],
+          "6": [
+            3,
+            6
+          ]
+        }
+      },
+      "archive_check": {
+        "archived_games_examined": 104,
+        "eligible_deck_sides": 0,
+        "ordered_action_sightings": 0,
+        "resolution_verified_from_archive": false
+      }
+    },
+    {
+      "id": "skałka-voice",
+      "name": "Piotrowin und wiedergewonnene Stimme",
+      "archetype": [
+        "restore",
+        "awakening",
+        "card-advantage"
+      ],
+      "anchor": "werkstatt-skalka",
+      "slots": [
+        [
+          "workshop-piotrowin"
+        ],
+        [
+          "switezianka"
+        ],
+        [
+          "workshop-zywawoda"
+        ]
+      ],
+      "sites": {
+        "optional": "workshop-sadzawka-na-skalce",
+        "condition": "Same site, own witness and visible silenced ally. The drawing reward needs a nonempty deck and is once per side per round."
+      },
+      "steps": [
+        {
+          "play": [
+            "workshop-piotrowin"
+          ],
+          "needs": [
+            "open-site"
+          ],
+          "creates": [
+            "visible-audible-witness"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "switezianka"
+          ],
+          "needs": [
+            "visible-audible-witness",
+            "same-site-as-witness"
+          ],
+          "creates": [
+            "visible-muted-ally"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "workshop-zywawoda"
+          ],
+          "needs": [
+            "visible-muted-ally",
+            "visible-audible-witness"
+          ],
+          "creates": [
+            "ally-restored",
+            "witness-plus-two-votes",
+            "optional-pond-awakens-and-draws"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 0
+        }
+      ],
+      "counters": [
+        {
+          "card_ids": [
+            "hejnalista"
+          ],
+          "window": "Before the water",
+          "effect": "Blocks the restoration line this round.",
+          "fixture": "restore-suppressed-workshop-sadzawka-na-skalce"
+        },
+        {
+          "card_ids": [],
+          "action": "reposition",
+          "window": "After awakening",
+          "effect": "The opponent can claim their own draw at the same site with a legal basic Travel action.",
+          "fixture": "restore-shared-reward-workshop-sadzawka-na-skalce"
+        }
+      ],
+      "witness": "restore-cooperative-workshop-sadzawka-na-skalce",
+      "fallback": "Restoration and +2 on Piotrowin work at any legal site. The draw needs the pond.",
+      "standalone": [
+        "Water can restore another eligible figure instead.",
+        "The self-muted figure gives the deck an in-house restoration target."
+      ],
+      "core_probability": {
+        "deck_id": "werkstatt-skalka",
+        "addition_count": 1,
+        "site_replacement_count": false,
+        "group_copies": [
+          1,
+          1,
+          1
+        ],
+        "seen": {
+          "round_1_open": [
+            12,
+            1365
+          ],
+          "round_2_open": [
+            495,
+            6435
+          ],
+          "round_3_open": [
+            792,
+            3003
+          ]
+        },
+        "site_offer_fraction_by_union_size": {
+          "3": [
+            3,
+            3
+          ],
+          "4": [
+            3,
+            4
+          ],
+          "5": [
+            3,
+            5
+          ],
+          "6": [
+            3,
+            6
+          ]
+        }
+      },
+      "archive_check": {
+        "archived_games_examined": 104,
+        "eligible_deck_sides": 0,
+        "ordered_action_sightings": 0,
+        "resolution_verified_from_archive": false
+      }
+    },
+    {
+      "id": "tavern-pact",
+      "name": "Twardowski, Czart und der Notausgang",
+      "archetype": [
+        "risk",
+        "awakening",
+        "restore"
+      ],
+      "anchor": "wette",
+      "slots": [
+        [
+          "pan-twardowski"
+        ],
+        [
+          "czart-z-karczmy"
+        ]
+      ],
+      "hedge": [
+        "workshop-zywawoda"
+      ],
+      "sites": {
+        "required_for_reported_total": "karczma-rzym",
+        "condition": "Twardowski and Czart at the same open tavern. Settlement votes shown before any additional occupant or effect."
+      },
+      "steps": [
+        {
+          "play": [
+            "pan-twardowski"
+          ],
+          "needs": [
+            "open-tavern"
+          ],
+          "creates": [
+            "tavern-awake",
+            "draw-one",
+            "human-at-tavern"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "czart-z-karczmy"
+          ],
+          "needs": [
+            "human-at-tavern",
+            "has-stock-for-wager"
+          ],
+          "creates": [
+            "wager-hit-plus-two-and-draw",
+            "wager-miss-muted-and-draw",
+            "safe-one-base-vote"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "workshop-zywawoda"
+          ],
+          "needs": [
+            "wager-miss-muted-and-draw",
+            "visible-czart",
+            "remaining-action"
+          ],
+          "creates": [
+            "czart-restored"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 0,
+          "optional": true
+        }
+      ],
+      "counters": [
+        {
+          "card_ids": [
+            "hejnalista"
+          ],
+          "window": "Before the wager or before the water",
+          "effect": "Removes the remaining special action. In the tested bust line Czart stays silent.",
+          "fixture": "pact-recovery-blocked-lajkonik"
+        }
+      ],
+      "witness": "pact-hit-rekawka",
+      "fallback": "Safe gives two total votes. A success gives four, a miss gives one, and Water after a miss returns the total to two. Hero and devil occupy two body slots, so no sole-guest bonus.",
+      "standalone": [
+        "Czart has a safe entry line.",
+        "Twardowski draws a card even when the tavern was not offered."
+      ],
+      "core_probability": {
+        "deck_id": "wette",
+        "addition_count": 0,
+        "site_replacement_count": false,
+        "group_copies": [
+          1,
+          1
+        ],
+        "seen": {
+          "round_1_open": [
+            78,
+            1365
+          ],
+          "round_2_open": [
+            1287,
+            6435
+          ],
+          "round_3_open": [
+            1287,
+            3003
+          ]
+        },
+        "skill_cards_before_any_draw": 4,
+        "site_offer_fraction_by_union_size": {
+          "3": [
+            3,
+            3
+          ],
+          "4": [
+            3,
+            4
+          ],
+          "5": [
+            3,
+            5
+          ],
+          "6": [
+            3,
+            6
+          ]
+        }
+      },
+      "hedge_probability": {
+        "deck_id": "wette",
+        "addition_count": 1,
+        "site_replacement_count": false,
+        "group_copies": [
+          1,
+          1,
+          1
+        ],
+        "seen": {
+          "round_1_open": [
+            12,
+            1365
+          ],
+          "round_2_open": [
+            495,
+            6435
+          ],
+          "round_3_open": [
+            792,
+            3003
+          ]
+        },
+        "skill_cards_before_any_draw": 4,
+        "site_offer_fraction_by_union_size": {
+          "3": [
+            3,
+            3
+          ],
+          "4": [
+            3,
+            4
+          ],
+          "5": [
+            3,
+            5
+          ],
+          "6": [
+            3,
+            6
+          ]
+        }
+      },
+      "archive_check": {
+        "archived_games_examined": 104,
+        "eligible_deck_sides": 0,
+        "ordered_action_sightings": 0,
+        "resolution_verified_from_archive": false
+      }
+    },
+    {
+      "id": "hidden-saddle",
+      "name": "Trzygłóws geschützter Sattelritt",
+      "archetype": [
+        "hide",
+        "travel",
+        "anchor"
+      ],
+      "anchor": "werkstatt-wege-und-vorzeichen",
+      "slots": [
+        [
+          "sawa"
+        ],
+        [
+          "workshop-trzyglow"
+        ],
+        [
+          "workshop-siodlo-trzyglowa"
+        ]
+      ],
+      "sites": {
+        "condition": "Sawa starts at a neighboring place. Trzygłów enters next door. The Saddle needs adjacent legal arrival."
+      },
+      "steps": [
+        {
+          "play": [
+            "sawa"
+          ],
+          "needs": [
+            "open-origin"
+          ],
+          "creates": [
+            "visible-ally-at-origin"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "workshop-trzyglow"
+          ],
+          "needs": [
+            "visible-ally-at-origin",
+            "adjacent-entry"
+          ],
+          "creates": [
+            "hidden-marked-traveler"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "workshop-siodlo-trzyglowa"
+          ],
+          "needs": [
+            "hidden-marked-traveler",
+            "destination-open"
+          ],
+          "creates": [
+            "move-with-hidden-departure",
+            "reveal-plus-one",
+            "anchor-at-destination"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 0
+        }
+      ],
+      "counters": [
+        {
+          "card_ids": [
+            "workshop-dzik-z-pogrzebu"
+          ],
+          "window": "Between Trzygłów and the saddle",
+          "effect": "Reveal lets the trip happen but removes its hidden-departure vote and anchor. Utopek can then target the traveler.",
+          "fixture": "saddle-reveal"
+        },
+        {
+          "card_ids": [
+            "klucz-florianski"
+          ],
+          "window": "Between Trzygłów and the saddle",
+          "effect": "With a friendly figure already there, close the planned destination.",
+          "fixture": "saddle-closure"
+        }
+      ],
+      "witness": "saddle-cooperative",
+      "fallback": "Visible travel remains legal unless the site is blocked. Firm footing protects against forced movement, not every targeted effect.",
+      "standalone": [
+        "The Saddle can move a visible traveler without an anchor payoff.",
+        "Trzygłów can protect a figure temporarily even if the item is absent."
+      ],
+      "core_probability": {
+        "deck_id": "werkstatt-wege-und-vorzeichen",
+        "addition_count": 0,
+        "site_replacement_count": false,
+        "group_copies": [
+          1,
+          1,
+          1
+        ],
+        "seen": {
+          "round_1_open": [
+            12,
+            1365
+          ],
+          "round_2_open": [
+            495,
+            6435
+          ],
+          "round_3_open": [
+            792,
+            3003
+          ]
+        }
+      },
+      "archive_check": {
+        "archived_games_examined": 104,
+        "eligible_deck_sides": 0,
+        "ordered_action_sightings": 0,
+        "resolution_verified_from_archive": false
+      }
+    },
+    {
+      "id": "patch-rekawka",
+      "name": "1670 trifft Kraków",
+      "archetype": [
+        "hide",
+        "draw",
+        "cross-collection"
+      ],
+      "anchor": "werkstatt-1670-b",
+      "slots": [
+        [
+          "lajkonik"
+        ],
+        [
+          "workshop-opaska"
+        ],
+        [
+          "rekawka"
+        ]
+      ],
+      "sites": {
+        "condition": "Own visible audible figure, no named site needed. Lajkonik is alone on his side at entry."
+      },
+      "steps": [
+        {
+          "play": [
+            "lajkonik"
+          ],
+          "needs": [
+            "open-site",
+            "no-friendly-occupant"
+          ],
+          "creates": [
+            "audible-solo-figure"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "workshop-opaska"
+          ],
+          "needs": [
+            "audible-solo-figure"
+          ],
+          "creates": [
+            "hidden-ally"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 0
+        },
+        {
+          "play": [
+            "rekawka"
+          ],
+          "needs": [
+            "hidden-ally"
+          ],
+          "creates": [
+            "visible-card-effect-plus-one",
+            "draw-if-target-still-hidden"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 0
+        }
+      ],
+      "counters": [
+        {
+          "card_ids": [
+            "workshop-dzik-z-pogrzebu"
+          ],
+          "window": "Before Rękawka",
+          "effect": "Reveals the bearer, so Rękawka still raises votes but does not draw.",
+          "fixture": "eye-patch-true"
+        }
+      ],
+      "witness": "eye-patch-false",
+      "fallback": "The revealed bearer still has the vote bonuses. The extra card is the part the defender can deny.",
+      "standalone": [
+        "Rękawka has a vote effect with a revealed target.",
+        "The patch can hide another eligible bearer."
+      ],
+      "core_probability": {
+        "deck_id": "werkstatt-1670-b",
+        "addition_count": 2,
+        "site_replacement_count": false,
+        "group_copies": [
+          1,
+          1,
+          1
+        ],
+        "seen": {
+          "round_1_open": [
+            12,
+            1365
+          ],
+          "round_2_open": [
+            495,
+            6435
+          ],
+          "round_3_open": [
+            792,
+            3003
+          ]
+        }
+      },
+      "archive_check": {
+        "archived_games_examined": 104,
+        "eligible_deck_sides": 0,
+        "ordered_action_sightings": 0,
+        "resolution_verified_from_archive": false
+      }
+    },
+    {
+      "id": "concord-shrine",
+      "name": "Mensch und Sagenwesen am Heiligtum",
+      "archetype": [
+        "concord",
+        "item",
+        "awakening"
+      ],
+      "anchor": "werkstatt-solilandia",
+      "slots": [
+        [
+          "wars"
+        ],
+        [
+          "workshop-utopek"
+        ],
+        [
+          "workshop-znicz-zgody"
+        ]
+      ],
+      "sites": {
+        "optional": "workshop-kacina-trzyglowa",
+        "condition": "Visible audible human and mythic ally together. The shrine modifier requires that pair to stay eligible and the item trigger this round."
+      },
+      "steps": [
+        {
+          "play": [
+            "wars"
+          ],
+          "needs": [
+            "open-site"
+          ],
+          "creates": [
+            "audible-human"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "workshop-utopek"
+          ],
+          "needs": [
+            "audible-human",
+            "same-site-as-human"
+          ],
+          "creates": [
+            "audible-mythic"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 1
+        },
+        {
+          "play": [
+            "workshop-znicz-zgody"
+          ],
+          "needs": [
+            "audible-human",
+            "audible-mythic"
+          ],
+          "creates": [
+            "plus-one-to-each",
+            "optional-shrine-awakens",
+            "optional-shrine-side-vote"
+          ],
+          "actor": "self",
+          "actions": 1,
+          "direct_figures": 0
+        }
+      ],
+      "counters": [
+        {
+          "card_ids": [
+            "bazyliszek"
+          ],
+          "window": "Before the item",
+          "effect": "Mute either visible partner. The item can still buff the other, but the shrine does not awaken via this line.",
+          "fixture": "concord-true-workshop-kacina-trzyglowa"
+        }
+      ],
+      "witness": "concord-false-workshop-kacina-trzyglowa",
+      "fallback": "An ordinary site gives four votes total. The shrine makes it five. With Utopek muted the sample fell to two.",
+      "standalone": [
+        "The item has a single-ally mode.",
+        "A human and a mythic with unrelated names can form the pair."
+      ],
+      "core_probability": {
+        "deck_id": "werkstatt-solilandia",
+        "addition_count": 1,
+        "site_replacement_count": true,
+        "group_copies": [
+          1,
+          1,
+          1
+        ],
+        "seen": {
+          "round_1_open": [
+            12,
+            1365
+          ],
+          "round_2_open": [
+            495,
+            6435
+          ],
+          "round_3_open": [
+            792,
+            3003
+          ]
+        },
+        "site_offer_fraction_by_union_size": {
+          "3": [
+            3,
+            3
+          ],
+          "4": [
+            3,
+            4
+          ],
+          "5": [
+            3,
+            5
+          ],
+          "6": [
+            3,
+            6
+          ]
+        }
+      },
+      "archive_check": {
+        "archived_games_examined": 104,
+        "eligible_deck_sides": 0,
+        "ordered_action_sightings": 0,
+        "resolution_verified_from_archive": false
+      }
+    }
+  ]
+}
