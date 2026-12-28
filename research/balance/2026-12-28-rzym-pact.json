@@ -1,0 +1,600 @@
+{
+  "spec": {
+    "engine": "v59 / rzym-pilot-v1",
+    "baseline": "Original Tavern with identical long-mode v59 action, draw, figure limits, decks, random seed and site order",
+    "seed": 186286353,
+    "blocks": 20,
+    "pairs": [
+      [
+        "krakow",
+        "stoerung"
+      ],
+      [
+        "mobil",
+        "pakt"
+      ]
+    ],
+    "phases": [
+      "Rounds 1–3",
+      "Rounds 4–7",
+      "Rounds 8–10 (no offers in round 10)"
+    ],
+    "thresholds": {
+      "opportunitiesOverall": 20,
+      "opportunitiesPerPhaseForInterpretation": 8,
+      "pointSharePracticalDifference": 0.05
+    },
+    "design": "Two fair policy mirrors, two deck pairs, twenty independent seed blocks with two start orientations in both arms, 320 full ten-round games. One planned run, no retuning. Fixed Karczma Rzym, Brzeg Wisly and Gaj Prowego. Measure stages, paid collateral, break reasons, site winner sensitivity and midgame recovery. Compare first-deck match-point difference grouped by seed. The usual v55 policy evaluator estimates current board differences; normal ordinary moves do not anticipate pact chains. The tactical sandbox branch can resolve the signing choice on projected state. No historical simulations pooled."
+  },
+  "seeds": [
+    4141696828,
+    3840506219,
+    3189620686,
+    2038154453,
+    4042379312,
+    643409359,
+    407099618,
+    2925331161,
+    1836813924,
+    3996452467,
+    384637238,
+    1422573341,
+    4239734232,
+    2267987799,
+    1770673354,
+    4260871585,
+    1548401292,
+    3929683067,
+    1917820830,
+    1518404197
+  ],
+  "fixtures": 13,
+  "matches": 320,
+  "cpuMs": 31802.758,
+  "wallMs": 29567.348143,
+  "results": [
+    {
+      "policy": "normal",
+      "ids": [
+        "krakow",
+        "stoerung"
+      ],
+      "base": {
+        "games": 40,
+        "win": 16,
+        "draw": 5,
+        "loss": 19,
+        "starterPoints": 17.5,
+        "saga": 40,
+        "midLead": 35,
+        "midHeld": 23,
+        "midComeback": 7,
+        "phase": [
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          }
+        ]
+      },
+      "pilot": {
+        "games": 40,
+        "win": 9,
+        "draw": 9,
+        "loss": 22,
+        "starterPoints": 19.5,
+        "saga": 40,
+        "midLead": 35,
+        "midHeld": 18,
+        "midComeback": 8,
+        "phase": [
+          {
+            "offered": 29,
+            "taken": 22,
+            "declined": 7,
+            "paid": 22,
+            "fulfilled": 14,
+            "broken": 8,
+            "mattered": 4,
+            "emptyHand": 0,
+            "counters": {
+              "suppressed": 3,
+              "displaced": 4,
+              "silenced": 1
+            }
+          },
+          {
+            "offered": 51,
+            "taken": 36,
+            "declined": 15,
+            "paid": 36,
+            "fulfilled": 21,
+            "broken": 15,
+            "mattered": 4,
+            "emptyHand": 0,
+            "counters": {
+              "suppressed": 11,
+              "displaced": 3,
+              "silenced": 1
+            }
+          },
+          {
+            "offered": 17,
+            "taken": 10,
+            "declined": 7,
+            "paid": 10,
+            "fulfilled": 4,
+            "broken": 6,
+            "mattered": 2,
+            "emptyHand": 0,
+            "counters": {
+              "displaced": 4,
+              "suppressed": 2
+            }
+          }
+        ]
+      },
+      "firstDeckPointDifference95": [
+        -0.275,
+        0.0375
+      ]
+    },
+    {
+      "policy": "normal",
+      "ids": [
+        "mobil",
+        "pakt"
+      ],
+      "base": {
+        "games": 40,
+        "win": 19,
+        "draw": 5,
+        "loss": 16,
+        "starterPoints": 20.5,
+        "saga": 40,
+        "midLead": 31,
+        "midHeld": 19,
+        "midComeback": 10,
+        "phase": [
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          }
+        ]
+      },
+      "pilot": {
+        "games": 40,
+        "win": 15,
+        "draw": 9,
+        "loss": 16,
+        "starterPoints": 13.5,
+        "saga": 40,
+        "midLead": 28,
+        "midHeld": 18,
+        "midComeback": 5,
+        "phase": [
+          {
+            "offered": 32,
+            "taken": 22,
+            "declined": 10,
+            "paid": 22,
+            "fulfilled": 17,
+            "broken": 5,
+            "mattered": 8,
+            "emptyHand": 1,
+            "counters": {
+              "displaced": 3,
+              "suppressed": 1,
+              "silenced": 1
+            }
+          },
+          {
+            "offered": 47,
+            "taken": 32,
+            "declined": 15,
+            "paid": 32,
+            "fulfilled": 20,
+            "broken": 12,
+            "mattered": 5,
+            "emptyHand": 1,
+            "counters": {
+              "displaced": 5,
+              "suppressed": 6,
+              "silenced": 1
+            }
+          },
+          {
+            "offered": 17,
+            "taken": 13,
+            "declined": 4,
+            "paid": 13,
+            "fulfilled": 4,
+            "broken": 9,
+            "mattered": 3,
+            "emptyHand": 0,
+            "counters": {
+              "displaced": 5,
+              "silenced": 2,
+              "suppressed": 2
+            }
+          }
+        ]
+      },
+      "firstDeckPointDifference95": [
+        -0.225,
+        0.1375
+      ]
+    },
+    {
+      "policy": "tactical",
+      "ids": [
+        "krakow",
+        "stoerung"
+      ],
+      "base": {
+        "games": 40,
+        "win": 10,
+        "draw": 8,
+        "loss": 22,
+        "starterPoints": 18,
+        "saga": 40,
+        "midLead": 36,
+        "midHeld": 17,
+        "midComeback": 12,
+        "phase": [
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          }
+        ]
+      },
+      "pilot": {
+        "games": 40,
+        "win": 12,
+        "draw": 10,
+        "loss": 18,
+        "starterPoints": 19,
+        "saga": 40,
+        "midLead": 34,
+        "midHeld": 19,
+        "midComeback": 7,
+        "phase": [
+          {
+            "offered": 33,
+            "taken": 4,
+            "declined": 29,
+            "paid": 4,
+            "fulfilled": 3,
+            "broken": 1,
+            "mattered": 2,
+            "emptyHand": 0,
+            "counters": {
+              "suppressed": 1
+            }
+          },
+          {
+            "offered": 48,
+            "taken": 37,
+            "declined": 11,
+            "paid": 37,
+            "fulfilled": 22,
+            "broken": 15,
+            "mattered": 9,
+            "emptyHand": 0,
+            "counters": {
+              "silenced": 4,
+              "displaced": 3,
+              "suppressed": 8
+            }
+          },
+          {
+            "offered": 11,
+            "taken": 9,
+            "declined": 2,
+            "paid": 9,
+            "fulfilled": 3,
+            "broken": 6,
+            "mattered": 2,
+            "emptyHand": 0,
+            "counters": {
+              "suppressed": 5,
+              "displaced": 1
+            }
+          }
+        ]
+      },
+      "firstDeckPointDifference95": [
+        -0.0125,
+        0.1625
+      ]
+    },
+    {
+      "policy": "tactical",
+      "ids": [
+        "mobil",
+        "pakt"
+      ],
+      "base": {
+        "games": 40,
+        "win": 17,
+        "draw": 6,
+        "loss": 17,
+        "starterPoints": 16,
+        "saga": 40,
+        "midLead": 33,
+        "midHeld": 26,
+        "midComeback": 5,
+        "phase": [
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 0,
+            "taken": 0,
+            "declined": 0,
+            "paid": 0,
+            "fulfilled": 0,
+            "broken": 0,
+            "mattered": 0,
+            "emptyHand": 0,
+            "counters": {}
+          }
+        ]
+      },
+      "pilot": {
+        "games": 40,
+        "win": 16,
+        "draw": 12,
+        "loss": 12,
+        "starterPoints": 19,
+        "saga": 40,
+        "midLead": 28,
+        "midHeld": 15,
+        "midComeback": 6,
+        "phase": [
+          {
+            "offered": 42,
+            "taken": 5,
+            "declined": 37,
+            "paid": 5,
+            "fulfilled": 5,
+            "broken": 0,
+            "mattered": 3,
+            "emptyHand": 0,
+            "counters": {}
+          },
+          {
+            "offered": 39,
+            "taken": 30,
+            "declined": 9,
+            "paid": 30,
+            "fulfilled": 24,
+            "broken": 6,
+            "mattered": 10,
+            "emptyHand": 1,
+            "counters": {
+              "suppressed": 3,
+              "displaced": 3
+            }
+          },
+          {
+            "offered": 11,
+            "taken": 9,
+            "declined": 2,
+            "paid": 9,
+            "fulfilled": 5,
+            "broken": 4,
+            "mattered": 1,
+            "emptyHand": 0,
+            "counters": {
+              "silenced": 1,
+              "displaced": 2,
+              "suppressed": 1
+            }
+          }
+        ]
+      },
+      "firstDeckPointDifference95": [
+        -0.0875,
+        0.1875
+      ]
+    }
+  ],
+  "counter": [
+    {
+      "name": "sign and opponent passes",
+      "pact": {
+        "offered": 1,
+        "taken": 1,
+        "declined": 0,
+        "paid": 1,
+        "fulfilled": 1,
+        "broken": 0,
+        "mattered": 1,
+        "emptyHand": 0,
+        "counters": {}
+      },
+      "votes": [
+        4,
+        2
+      ],
+      "roundFame": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "sign and opponent plays Basilisk",
+      "pact": {
+        "offered": 1,
+        "taken": 1,
+        "declined": 0,
+        "paid": 1,
+        "fulfilled": 0,
+        "broken": 1,
+        "mattered": 0,
+        "emptyHand": 0,
+        "counters": {
+          "silenced": 1
+        }
+      },
+      "votes": [
+        0,
+        2
+      ],
+      "roundFame": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "decline and opponent passes",
+      "pact": {
+        "offered": 1,
+        "taken": 0,
+        "declined": 1,
+        "paid": 0,
+        "fulfilled": 0,
+        "broken": 0,
+        "mattered": 0,
+        "emptyHand": 0,
+        "counters": {}
+      },
+      "votes": [
+        2,
+        2
+      ],
+      "roundFame": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "decline and opponent plays Basilisk",
+      "pact": {
+        "offered": 1,
+        "taken": 0,
+        "declined": 1,
+        "paid": 0,
+        "fulfilled": 0,
+        "broken": 0,
+        "mattered": 0,
+        "emptyHand": 0,
+        "counters": {}
+      },
+      "votes": [
+        0,
+        2
+      ],
+      "roundFame": [
+        1,
+        1
+      ]
+    }
+  ]
+}
