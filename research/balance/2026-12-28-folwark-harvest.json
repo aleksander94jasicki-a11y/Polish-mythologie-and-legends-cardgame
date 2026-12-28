@@ -1,0 +1,1015 @@
+{
+  "plan": {
+    "base": "workshop v59 c93d08c807159b20a3f44337e0fd5b414ec6cd88",
+    "preflight": {
+      "seedIds": [
+        153267409,
+        99250571,
+        1936730529,
+        771202018
+      ],
+      "games": 32,
+      "saga": 29,
+      "phases": [
+        {
+          "directSettled": 90,
+          "conventionalEligible": 68,
+          "bothBranches": 68,
+          "opponentVisible": 15,
+          "anotherOwnAction": 68,
+          "handAtMostTwo": 27,
+          "rivalActs": 88,
+          "departure": 36,
+          "returner": 0
+        },
+        {
+          "directSettled": 66,
+          "conventionalEligible": 55,
+          "bothBranches": 55,
+          "opponentVisible": 9,
+          "anotherOwnAction": 50,
+          "handAtMostTwo": 16,
+          "rivalActs": 63,
+          "departure": 27,
+          "returner": 2
+        },
+        {
+          "directSettled": 52,
+          "conventionalEligible": 16,
+          "bothBranches": 12,
+          "opponentVisible": 1,
+          "anotherOwnAction": 15,
+          "handAtMostTwo": 0,
+          "rivalActs": 40,
+          "departure": 22,
+          "returner": 1
+        }
+      ]
+    },
+    "seed": 3794600031,
+    "blocks": 20,
+    "pairings": [
+      [
+        "mobil",
+        "pakt"
+      ],
+      [
+        "schutz",
+        "stoerung"
+      ]
+    ],
+    "board": [
+      "workshop-folwark",
+      "workshop-adamczycha",
+      "karczma-rzym"
+    ],
+    "phases": [
+      "1-3",
+      "4-7",
+      "8-10 (no offer in round 10)"
+    ],
+    "matchCount": 320,
+    "variant": "On eligible directly placed visible audible worker, choose once per seat/game. Advance 1 card now with one fewer base draw next round, only when another own action remains. Share delayed +2 owner/+1 rival, conditional on the worker staying open and audible at scoring and sufficient cards on both decks for normal draw plus bonuses. One offer per seat/round, no declaration action or sacrifice; decline preserves future option. Real rival turn required. Only Folwark has new rule and art activation. Standard baseline other places and core scoring unchanged.",
+    "design": "20 new independent paired seed blocks, each of 2 deck pairs, two policies, two starts, two arms. Four opening, two base draw, three actions, two direct figures, ten rounds. Test whole match and reachable practice. Policies value immediate flexibility with only own hand and public board/availability, value delayed own versus rival benefits and worker safety, fixed thresholds, variants not tuned on measurement.",
+    "thresholds": {
+      "offered": 30,
+      "chosenEach": 15,
+      "sharePaidRange": [
+        0.2,
+        0.85
+      ],
+      "practicalRemisDifference": 0.05,
+      "practicalStarterOrComebackDifference": 0.05
+    },
+    "note": "A branch requires concrete use, transparent cost and genuine interaction to merit candidate status. Uncertain balance stays local. All data synthetic. Compare prospective windows separately from outcomes. Aggregate statistics use independent seed blocks."
+  },
+  "seeds": [
+    2955203122,
+    1626311657,
+    1142481972,
+    3853730307,
+    3307306886,
+    201838893,
+    1670480040,
+    3564989415,
+    2304407578,
+    4234897585,
+    316852828,
+    1368384011,
+    3353399278,
+    1139824245,
+    3817010512,
+    3970123887,
+    1651301122,
+    4268416633,
+    1985049988,
+    759726867
+  ],
+  "fixtures": 12,
+  "matches": 320,
+  "rows": [
+    {
+      "policy": "normal",
+      "ids": [
+        "mobil",
+        "pakt"
+      ],
+      "base": {
+        "games": 40,
+        "win": 18,
+        "draw": 6,
+        "loss": 16,
+        "starterPoints": 21,
+        "phase": [
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          }
+        ],
+        "awakened": 32,
+        "midLead": 36,
+        "midHeld": 23,
+        "midComeback": 7,
+        "lateLead": 36,
+        "lateComeback": 2,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 4,
+        "emptyHandActions": 0,
+        "emptyDeckActions": 11,
+        "harvestPlaceW": [
+          137,
+          100,
+          163
+        ],
+        "competitiveChoice": {
+          "advance": 0,
+          "share": 0,
+          "decline": 0
+        },
+        "visibleRivalShare": 0,
+        "uncontestedShare": 0
+      },
+      "pilot": {
+        "games": 40,
+        "win": 18,
+        "draw": 11,
+        "loss": 11,
+        "starterPoints": 19.5,
+        "phase": [
+          {
+            "offered": 57,
+            "both": 57,
+            "declined": 0,
+            "advanced": 19,
+            "withheld": 19,
+            "actuallyReducedBase": 19,
+            "shared": 38,
+            "paid": 26,
+            "stopped": 12,
+            "short": 0,
+            "ownerCards": 52,
+            "rivalCards": 26,
+            "paidWhileAhead": 11,
+            "paidWhileTied": 10,
+            "paidWhileBehind": 5
+          },
+          {
+            "offered": 14,
+            "both": 13,
+            "declined": 0,
+            "advanced": 5,
+            "withheld": 5,
+            "actuallyReducedBase": 5,
+            "shared": 9,
+            "paid": 6,
+            "stopped": 3,
+            "short": 0,
+            "ownerCards": 12,
+            "rivalCards": 6,
+            "paidWhileAhead": 2,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 4
+          },
+          {
+            "offered": 3,
+            "both": 1,
+            "declined": 2,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 1,
+            "paid": 1,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 2,
+            "rivalCards": 1,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 1,
+            "paidWhileBehind": 0
+          }
+        ],
+        "awakened": 39,
+        "midLead": 33,
+        "midHeld": 22,
+        "midComeback": 3,
+        "lateLead": 36,
+        "lateComeback": 1,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 15,
+        "emptyHandActions": 0,
+        "emptyDeckActions": 57,
+        "harvestPlaceW": [
+          141,
+          102,
+          157
+        ],
+        "competitiveChoice": {
+          "advance": 24,
+          "share": 47,
+          "decline": 0
+        },
+        "visibleRivalShare": 2,
+        "uncontestedShare": 46
+      }
+    },
+    {
+      "policy": "normal",
+      "ids": [
+        "schutz",
+        "stoerung"
+      ],
+      "base": {
+        "games": 40,
+        "win": 3,
+        "draw": 3,
+        "loss": 34,
+        "starterPoints": 20.5,
+        "phase": [
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          }
+        ],
+        "awakened": 34,
+        "midLead": 31,
+        "midHeld": 23,
+        "midComeback": 6,
+        "lateLead": 36,
+        "lateComeback": 1,
+        "emptyHandMatches": 2,
+        "emptyDeckMatches": 0,
+        "emptyHandActions": 4,
+        "emptyDeckActions": 0,
+        "harvestPlaceW": [
+          102,
+          131,
+          167
+        ],
+        "competitiveChoice": {
+          "advance": 0,
+          "share": 0,
+          "decline": 0
+        },
+        "visibleRivalShare": 0,
+        "uncontestedShare": 0
+      },
+      "pilot": {
+        "games": 40,
+        "win": 1,
+        "draw": 1,
+        "loss": 38,
+        "starterPoints": 18.5,
+        "phase": [
+          {
+            "offered": 56,
+            "both": 55,
+            "declined": 0,
+            "advanced": 26,
+            "withheld": 26,
+            "actuallyReducedBase": 26,
+            "shared": 30,
+            "paid": 14,
+            "stopped": 16,
+            "short": 0,
+            "ownerCards": 28,
+            "rivalCards": 14,
+            "paidWhileAhead": 7,
+            "paidWhileTied": 5,
+            "paidWhileBehind": 2
+          },
+          {
+            "offered": 11,
+            "both": 11,
+            "declined": 0,
+            "advanced": 1,
+            "withheld": 1,
+            "actuallyReducedBase": 1,
+            "shared": 10,
+            "paid": 8,
+            "stopped": 2,
+            "short": 0,
+            "ownerCards": 16,
+            "rivalCards": 8,
+            "paidWhileAhead": 6,
+            "paidWhileTied": 1,
+            "paidWhileBehind": 1
+          },
+          {
+            "offered": 2,
+            "both": 2,
+            "declined": 0,
+            "advanced": 1,
+            "withheld": 1,
+            "actuallyReducedBase": 1,
+            "shared": 1,
+            "paid": 1,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 2,
+            "rivalCards": 1,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 1,
+            "paidWhileBehind": 0
+          }
+        ],
+        "awakened": 39,
+        "midLead": 34,
+        "midHeld": 27,
+        "midComeback": 6,
+        "lateLead": 36,
+        "lateComeback": 0,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 2,
+        "emptyHandActions": 0,
+        "emptyDeckActions": 6,
+        "harvestPlaceW": [
+          89,
+          144,
+          167
+        ],
+        "competitiveChoice": {
+          "advance": 28,
+          "share": 40,
+          "decline": 0
+        },
+        "visibleRivalShare": 6,
+        "uncontestedShare": 35
+      }
+    },
+    {
+      "policy": "tactical",
+      "ids": [
+        "mobil",
+        "pakt"
+      ],
+      "base": {
+        "games": 40,
+        "win": 15,
+        "draw": 8,
+        "loss": 17,
+        "starterPoints": 19,
+        "phase": [
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          }
+        ],
+        "awakened": 36,
+        "midLead": 33,
+        "midHeld": 18,
+        "midComeback": 9,
+        "lateLead": 30,
+        "lateComeback": 2,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 13,
+        "emptyHandActions": 0,
+        "emptyDeckActions": 34,
+        "harvestPlaceW": [
+          103,
+          89,
+          208
+        ],
+        "competitiveChoice": {
+          "advance": 0,
+          "share": 0,
+          "decline": 0
+        },
+        "visibleRivalShare": 0,
+        "uncontestedShare": 0
+      },
+      "pilot": {
+        "games": 40,
+        "win": 18,
+        "draw": 11,
+        "loss": 11,
+        "starterPoints": 17.5,
+        "phase": [
+          {
+            "offered": 70,
+            "both": 69,
+            "declined": 1,
+            "advanced": 67,
+            "withheld": 67,
+            "actuallyReducedBase": 67,
+            "shared": 2,
+            "paid": 1,
+            "stopped": 1,
+            "short": 0,
+            "ownerCards": 2,
+            "rivalCards": 1,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 1
+          },
+          {
+            "offered": 7,
+            "both": 6,
+            "declined": 1,
+            "advanced": 3,
+            "withheld": 3,
+            "actuallyReducedBase": 3,
+            "shared": 3,
+            "paid": 2,
+            "stopped": 1,
+            "short": 0,
+            "ownerCards": 4,
+            "rivalCards": 2,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 2
+          },
+          {
+            "offered": 3,
+            "both": 2,
+            "declined": 1,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 2,
+            "paid": 0,
+            "stopped": 2,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          }
+        ],
+        "awakened": 40,
+        "midLead": 36,
+        "midHeld": 21,
+        "midComeback": 6,
+        "lateLead": 35,
+        "lateComeback": 3,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 13,
+        "emptyHandActions": 0,
+        "emptyDeckActions": 36,
+        "harvestPlaceW": [
+          121,
+          113,
+          166
+        ],
+        "competitiveChoice": {
+          "advance": 70,
+          "share": 6,
+          "decline": 1
+        },
+        "visibleRivalShare": 0,
+        "uncontestedShare": 7
+      }
+    },
+    {
+      "policy": "tactical",
+      "ids": [
+        "schutz",
+        "stoerung"
+      ],
+      "base": {
+        "games": 40,
+        "win": 2,
+        "draw": 0,
+        "loss": 38,
+        "starterPoints": 22,
+        "phase": [
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          }
+        ],
+        "awakened": 35,
+        "midLead": 35,
+        "midHeld": 29,
+        "midComeback": 6,
+        "lateLead": 40,
+        "lateComeback": 2,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 0,
+        "emptyHandActions": 0,
+        "emptyDeckActions": 0,
+        "harvestPlaceW": [
+          64,
+          140,
+          196
+        ],
+        "competitiveChoice": {
+          "advance": 0,
+          "share": 0,
+          "decline": 0
+        },
+        "visibleRivalShare": 0,
+        "uncontestedShare": 0
+      },
+      "pilot": {
+        "games": 40,
+        "win": 2,
+        "draw": 2,
+        "loss": 36,
+        "starterPoints": 20,
+        "phase": [
+          {
+            "offered": 72,
+            "both": 71,
+            "declined": 0,
+            "advanced": 69,
+            "withheld": 69,
+            "actuallyReducedBase": 69,
+            "shared": 3,
+            "paid": 2,
+            "stopped": 1,
+            "short": 0,
+            "ownerCards": 4,
+            "rivalCards": 2,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 1,
+            "paidWhileBehind": 1
+          },
+          {
+            "offered": 7,
+            "both": 5,
+            "declined": 1,
+            "advanced": 5,
+            "withheld": 5,
+            "actuallyReducedBase": 5,
+            "shared": 1,
+            "paid": 1,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 2,
+            "rivalCards": 1,
+            "paidWhileAhead": 1,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          },
+          {
+            "offered": 0,
+            "both": 0,
+            "declined": 0,
+            "advanced": 0,
+            "withheld": 0,
+            "actuallyReducedBase": 0,
+            "shared": 0,
+            "paid": 0,
+            "stopped": 0,
+            "short": 0,
+            "ownerCards": 0,
+            "rivalCards": 0,
+            "paidWhileAhead": 0,
+            "paidWhileTied": 0,
+            "paidWhileBehind": 0
+          }
+        ],
+        "awakened": 39,
+        "midLead": 35,
+        "midHeld": 28,
+        "midComeback": 5,
+        "lateLead": 39,
+        "lateComeback": 1,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 0,
+        "emptyHandActions": 0,
+        "emptyDeckActions": 0,
+        "harvestPlaceW": [
+          70,
+          136,
+          194
+        ],
+        "competitiveChoice": {
+          "advance": 74,
+          "share": 2,
+          "decline": 0
+        },
+        "visibleRivalShare": 0,
+        "uncontestedShare": 4
+      }
+    }
+  ],
+  "overall": {
+    "base": {
+      "games": 160,
+      "win": 38,
+      "draw": 17,
+      "loss": 105,
+      "starterPoints": 82.5,
+      "phase": [
+        {
+          "offered": 0,
+          "both": 0,
+          "declined": 0,
+          "advanced": 0,
+          "withheld": 0,
+          "actuallyReducedBase": 0,
+          "shared": 0,
+          "paid": 0,
+          "stopped": 0,
+          "short": 0,
+          "ownerCards": 0,
+          "rivalCards": 0,
+          "paidWhileAhead": 0,
+          "paidWhileTied": 0,
+          "paidWhileBehind": 0
+        },
+        {
+          "offered": 0,
+          "both": 0,
+          "declined": 0,
+          "advanced": 0,
+          "withheld": 0,
+          "actuallyReducedBase": 0,
+          "shared": 0,
+          "paid": 0,
+          "stopped": 0,
+          "short": 0,
+          "ownerCards": 0,
+          "rivalCards": 0,
+          "paidWhileAhead": 0,
+          "paidWhileTied": 0,
+          "paidWhileBehind": 0
+        },
+        {
+          "offered": 0,
+          "both": 0,
+          "declined": 0,
+          "advanced": 0,
+          "withheld": 0,
+          "actuallyReducedBase": 0,
+          "shared": 0,
+          "paid": 0,
+          "stopped": 0,
+          "short": 0,
+          "ownerCards": 0,
+          "rivalCards": 0,
+          "paidWhileAhead": 0,
+          "paidWhileTied": 0,
+          "paidWhileBehind": 0
+        }
+      ],
+      "awakened": 137,
+      "midLead": 135,
+      "midHeld": 93,
+      "midComeback": 28,
+      "lateLead": 142,
+      "lateComeback": 7,
+      "emptyHandMatches": 2,
+      "emptyDeckMatches": 17,
+      "emptyHandActions": 4,
+      "emptyDeckActions": 45,
+      "harvestPlaceW": [
+        406,
+        460,
+        734
+      ],
+      "competitiveChoice": {
+        "advance": 0,
+        "share": 0,
+        "decline": 0
+      },
+      "visibleRivalShare": 0,
+      "uncontestedShare": 0
+    },
+    "pilot": {
+      "games": 160,
+      "win": 39,
+      "draw": 25,
+      "loss": 96,
+      "starterPoints": 75.5,
+      "phase": [
+        {
+          "offered": 255,
+          "both": 252,
+          "declined": 1,
+          "advanced": 181,
+          "withheld": 181,
+          "actuallyReducedBase": 181,
+          "shared": 73,
+          "paid": 43,
+          "stopped": 30,
+          "short": 0,
+          "ownerCards": 86,
+          "rivalCards": 43,
+          "paidWhileAhead": 18,
+          "paidWhileTied": 16,
+          "paidWhileBehind": 9
+        },
+        {
+          "offered": 39,
+          "both": 35,
+          "declined": 2,
+          "advanced": 14,
+          "withheld": 14,
+          "actuallyReducedBase": 14,
+          "shared": 23,
+          "paid": 17,
+          "stopped": 6,
+          "short": 0,
+          "ownerCards": 34,
+          "rivalCards": 17,
+          "paidWhileAhead": 9,
+          "paidWhileTied": 1,
+          "paidWhileBehind": 7
+        },
+        {
+          "offered": 8,
+          "both": 5,
+          "declined": 3,
+          "advanced": 1,
+          "withheld": 1,
+          "actuallyReducedBase": 1,
+          "shared": 4,
+          "paid": 2,
+          "stopped": 2,
+          "short": 0,
+          "ownerCards": 4,
+          "rivalCards": 2,
+          "paidWhileAhead": 0,
+          "paidWhileTied": 2,
+          "paidWhileBehind": 0
+        }
+      ],
+      "awakened": 157,
+      "midLead": 138,
+      "midHeld": 98,
+      "midComeback": 20,
+      "lateLead": 146,
+      "lateComeback": 5,
+      "emptyHandMatches": 0,
+      "emptyDeckMatches": 30,
+      "emptyHandActions": 0,
+      "emptyDeckActions": 99,
+      "harvestPlaceW": [
+        421,
+        495,
+        684
+      ],
+      "competitiveChoice": {
+        "advance": 196,
+        "share": 95,
+        "decline": 1
+      },
+      "visibleRivalShare": 8,
+      "uncontestedShare": 92
+    }
+  },
+  "intervals": {
+    "remis": {
+      "difference": 0.05,
+      "paired95": [
+        -0.01874999999999999,
+        0.12499999999999999
+      ]
+    },
+    "starter": {
+      "difference": -0.04375000000000001,
+      "paired95": [
+        -0.09687499999999999,
+        0.012500000000000011
+      ]
+    },
+    "firstDeck": {
+      "difference": 0.03125,
+      "paired95": [
+        -0.03749999999999998,
+        0.10624999999999998
+      ]
+    },
+    "retained": {
+      "difference": 0.021256038647343045,
+      "paired95": [
+        -0.0987760237931824,
+        0.11428571428571432
+      ]
+    },
+    "comeback": {
+      "difference": -0.06247987117552334,
+      "paired95": [
+        -0.14687924016282222,
+        0.026097853328974602
+      ]
+    },
+    "lateComeback": {
+      "difference": -0.01504919930542157,
+      "paired95": [
+        -0.04948670702816531,
+        0.01957880120342513
+      ]
+    },
+    "emptyHand": {
+      "difference": -0.0125,
+      "paired95": [
+        -0.03125,
+        0
+      ]
+    }
+  },
+  "cpuMs": 33625.879,
+  "wallMs": 31126.177894
+}
