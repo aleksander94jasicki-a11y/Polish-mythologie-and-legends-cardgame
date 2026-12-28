@@ -1,0 +1,1090 @@
+{
+  "spec": {
+    "baseline": "Owner-private v59 c93d08c807159b20a3f44337e0fd5b414ec6cd88, only an isolated copy changed",
+    "experiment": "Foot of mountain by paid targeted item play at adjacent place, climb by normal legal Travel of same figure to the mountain, summit if still visible/audible and its side has a strict visible vote lead at round scoring. Exact spent item returns at next round start once per seat per match. Other location and card effects untouched. The pilot replaces only the original Glass Mountain arrival vote.",
+    "seed": 321139035,
+    "blocks": 20,
+    "pairings": [
+      [
+        "mobil",
+        "pakt"
+      ],
+      [
+        "schutz",
+        "stoerung"
+      ]
+    ],
+    "policies": [
+      "normal",
+      "tactical"
+    ],
+    "starts": [
+      0,
+      1
+    ],
+    "arms": [
+      "original",
+      "adventure"
+    ],
+    "seatRounds": 20,
+    "board": [
+      "workshop-glassmountain",
+      "karczma-rzym",
+      "workshop-gaj-prowego"
+    ],
+    "guardrails": {
+      "minUsefulPreparations": 30,
+      "minSummits": 12,
+      "minClimbsPerPreparation": 0.25,
+      "minNonSummitsPerClimb": 0.2,
+      "maxNonSummitsPerClimb": 0.8,
+      "practicalPointShareDifference": 0.05,
+      "leadingRecoveryGapPrimary": 0.25
+    },
+    "method": "160 matched complete baseline and 160 adventure games. Same three sites and their order, 30 unique cards per deck, seat starts paired, four opening cards, two base draws, three actions, max two directly laid figures, pick route at most once per seat/round, none in final round. Use fair policies with a small bounded planning value in the adventure only (<0.6), no knowledge of other hand/draw order or hidden identities. No retuning after the run. Fixed independent seed blocks are the inference unit. Separate deterministic trace and natural rates. Log action opportunity once per regular action, actual preparation and travel, actual card recovery, route interruption and escape, separate site and match scoring, card exhaustion, halftime match lead and comeback and lead at time of reward. Use ungated claim only about tested mechanical feasibility; if selection too narrow or payoff meaningfully favors an existing leader, no positive balance recommendation."
+  },
+  "seeds": [
+    1926412030,
+    3839455813,
+    2814263008,
+    2986697919,
+    1132473106,
+    4024192841,
+    4032237588,
+    3006708835,
+    2331047526,
+    1557011085,
+    2839509640,
+    381836359,
+    3623939322,
+    3075512337,
+    2177266236,
+    216180843,
+    2776572622,
+    2984233941,
+    1473260336,
+    3672523983
+  ],
+  "fixtures": 12,
+  "matches": 320,
+  "rows": [
+    {
+      "policy": "normal",
+      "ids": [
+        "mobil",
+        "pakt"
+      ],
+      "base": {
+        "games": 40,
+        "win": 23,
+        "draw": 6,
+        "loss": 11,
+        "starterPoints": 17,
+        "awakened": 0,
+        "midLead": 37,
+        "midHeld": 25,
+        "midComeback": 7,
+        "midDraw": 5,
+        "lateLead": 32,
+        "lateComeback": 0,
+        "emptyHandMatches": 1,
+        "emptyDeckMatches": 3,
+        "mountainW": [
+          141,
+          97,
+          162
+        ],
+        "phase": [
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          }
+        ],
+        "selectedByMatchLead": {
+          "foot": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          },
+          "climb": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          }
+        }
+      },
+      "adventure": {
+        "games": 40,
+        "win": 24,
+        "draw": 4,
+        "loss": 12,
+        "starterPoints": 16,
+        "awakened": 1,
+        "midLead": 37,
+        "midHeld": 28,
+        "midComeback": 6,
+        "midDraw": 3,
+        "lateLead": 32,
+        "lateComeback": 0,
+        "emptyHandMatches": 1,
+        "emptyDeckMatches": 4,
+        "mountainW": [
+          145,
+          98,
+          157
+        ],
+        "phase": [
+          {
+            "prepareWindows": 17,
+            "climbWindows": 3,
+            "prepared": 3,
+            "climbed": 1,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 1,
+            "interrupted": 2,
+            "retreat": 0,
+            "climbInterrupted": 1,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {
+              "displaced": 1,
+              "suppressed": 1
+            }
+          },
+          {
+            "prepareWindows": 40,
+            "climbWindows": 4,
+            "prepared": 4,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 4,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 25,
+            "climbWindows": 2,
+            "prepared": 2,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 2,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          }
+        ],
+        "selectedByMatchLead": {
+          "foot": {
+            "ahead": 3,
+            "tied": 1,
+            "behind": 7
+          },
+          "climb": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 1
+          }
+        }
+      },
+      "swings": {
+        "gameTiesAdded": 1,
+        "gameTiesRemoved": 3,
+        "mountainRoundWinnerChanges": 34
+      }
+    },
+    {
+      "policy": "normal",
+      "ids": [
+        "schutz",
+        "stoerung"
+      ],
+      "base": {
+        "games": 40,
+        "win": 2,
+        "draw": 5,
+        "loss": 33,
+        "starterPoints": 17.5,
+        "awakened": 28,
+        "midLead": 29,
+        "midHeld": 21,
+        "midComeback": 5,
+        "midDraw": 3,
+        "lateLead": 34,
+        "lateComeback": 0,
+        "emptyHandMatches": 1,
+        "emptyDeckMatches": 0,
+        "mountainW": [
+          114,
+          135,
+          151
+        ],
+        "phase": [
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          }
+        ],
+        "selectedByMatchLead": {
+          "foot": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          },
+          "climb": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          }
+        }
+      },
+      "adventure": {
+        "games": 40,
+        "win": 0,
+        "draw": 5,
+        "loss": 35,
+        "starterPoints": 19.5,
+        "awakened": 2,
+        "midLead": 31,
+        "midHeld": 22,
+        "midComeback": 7,
+        "midDraw": 2,
+        "lateLead": 37,
+        "lateComeback": 1,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 0,
+        "mountainW": [
+          112,
+          123,
+          165
+        ],
+        "phase": [
+          {
+            "prepareWindows": 30,
+            "climbWindows": 3,
+            "prepared": 3,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 3,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 41,
+            "climbWindows": 3,
+            "prepared": 5,
+            "climbed": 1,
+            "summit": 1,
+            "returned": 1,
+            "blockedAtScoring": 0,
+            "unfinished": 2,
+            "interrupted": 2,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 1,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {
+              "displaced": 1,
+              "suppressed": 1
+            }
+          },
+          {
+            "prepareWindows": 29,
+            "climbWindows": 4,
+            "prepared": 4,
+            "climbed": 1,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 1,
+            "unfinished": 2,
+            "interrupted": 1,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {
+              "displaced": 1
+            }
+          }
+        ],
+        "selectedByMatchLead": {
+          "foot": {
+            "ahead": 5,
+            "tied": 1,
+            "behind": 8
+          },
+          "climb": {
+            "ahead": 1,
+            "tied": 0,
+            "behind": 1
+          }
+        }
+      },
+      "swings": {
+        "gameTiesAdded": 2,
+        "gameTiesRemoved": 2,
+        "mountainRoundWinnerChanges": 130
+      }
+    },
+    {
+      "policy": "tactical",
+      "ids": [
+        "mobil",
+        "pakt"
+      ],
+      "base": {
+        "games": 40,
+        "win": 24,
+        "draw": 5,
+        "loss": 11,
+        "starterPoints": 18.5,
+        "awakened": 0,
+        "midLead": 34,
+        "midHeld": 25,
+        "midComeback": 5,
+        "midDraw": 4,
+        "lateLead": 33,
+        "lateComeback": 0,
+        "emptyHandMatches": 1,
+        "emptyDeckMatches": 12,
+        "mountainW": [
+          131,
+          99,
+          170
+        ],
+        "phase": [
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          }
+        ],
+        "selectedByMatchLead": {
+          "foot": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          },
+          "climb": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          }
+        }
+      },
+      "adventure": {
+        "games": 40,
+        "win": 24,
+        "draw": 6,
+        "loss": 10,
+        "starterPoints": 17,
+        "awakened": 0,
+        "midLead": 35,
+        "midHeld": 25,
+        "midComeback": 5,
+        "midDraw": 5,
+        "lateLead": 34,
+        "lateComeback": 0,
+        "emptyHandMatches": 1,
+        "emptyDeckMatches": 12,
+        "mountainW": [
+          132,
+          97,
+          171
+        ],
+        "phase": [
+          {
+            "prepareWindows": 16,
+            "climbWindows": 2,
+            "prepared": 2,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 2,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 47,
+            "climbWindows": 2,
+            "prepared": 2,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 2,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 33,
+            "climbWindows": 4,
+            "prepared": 5,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 3,
+            "interrupted": 2,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {
+              "silenced": 1,
+              "suppressed": 1
+            }
+          }
+        ],
+        "selectedByMatchLead": {
+          "foot": {
+            "ahead": 3,
+            "tied": 2,
+            "behind": 8
+          },
+          "climb": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          }
+        }
+      },
+      "swings": {
+        "gameTiesAdded": 1,
+        "gameTiesRemoved": 0,
+        "mountainRoundWinnerChanges": 20
+      }
+    },
+    {
+      "policy": "tactical",
+      "ids": [
+        "schutz",
+        "stoerung"
+      ],
+      "base": {
+        "games": 40,
+        "win": 3,
+        "draw": 7,
+        "loss": 30,
+        "starterPoints": 19.5,
+        "awakened": 30,
+        "midLead": 34,
+        "midHeld": 24,
+        "midComeback": 4,
+        "midDraw": 6,
+        "lateLead": 35,
+        "lateComeback": 0,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 0,
+        "mountainW": [
+          84,
+          132,
+          184
+        ],
+        "phase": [
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          },
+          {
+            "prepareWindows": 0,
+            "climbWindows": 0,
+            "prepared": 0,
+            "climbed": 0,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 0,
+            "unfinished": 0,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          }
+        ],
+        "selectedByMatchLead": {
+          "foot": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          },
+          "climb": {
+            "ahead": 0,
+            "tied": 0,
+            "behind": 0
+          }
+        }
+      },
+      "adventure": {
+        "games": 40,
+        "win": 3,
+        "draw": 2,
+        "loss": 35,
+        "starterPoints": 19,
+        "awakened": 3,
+        "midLead": 36,
+        "midHeld": 27,
+        "midComeback": 7,
+        "midDraw": 2,
+        "lateLead": 35,
+        "lateComeback": 0,
+        "emptyHandMatches": 0,
+        "emptyDeckMatches": 0,
+        "mountainW": [
+          84,
+          135,
+          181
+        ],
+        "phase": [
+          {
+            "prepareWindows": 27,
+            "climbWindows": 7,
+            "prepared": 8,
+            "climbed": 1,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 1,
+            "unfinished": 6,
+            "interrupted": 1,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {
+              "displaced": 1
+            }
+          },
+          {
+            "prepareWindows": 39,
+            "climbWindows": 5,
+            "prepared": 7,
+            "climbed": 1,
+            "summit": 1,
+            "returned": 1,
+            "blockedAtScoring": 0,
+            "unfinished": 4,
+            "interrupted": 2,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 1,
+            "interruptions": {
+              "displaced": 2
+            }
+          },
+          {
+            "prepareWindows": 31,
+            "climbWindows": 5,
+            "prepared": 5,
+            "climbed": 1,
+            "summit": 0,
+            "returned": 0,
+            "blockedAtScoring": 1,
+            "unfinished": 4,
+            "interrupted": 0,
+            "retreat": 0,
+            "climbInterrupted": 0,
+            "climbRetreat": 0,
+            "leadOnSummit": 0,
+            "tiedOnSummit": 0,
+            "behindOnSummit": 0,
+            "interruptions": {}
+          }
+        ],
+        "selectedByMatchLead": {
+          "foot": {
+            "ahead": 7,
+            "tied": 6,
+            "behind": 8
+          },
+          "climb": {
+            "ahead": 1,
+            "tied": 1,
+            "behind": 1
+          }
+        }
+      },
+      "swings": {
+        "gameTiesAdded": 0,
+        "gameTiesRemoved": 5,
+        "mountainRoundWinnerChanges": 122
+      }
+    }
+  ],
+  "overall": {
+    "base": {
+      "games": 160,
+      "win": 52,
+      "draw": 23,
+      "loss": 85,
+      "starterPoints": 72.5,
+      "awakened": 58,
+      "midLead": 134,
+      "midHeld": 95,
+      "midComeback": 21,
+      "midDraw": 18,
+      "lateLead": 134,
+      "lateComeback": 0,
+      "emptyHandMatches": 3,
+      "emptyDeckMatches": 15,
+      "mountainW": [
+        470,
+        463,
+        667
+      ],
+      "phase": [
+        {
+          "prepareWindows": 0,
+          "climbWindows": 0,
+          "prepared": 0,
+          "climbed": 0,
+          "summit": 0,
+          "returned": 0,
+          "blockedAtScoring": 0,
+          "unfinished": 0,
+          "interrupted": 0,
+          "retreat": 0,
+          "climbInterrupted": 0,
+          "climbRetreat": 0,
+          "leadOnSummit": 0,
+          "tiedOnSummit": 0,
+          "behindOnSummit": 0,
+          "interruptions": {}
+        },
+        {
+          "prepareWindows": 0,
+          "climbWindows": 0,
+          "prepared": 0,
+          "climbed": 0,
+          "summit": 0,
+          "returned": 0,
+          "blockedAtScoring": 0,
+          "unfinished": 0,
+          "interrupted": 0,
+          "retreat": 0,
+          "climbInterrupted": 0,
+          "climbRetreat": 0,
+          "leadOnSummit": 0,
+          "tiedOnSummit": 0,
+          "behindOnSummit": 0,
+          "interruptions": {}
+        },
+        {
+          "prepareWindows": 0,
+          "climbWindows": 0,
+          "prepared": 0,
+          "climbed": 0,
+          "summit": 0,
+          "returned": 0,
+          "blockedAtScoring": 0,
+          "unfinished": 0,
+          "interrupted": 0,
+          "retreat": 0,
+          "climbInterrupted": 0,
+          "climbRetreat": 0,
+          "leadOnSummit": 0,
+          "tiedOnSummit": 0,
+          "behindOnSummit": 0,
+          "interruptions": {}
+        }
+      ],
+      "selectedByMatchLead": {
+        "foot": {
+          "ahead": 0,
+          "tied": 0,
+          "behind": 0
+        },
+        "climb": {
+          "ahead": 0,
+          "tied": 0,
+          "behind": 0
+        }
+      }
+    },
+    "adventure": {
+      "games": 160,
+      "win": 51,
+      "draw": 17,
+      "loss": 92,
+      "starterPoints": 71.5,
+      "awakened": 6,
+      "midLead": 139,
+      "midHeld": 102,
+      "midComeback": 25,
+      "midDraw": 12,
+      "lateLead": 138,
+      "lateComeback": 1,
+      "emptyHandMatches": 2,
+      "emptyDeckMatches": 16,
+      "mountainW": [
+        473,
+        453,
+        674
+      ],
+      "phase": [
+        {
+          "prepareWindows": 90,
+          "climbWindows": 15,
+          "prepared": 16,
+          "climbed": 2,
+          "summit": 0,
+          "returned": 0,
+          "blockedAtScoring": 1,
+          "unfinished": 12,
+          "interrupted": 3,
+          "retreat": 0,
+          "climbInterrupted": 1,
+          "climbRetreat": 0,
+          "leadOnSummit": 0,
+          "tiedOnSummit": 0,
+          "behindOnSummit": 0,
+          "interruptions": {
+            "displaced": 2,
+            "suppressed": 1
+          }
+        },
+        {
+          "prepareWindows": 167,
+          "climbWindows": 14,
+          "prepared": 18,
+          "climbed": 2,
+          "summit": 2,
+          "returned": 2,
+          "blockedAtScoring": 0,
+          "unfinished": 12,
+          "interrupted": 4,
+          "retreat": 0,
+          "climbInterrupted": 0,
+          "climbRetreat": 0,
+          "leadOnSummit": 1,
+          "tiedOnSummit": 0,
+          "behindOnSummit": 1,
+          "interruptions": {
+            "displaced": 3,
+            "suppressed": 1
+          }
+        },
+        {
+          "prepareWindows": 118,
+          "climbWindows": 15,
+          "prepared": 16,
+          "climbed": 2,
+          "summit": 0,
+          "returned": 0,
+          "blockedAtScoring": 2,
+          "unfinished": 11,
+          "interrupted": 3,
+          "retreat": 0,
+          "climbInterrupted": 0,
+          "climbRetreat": 0,
+          "leadOnSummit": 0,
+          "tiedOnSummit": 0,
+          "behindOnSummit": 0,
+          "interruptions": {
+            "displaced": 1,
+            "silenced": 1,
+            "suppressed": 1
+          }
+        }
+      ],
+      "selectedByMatchLead": {
+        "foot": {
+          "ahead": 18,
+          "tied": 10,
+          "behind": 31
+        },
+        "climb": {
+          "ahead": 2,
+          "tied": 1,
+          "behind": 3
+        }
+      }
+    }
+  },
+  "intervals": {
+    "ties": {
+      "difference": -0.03749999999999999,
+      "paired95": [
+        -0.08750000000000001,
+        0.012499999999999997
+      ]
+    },
+    "deckOne": {
+      "difference": -0.024999999999999967,
+      "paired95": [
+        -0.05625000000000002,
+        0.003124999999999989
+      ]
+    },
+    "starter": {
+      "difference": -0.006249999999999978,
+      "paired95": [
+        -0.03125,
+        0.015625
+      ]
+    },
+    "comeback": {
+      "difference": 0.02313969719746589,
+      "paired95": [
+        -0.028095919828203295,
+        0.08022672770874209
+      ]
+    },
+    "retained": {
+      "difference": 0.024857725759690696,
+      "paired95": [
+        -0.02051282051282055,
+        0.07134286571342863
+      ]
+    },
+    "lateComeback": {
+      "difference": 0.007246376811594203,
+      "paired95": [
+        0,
+        0.022727272727272728
+      ]
+    },
+    "emptyHand": {
+      "difference": -0.006249999999999999,
+      "paired95": [
+        -0.01875,
+        0
+      ]
+    }
+  },
+  "cpuMs": 34627.465,
+  "wallMs": 32080.926583
+}
