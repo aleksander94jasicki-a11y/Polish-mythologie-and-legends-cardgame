@@ -1,0 +1,47 @@
+# Podania v66 · Wie viel lässt sich in Runde 9 und 10 noch aufholen?
+
+**Ergebnis.** In den 179 Partien mit mindestens vier Ruhm Rückstand nach Runde 8 war in **174 Fällen ein Sieg schon durch die Obergrenze ausgeschlossen**. In 83 Fällen war auch ein Remis nicht mehr erreichbar, in 91 war es die Obergrenze. Fünf Pakt-Stellungen blieben nach Deck und Wertung rechnerisch für einen Sieg offen. In ihnen hätten mindestens zwei bis vier der sechs Ortswertungen anders enden müssen. Keiner der fünf beobachteten Verläufe endete mit einem Sieg oder einem Remis.
+
+## Sechs Wertungen, höchstens vier oder fünf Ruhm Umschwung
+
+Geprüft am tatsächlichen v66-Quellcommit `575341ed5cae022757a7f63877143568de51de3e` und am Langpartie-Regelkern `45bb911cc453754890baa364996dc1e6b5e1cb2a2f69e59df0ba47e9427f52ec`. Das Panel spielt 1 gegen 1, drei Orte, zehn Runden, drei Aktionen und höchstens zwei direkt gespielte Figuren je Runde. Optionale Zweitwertung und Drachenhort sind ausgeschaltet. Es gibt genau einen Ruhm für eine alleinige Ortsführung, keinen bei Gleichstand oder leerem Ort. Die Figuren werden zwischen den Runden entfernt. Die Sagenseite kann bestehen bleiben. Szczecins Bonus vor dem Finale zieht eine Karte und ändert keinen Ruhm. Auch die übrigen Nachwertungseffekte verändern keinen Ruhm.
+
+Mit zwei eigenen Figuren und ohne Kontrollübernahme sind höchstens zwei Orte pro Runde und **netto +4 Ruhm** über die beiden Runden erreichbar. Ein gegnerischer Ortssieg senkt den erreichbaren Saldo. **Opętany** ist in diesem Regelkern die einzige Möglichkeit, zusätzlich eine gegnerische Figur unter eigene Kontrolle zu bringen. So ist einmal ein dritter Ortsgewinn möglich. Für drei gewonnene Orte muss die einmalige Karte selbst bis zur Wertung auf dem Brett bleiben. In der nächsten Runde steht sie nach dem Abräumen nicht erneut zur Verfügung. Damit liegt das absolute Maximum bei **netto +5**, in der Reihenfolge 3+2 oder 2+3. Reguläres Umsetzen einer Figur erzeugt keine zusätzliche Figur. Unter den fünf Listen führt nur „Pakt auf Probe“ Opętany. Bereits verbrauchte oder markiert verfallende Kopien zählen nicht als verfügbar.
+
+Zwei gezielt aufgebaute, legale Abschlüsse belegen die Obergrenze. Opętany übernimmt eine Figur, ein regulärer Ortswechsel verteilt die drei Figuren, und die nächste Runde bringt zwei Ortsgewinne. Nach vier Ruhm Rückstand endet der erste Test 5:4 (Seed `3078969513`). Nach fünf Rückstand ergibt derselbe Umfang nur 5:5 (Seed `3378645485`). In beiden Fällen konnte der Gegner die Übernahme schon durch Verzicht auf das angebotene Ziel verhindern. Die Beispiele zeigen eine legale Möglichkeit, keine erzwungene Gewinnlinie.
+
+## Rekonstruktion des Fünf-Deck-Panels
+
+Alle 800 Partien des [ursprünglichen v66-Panels](./2026-12-29-v66-five-long-decks.md) wurden mit identischen 20 Seedblöcken, Sitzspiegeln und fairen Normal- und Taktikpolitiken deterministisch rekonstruiert. Die zehn Paarbilanzen sowie die 701 Rückstände, 43 Siege und 76 Remis nach Runde 8 stimmen exakt überein. Laufzeit 65,1 Sekunden auf der Uhr, 70,0 CPU-Sekunden. Ein gezielter zweiter Durchlauf stoppte bei den meisten Pakt-Verläufen nach Runde 8 beziehungsweise 9 und korrigierte die Verfügbarkeit auf mögliche Schatzkarten, die nach der Runde verfallen. Unter den 18 tiefen Pakt-Rückständen änderte das keine Einstufung. Nur die fünf rechnerisch offenen Fälle wurden dabei bis zum Ende verfolgt. Der Teilnachlauf brauchte 21,5 Sekunden auf der Uhr und 24,2 CPU-Sekunden. Es gibt keine neuen statistisch unabhängigen Partien.
+
+| Rückstand nach Runde 8 | Fälle | Sieg rechnerisch offen | Höchstens Remis | Niederlage schon sicher |
+|---|---:|---:|---:|---:|
+| 4 | 93 | 5 | 88 | 0 |
+| 5 | 49 | 0 | 3 | 46 |
+| 6 oder mehr | 37 | 0 | 0 | 37 |
+| **Gesamt** | **179** | **5** | **91** | **83** |
+
+Die fünf offenen Fälle lagen alle vier Ruhm zurück und hatten Opętany am Übergang noch im eigenen Stapel. Ein Sieg verlangt dort **fünf eigene Ortswertungen, eine unentschiedene, keine gegnerische**. Gegenüber den beobachteten Endwertungen wären in einem Fall zwei, in drei Fällen drei und in einem Fall vier der sechs Ortsrunden anders ausgegangen. Diese Mindestzahlen vergleichen die tatsächlichen Wertungen mit sämtlichen fünf-zu-null Zielmustern, die in 3+2 oder 2+3 verteilt sind. Eine Ortswertung ist kein einzelner Zug. Die Obergrenze berücksichtigt das Vorhandensein der Karte, garantiert weder rechtzeitiges Ziehen noch ein legales Übernahmeziel oder eine Gewinnstrategie gegen optimale Gegenwehr.
+
+Nach der tatsächlich gespielten Runde 9 waren von den 179 Fällen noch **einer rechnerisch siegfähig, acht nur remisfähig, 170 bereits entschieden**. In den betrachteten fünf Fällen erreichte Opętany in vier Verläufen niemals die Hand. Im fünften war eine Übernahme in Runde 9 legal, wurde gewählt und holte zwei Orte. Der dritte endete 2:2 Stimmen. In einer gezielten Nachprobe aus genau diesem Startzustand (Seed `2231081703`) waren drei gewonnene Orte in Runde 9 legal erreichbar. Die beschränkte Fortsetzung erlaubte eigene legale Endrundenzüge und modellierte gegnerische Pässe sowie in Runde 9 eine zusätzliche gegnerische Figur und einen möglichen Ortswechsel. Das beste Ende war 10:10. Die 62.995 besuchten Suchknoten sind keine zusätzlichen Partien und decken nicht alle gegnerischen Fortsetzungen ab.
+
+## Spielbare Züge und Unterschiede zwischen den Decks
+
+| Deck | 4+ Rückstand aus 320 | Sieg offen / nur Remis / entschieden | Zwangspässe in Runden 9–10 aus den Tiefständen |
+|---|---:|---:|---:|
+| Wege öffnen | 8 | 0 / 8 / 0 | 3 / 48 |
+| Pakt auf Probe | 18 | 5 / 6 / 7 | 3 / 108 |
+| Stimmen sichern | 19 | 0 / 10 / 9 | 5 / 114 |
+| Stimmen retten | 33 | 0 / 21 / 12 | 10 / 198 |
+| Warszawa, ursprünglicher Starter | 101 | 0 / 46 / 55 | 130 / 606 |
+
+„Wege öffnen“ erzielte im Gesamtfeld 78,9 % Punkte und geriet selten tief zurück. Warszawa lag bei 6,4 % und stellt 101 der 179 tiefen Rückstände. Bei **151 von 1.074** regulären Entscheidungen dieser Seiten war nur Passen legal. Die Hände waren dabei nie leer, der Stapel war in nur drei Entscheidungen leer. Bei 144 der 151 Zwangspässe fehlten gleichzeitig eine eigene Figur auf dem Brett und eine Figur auf der Hand. Die übrigen sieben hatten eine Handfigur, aber das direkte Figurenlimit war bereits ausgeschöpft. 126 der 144 Fälle ohne Brett- und Handfigur entfielen auf den alten Warszawa-Starter. Keine der 151 Blockaden verschwand im einzelnen Gegencheck durch das Lösen der Ortssperren, die Aufhebung globaler Unterdrückung oder das Entfernen von Verstummen bei vorhandenen Figuren. Diese Prüfung schließt taktischen Druck und Kontrolle bei weiterhin legalen Zügen nicht aus.
+
+Die fünf rechnerisch offenen Pakt-Fälle hatten **keinen Zwangspass**. Bei 18 von 30 Entscheidungen war eine direkte Figur legal. Eine öffentliche Brettprojektion mit der vorhandenen fairen Ansicht fand bei 21 von 30 Entscheidungen einen Zug, der den sofortigen Ortsführungssaldo in den verwendeten Ziehzweigen verbessert. Das misst keinen Mehrzugplan und keine garantierte Wertung. Die Daten stützen die Wertungsgrenze und den Zugang zur einen Schlüsselkarte als Erklärung. Sie belegen weder eine allgemeine Brettsperre noch eine optimale Bot-Spielweise. Die getrennte [Warszawa-Präsenzprobe](./2026-12-29-v66-warszawa-presence.md) senkte gegen zwei Gegner Zwangspässe in Runde 8–10 von 167 auf 63 je 1.440 Entscheidungen und verbesserte die Gesamtpunktquote von 5,3 auf 39,4 %. Für diesen Arm liegt keine vergleichbare nach Rundensaldo verknüpfte Aufholzählung vor. Seine Ergebnisse sind nicht in der Tabelle enthalten.
+
+## Zwei getrennte Hypothesen für eine spätere Prüfung
+
+1. **Einmaliger Figurentausch vor Runde 9.** Symmetrisches Angebot nach dem normalen Nachzug, nur bei einer Hand ohne Figur. Eine vorhandene Handkarte wird gegen die erste verbleibende Figur aus dem eigenen Stapel getauscht, falls vorhanden. Die Hand wächst nicht und die Ruhmobergrenze bleibt gleich. Das könnte insbesondere legale Einstiege für Warszawa zurückgeben. Vor einem Test wird erfasst, wie oft der Tausch echten Zwangspass nimmt, ob daraus mehr gewertete Orte entstehen und ob der Anreiz wächst, Figuren vorher absichtlich aufzubrauchen. Gerade die fünf offenen Pakt-Fälle begannen Runde 9 mit einer Figur auf der Hand. Für sie ist dies keine direkte Lösung.
+2. **Ein angekündigtes Duo für einen einzigen Zusatzruhm in Runde 9.** Ein Ortsduo steht für beide Seiten vor dem Match öffentlich fest und wechselt in einem Test ausgewogen über alle drei Ortskombinationen. Wer in Runde 9 beide Orte gleichzeitig gewinnt, erhält einmalig einen Zusatzruhm. Ein Gegenzug an einem der Orte kann ihn verhindern. Frühere Punkte bleiben erhalten, ein eigener Rückstand ist keine Voraussetzung und ein einzelner sicherer Ort genügt nicht. Die Variante könnte einen Vierer-Rückstand ohne Opętany grundsätzlich gewinnbar machen. Die stärkere Liste kann den Bonus allerdings ebenso nutzen und den Vorsprung ausbauen. Vor einem Versuch werden neue Aufholsiege je Defizitklasse, Erhalt früher Vorsprünge, Verteilung der Aktionen über alle drei Orte und Anteil des Bonus auf die stärkste Liste festgelegt. Ein Plus an Aufholsiegen bei starkem Rückgang der Ortsvielfalt oder systematischem Vorteil der ohnehin führenden Liste wäre kein gutes Ergebnis.
+
+Die Audit-Ergebnisse beschreiben fünf Listen und zwei gemessene Politiken. Es gab keine Benutzerspieldaten und keine neue Browserprüfung oder Spielveröffentlichung. Die beiden Hypothesen sind nicht implementiert.
